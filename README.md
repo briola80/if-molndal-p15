@@ -18,9 +18,3 @@ A web-based training and management app built for IF Mölndal P-2015 football te
 - **Vanilla JavaScript** (ES6+)
 - **html2canvas** (For instant snapshot exports)
 - **GitHub Pages / CodePen ready** (Runs entirely client-side in the browser)
-
-## Getting Started ⚙️
-
-1. Copy the full HTML/JS code from the project file (`index.html`).
-2. Paste it directly into your [CodePen](https://codepen.io) project or open it locally in any web browser.
-3. No build steps or server setup required!
