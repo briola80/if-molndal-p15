@@ -972,6 +972,108 @@
             if (!players || players.length < 2) {
                 throw new Error("Välj minst 2 spelare först.");
             }
+            function getSelectedTrainingPlayers() {
+            const checkedBoxes = Array.from(document.querySelectorAll('#generator input[type="checkbox"]:checked'));
+            const checkedIds = checkedBoxes
+                .map(cb => cb.value || cb.dataset.playerId || cb.id)
+                .filter(Boolean);
+
+            const allPlayers = Array.isArray(window.players) ? window.players : (typeof players !== "undefined" ? players : []);
+            if (checkedIds.length > 0 && allPlayers.length > 0) {
+                const matched = allPlayers.filter(p =>
+                    checkedIds.includes(String(p.id)) || checkedIds.includes(String(p.name))
+                );
+                if (matched.length >= 2) return matched;
+            }
+            return allPlayers;
+        }
+
+        function renderTrainingAIProposal(proposal) {
+            const resultEl = document.getElementById('ai-training-result');
+            const resetBtn = document.getElementById('ai-training-reset-btn');
+            if (!resultEl) return;
+
+            if (!proposal || !Array.isArray(proposal.teams)) {
+                resultEl.innerHTML = "";
+                if (resetBtn) resetBtn.style.display = "none";
+                return;
+            }
+
+            if (resetBtn) resetBtn.style.display = "inline-block";
+
+            const teamsHtml = proposal.teams.map(team => {
+                const playersList = []
+                    .concat(Array.isArray(team.starters) ? team.starters : [])
+                    .concat(Array.isArray(team.bench) ? team.bench : [])
+                    .concat(Array.isArray(team.players) ? team.players : []);
+
+                const namesHtml = playersList.length > 0
+                    ? playersList.map(sp => `<li>${sp.name || sp}</li>`).join("")
+                    : "<li>Inga spelare listade</li>";
+
+                const avgText = typeof team.avgLevel === "number" ? ` (snitt ${team.avgLevel.toFixed(1)})` : "";
+
+                return `
+                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #ffffff;">
+                        <div style="font-weight: 600; margin-bottom: 6px;">${team.name || "Grupp"}${avgText}</div>
+                        <ul style="margin: 0; padding-left: 18px;">${namesHtml}</ul>
+                    </div>
+                `;
+            }).join("");
+
+            resultEl.innerHTML = `
+                ${proposal.reasoning ? `<div style="margin-bottom: 10px; padding: 10px 12px; border-radius: 8px; background: #eef2ff; color: #1e293b;"><strong>AI:s motivering:</strong> ${proposal.reasoning}</div>` : ""}
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
+                    ${teamsHtml}
+                </div>
+            `;
+        }
+
+        window.handleTrainingAIAsk = async function() {
+            const countEl = document.getElementById('ai-training-count');
+            const balanceEl = document.getElementById('ai-training-balance');
+            const promptEl = document.getElementById('ai-training-prompt');
+            const statusEl = document.getElementById('ai-training-status');
+            const askBtn = document.getElementById('ai-training-ask-btn');
+
+            const count = parseInt(countEl?.value || "2", 10);
+            const balanceType = balanceEl?.value || "balanced";
+            const instruction = promptEl?.value || "";
+            const selectedPlayers = getSelectedTrainingPlayers();
+
+            try {
+                if (askBtn) askBtn.disabled = true;
+                aiState.training_groups.loading = true;
+                if (statusEl) statusEl.textContent = "Frågar AI om träningsgrupper...";
+
+                const proposal = await askTeamAI({
+                    mode: "training_groups",
+                    format: "training",
+                    count,
+                    balanceType,
+                    instruction,
+                    players: selectedPlayers
+                });
+
+                renderTrainingAIProposal(proposal);
+                if (statusEl) statusEl.textContent = "Förslag klart – skriv en ny instruktion i rutan och klicka Fråga AI för att bolla vidare.";
+                if (promptEl) promptEl.value = "";
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `Fel: ${err.message}`;
+            } finally {
+                aiState.training_groups.loading = false;
+                if (askBtn) askBtn.disabled = false;
+            }
+        };
+
+        window.resetTrainingAI = function() {
+            aiState.training_groups.proposal = null;
+            const statusEl = document.getElementById('ai-training-status');
+            const promptEl = document.getElementById('ai-training-prompt');
+            if (statusEl) statusEl.textContent = "Bollplanket är rensat. Nästa fråga startar från ett nytt förslag.";
+            if (promptEl) promptEl.value = "";
+            renderTrainingAIProposal(null);
+        };
 
             const token = await user.getIdToken();
             const payload = {
