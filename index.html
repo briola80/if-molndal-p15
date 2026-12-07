@@ -957,6 +957,60 @@
         function getRoundedLevelInt(val) {
             return Math.max(1, Math.min(5, Math.round(val)));
         }
+        const AI_ENDPOINT = "https://if-molndal-p15.briola1980.workers.dev/api/ai";
+
+        const aiState = {
+            training_groups: { proposal: null, loading: false },
+            match_teams: { proposal: null, loading: false }
+        };
+
+        async function askTeamAI({ mode, players, format = "7v7", count = 2, balanceType = "balanced", instruction = "", locked = [] }) {
+            const user = firebase.auth().currentUser;
+            if (!user) {
+                throw new Error("Du måste vara inloggad som ledare för att använda AI-funktionen.");
+            }
+            if (!players || players.length < 2) {
+                throw new Error("Välj minst 2 spelare först.");
+            }
+
+            const token = await user.getIdToken();
+            const payload = {
+                mode,
+                format,
+                count,
+                balanceType,
+                instruction: instruction.trim(),
+                locked,
+                currentProposal: aiState[mode]?.proposal || null,
+                players: players.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    avgLevel: parseFloat(getPlayerLevel(p)),
+                    tact: p.tact,
+                    tech: p.tech,
+                    ment: p.ment,
+                    phys: p.phys,
+                    preferredPositions: p.preferredPositions || (p.position ? [p.position] : [])
+                }))
+            };
+
+            const res = await fetch(AI_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            if (!res.ok || data.error) {
+                throw new Error(data.error || "AI-anropet misslyckades.");
+            }
+
+            aiState[mode].proposal = data;
+            return data;
+        }
 
         window.saveCustomExercise = function() {
             const name = document.getElementById('custom-exercise-name').value.trim();
