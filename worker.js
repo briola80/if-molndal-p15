@@ -68,8 +68,6 @@ export default {
           "Indata:",
           JSON.stringify(body)
         ].join("\n");
-
-        const geminiUrl = "[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent)";
         const geminiRes = await fetch(
   "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
     encodeURIComponent(String(env.GEMINI_API_KEY).trim()),
