@@ -47,14 +47,151 @@
         }
     </script>
 
-    <!-- Körs för närvaro och gruppgenerering -->
+    <!-- Körs för närvaro, kriteriereglage och gruppgenerering -->
     <script>
         let selectedGroupCount = 3; // Standardvärde 3 grupper
         let selectedWorkoutMode = 'balanced'; // Standard: blandade nivåer
+        let selectedWorkoutCriterion = 'weighted'; // 'weighted' | 'tech' | 'tact' | 'phys' | 'ment'
+        let selectedWorkoutStrength = 65; // 0–100 %
 
         let selectedMatchTeamCount = 2; // Standard: 2 lag för match/cup
         let selectedMatchMode = 'balanced'; // Standard: blandade nivåer
+        let selectedMatchCriterion = 'weighted'; // 'weighted' | 'tech' | 'tact' | 'phys' | 'ment'
+        let selectedMatchStrength = 70; // 0–100 %
         let currentMatchProposals = [];
+
+        const levelWeights = {
+            tech: 0.35,
+            tact: 0.35,
+            phys: 0.20,
+            ment: 0.10
+        };
+
+        const criterionLabels = {
+            weighted: 'Viktat helhetsindex',
+            tech: 'Teknik',
+            tact: 'Taktik / Spelförståelse',
+            phys: 'Fysik / Speltempo',
+            ment: 'Mentalitet / Coachbarhet'
+        };
+
+        function getPlayerWeightedIndex(p) {
+            const tact = Number(p.tact) || 3;
+            const tech = Number(p.tech) || 3;
+            const phys = Number(p.phys) || 3;
+            const ment = Number(p.ment) || 3;
+            const totalW = (levelWeights.tech + levelWeights.tact + levelWeights.phys + levelWeights.ment) || 1;
+            const sum = tech * levelWeights.tech + tact * levelWeights.tact + phys * levelWeights.phys + ment * levelWeights.ment;
+            return Number((sum / totalW).toFixed(2));
+        }
+
+        function getCriterionValue(p, criterion) {
+            if (!criterion || criterion === 'weighted') {
+                return getPlayerWeightedIndex(p);
+            }
+            const val = Number(p[criterion]);
+            return Number.isFinite(val) ? val : getPlayerWeightedIndex(p);
+        }
+
+        function getPlayerControlScore(p, criterion = 'weighted', strength = 65) {
+            const targetVal = getCriterionValue(p, criterion);
+            const alpha = Math.max(0, Math.min(100, Number(strength))) / 100;
+            const jitter = (Math.random() - 0.5) * 2.4 * (1 - alpha);
+            return targetVal * alpha + (3 + jitter) * (1 - alpha);
+        }
+
+        function getPrimaryRoleBucket(p) {
+            const positions = Array.isArray(p.preferredPositions)
+                ? p.preferredPositions
+                : (p.position ? [p.position] : []);
+            if (positions.includes('MV')) return 'MV';
+            if (positions.some(pos => ['VB', 'CB', 'HB'].includes(pos))) return 'DEF';
+            if (positions.some(pos => ['VM', 'MM', 'HM'].includes(pos))) return 'MID';
+            if (positions.some(pos => ['VY', 'HY', 'Anfallare'].includes(pos))) return 'FWD';
+            return 'ALL';
+        }
+
+        function distributeWithCriterionAndRoles(playersList, count, mode, criterion, strength) {
+            const buckets = Array.from({ length: count }, () => []);
+            if (!playersList || playersList.length === 0) return buckets;
+
+            const scored = playersList
+                .map(p => ({
+                    ...p,
+                    _critVal: getCriterionValue(p, criterion),
+                    _sortScore: getPlayerControlScore(p, criterion, strength),
+                    _roleBucket: getPrimaryRoleBucket(p)
+                }))
+                .sort((a, b) => b._sortScore - a._sortScore);
+
+            if (mode === 'stratified') {
+                const baseSize = Math.floor(scored.length / count);
+                let remainder = scored.length % count;
+                let cursor = 0;
+                for (let t = 0; t < count; t++) {
+                    const size = baseSize + (remainder > 0 ? 1 : 0);
+                    if (remainder > 0) remainder--;
+                    buckets[t] = scored.slice(cursor, cursor + size);
+                    cursor += size;
+                }
+                return buckets;
+            }
+
+            scored.forEach((player, idx) => {
+                const round = Math.floor(idx / count);
+                const posInRound = idx % count;
+                const snakeIdx = round % 2 === 0 ? posInRound : (count - 1 - posInRound);
+                const maxSize = Math.ceil((idx + 1) / count);
+
+                const candidates = buckets
+                    .map((team, tIdx) => ({ team, tIdx }))
+                    .filter(({ team }) => team.length < maxSize);
+
+                candidates.sort((a, b) => {
+                    const aRole = a.team.filter(m => m._roleBucket === player._roleBucket).length;
+                    const bRole = b.team.filter(m => m._roleBucket === player._roleBucket).length;
+                    if (aRole !== bRole) return aRole - bRole;
+
+                    const aSum = a.team.reduce((s, m) => s + m._critVal, 0);
+                    const bSum = b.team.reduce((s, m) => s + m._critVal, 0);
+                    if (Math.abs(aSum - bSum) > 0.15) return aSum - bSum;
+
+                    return a.tIdx === snakeIdx ? -1 : 1;
+                });
+
+                candidates[0].team.push(player);
+            });
+
+            return buckets;
+        }
+
+        window.setWorkoutCriterion = function(criterion) {
+            selectedWorkoutCriterion = criterion || 'weighted';
+            const sel = document.getElementById('workout-criterion-select');
+            if (sel && sel.value !== selectedWorkoutCriterion) sel.value = selectedWorkoutCriterion;
+        };
+
+        window.setWorkoutStrength = function(val) {
+            selectedWorkoutStrength = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+            const slider = document.getElementById('workout-strength-slider');
+            const label = document.getElementById('workout-strength-value');
+            if (slider && parseInt(slider.value, 10) !== selectedWorkoutStrength) slider.value = selectedWorkoutStrength;
+            if (label) label.textContent = `${selectedWorkoutStrength} %`;
+        };
+
+        window.setMatchCriterion = function(criterion) {
+            selectedMatchCriterion = criterion || 'weighted';
+            const sel = document.getElementById('match-criterion-select');
+            if (sel && sel.value !== selectedMatchCriterion) sel.value = selectedMatchCriterion;
+        };
+
+        window.setMatchStrength = function(val) {
+            selectedMatchStrength = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+            const slider = document.getElementById('match-strength-slider');
+            const label = document.getElementById('match-strength-value');
+            if (slider && parseInt(slider.value, 10) !== selectedMatchStrength) slider.value = selectedMatchStrength;
+            if (label) label.textContent = `${selectedMatchStrength} %`;
+        };
 
         window.setGroupCount = function(count) {
             selectedGroupCount = count;
@@ -151,54 +288,37 @@
             }
 
             let presentPlayers = playersData.filter(p => presentPlayerIds.includes(p.id)).map(p => ({
+                ...p,
                 id: p.id,
                 name: p.name,
                 level: parseFloat(getPlayerLevel(p)),
+                weightedIndex: getPlayerWeightedIndex(p),
                 preferredPositions: p.preferredPositions || [p.position || "MM"]
             }));
 
             const mode = selectedWorkoutMode;
             const paramVal = selectedGroupCount;
-            let groups = Array.from({length: paramVal}, () => []);
+            const criterion = selectedWorkoutCriterion;
+            const strength = selectedWorkoutStrength;
 
-            if (mode === 'balanced') {
-                presentPlayers.sort((a, b) => b.level - a.level);
-                let gIdx = 0, inc = true;
-                presentPlayers.forEach(p => {
-                    groups[gIdx].push(p);
-                    if (inc) { gIdx++; if (gIdx >= paramVal) { gIdx = paramVal - 1; inc = false; } }
-                    else { gIdx--; if (gIdx < 0) { gIdx = 0; inc = true; } }
-                });
-            } else if (mode === 'stratified') {
-                presentPlayers.sort((a, b) => a.level - b.level);
-                let size = Math.ceil(presentPlayers.length / paramVal);
-                let gIdx = 0;
-                presentPlayers.forEach(p => {
-                    groups[gIdx].push(p);
-                    if (groups[gIdx].length >= size && gIdx < paramVal - 1) gIdx++;
-                });
-            } else {
-                presentPlayers.sort(() => Math.random() - 0.5);
-                presentPlayers.forEach((p, idx) => {
-                    groups[idx % paramVal].push(p);
-                });
-            }
-
+            const groups = distributeWithCriterionAndRoles(presentPlayers, paramVal, mode, criterion, strength);
             currentGeneratedGroups = groups;
 
             const showStats = document.getElementById('include-group-stats') ? document.getElementById('include-group-stats').checked : true;
+            const critName = criterionLabels[criterion] || 'Viktat helhetsindex';
 
-            let html = `<h4>Skapade grupper (${presentPlayers.length} spelare, Läge: ${mode === 'balanced' ? 'Blandade' : 'Samma nivå'}):</h4><hr style="margin:0.3rem 0">`;
+            let html = `<h4>Skapade grupper (${presentPlayers.length} spelare · ${mode === 'balanced' ? 'Blandade' : 'Samma nivå'} · ${critName} ${strength}%):</h4><hr style="margin:0.3rem 0">`;
             
             html += `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">`;
 
             groups.forEach((g, idx) => {
                 if(g.length === 0) return;
                 let avg = (g.reduce((s, p) => s + p.level, 0) / g.length).toFixed(1);
+                let critAvg = (g.reduce((s, p) => s + getCriterionValue(p, criterion), 0) / g.length).toFixed(1);
                 html += `
                     <div class="group-card" style="margin-top: 0; margin-bottom: 0;">
                         <h5 style="margin-bottom: 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <span>Grupp ${idx + 1} <span class="stats-span">(${g.length} st, Snitt: ${avg})</span></span>
+                            <span>Grupp ${idx + 1} <span class="stats-span">(${g.length} st, Snitt: ${avg} · ${criterion === 'weighted' ? 'Vikt' : criterion.slice(0,4)}: ${critAvg})</span></span>
                             <button class="btn btn-secondary no-print" style="margin-top:0; width:auto; padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="sendGroupToMatch(${idx})">Skicka ➔</button>
                         </h5>
                         <ol style="padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 0;">
@@ -240,7 +360,6 @@
     }
     body { padding-bottom: 80px; }
     
-    /* Moderniserad Header */
     .app-header {
         background: linear-gradient(135deg, #b71c1c 0%, #d32f2f 100%);
         color: white;
@@ -320,7 +439,6 @@
         background: rgba(255, 255, 255, 0.25) !important;
     }
 
-    /* Förfinad Navigeringsbar */
     .nav-tabs { 
         background: white; 
         border-bottom: 1px solid var(--border); 
@@ -391,7 +509,6 @@
         margin-left: 2px;
     }
 
-    /* Döljer statistik i grupper när klassen hide-stats är aktiv */
     .hide-stats .stats-span {
         display: none !important;
     }
@@ -406,6 +523,7 @@
     
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; color: #495057; }
     select, input, textarea { width: 100%; padding: 0.6rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; background: white; }
+    input[type="range"] { padding: 0.25rem 0; margin-bottom: 0.5rem; cursor: pointer; accent-color: var(--primary); }
     
     button.btn { background-color: #e9ecef; color: #495057; border: 1px solid var(--border); width: 100%; padding: 0.75rem; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s; }
     button.btn:hover { background-color: #dee2e6; }
@@ -416,13 +534,20 @@
     button.btn-success { background-color: #2e7d32; color: #fff; border: none; }
     button.btn-success:hover { background-color: #1b5e20; }
 
-    /* Tydlig stil för valda/aktiva knappar (krävs för god kontrast) */
     .workout-mode-btn.active-btn, .group-count-btn.active-btn,
     .match-mode-btn.active-btn, .match-count-btn.active-btn {
         background-color: #212529 !important;
         color: #ffffff !important;
         border-color: #000000 !important;
         box-shadow: 0 0 0 2px rgba(33, 37, 41, 0.3);
+    }
+
+    .criterion-control-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 0.65rem 0.75rem;
+        margin-bottom: 0.75rem;
     }
 
     .focus-options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -514,7 +639,6 @@
     .tactics-player-left { display: flex; align-items: center; gap: 0.4rem; cursor: pointer; flex: 1; }
     .tactics-pos-select { width: 130px; padding: 0.2rem; font-size: 0.75rem; border: 1px solid var(--border); border-radius: 4px; }
 
-    /* Stil för närvarolista i kompakt rutnät (flera kolumner) */
     #workout-attendance-list {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -875,8 +999,12 @@
             renderWorkoutAttendance();
             setGroupCount(3);
             setWorkoutMode('balanced');
+            setWorkoutCriterion(selectedWorkoutCriterion);
+            setWorkoutStrength(selectedWorkoutStrength);
             setMatchTeamCount(2);
             setMatchMode('balanced');
+            setMatchCriterion(selectedMatchCriterion);
+            setMatchStrength(selectedMatchStrength);
         }
 
         function writeLocalCache() {
@@ -993,7 +1121,7 @@
             match_teams: { proposal: null, loading: false }
         };
 
-        async function askTeamAI({ mode, players, format = "7v7", count = 2, balanceType = "balanced", instruction = "", locked = [] }) {
+        async function askTeamAI({ mode, players, format = "7v7", count = 2, balanceType = "balanced", criterion = "weighted", criterionStrength = 65, instruction = "", locked = [] }) {
             const user = firebase.auth().currentUser;
             if (!user) {
                 throw new Error("Du måste vara inloggad som ledare för att använda AI-funktionen.");
@@ -1003,18 +1131,24 @@
             }
 
             const token = await user.getIdToken();
+            const critLabel = criterionLabels[criterion] || criterion;
+            const combinedInstruction = `${instruction.trim()} [Styrning: ${critLabel}, Dragkraft: ${criterionStrength}%]`.trim();
+
             const payload = {
                 mode,
                 format,
                 count,
                 balanceType,
-                instruction: instruction.trim(),
+                criterion,
+                criterionStrength,
+                instruction: combinedInstruction,
                 locked,
                 currentProposal: aiState[mode]?.proposal || null,
                 players: players.map(p => ({
                     id: p.id,
                     name: p.name,
                     avgLevel: parseFloat(getPlayerLevel(p)),
+                    weightedIndex: getPlayerWeightedIndex(p),
                     tact: p.tact,
                     tech: p.tech,
                     ment: p.ment,
@@ -1228,6 +1362,8 @@
             const formationKey = document.getElementById("match-formation-select")?.value || "7v7-231";
             const count = selectedMatchTeamCount || 2;
             const mode = selectedMatchMode || "balanced";
+            const criterion = selectedMatchCriterion;
+            const strength = selectedMatchStrength;
 
             const mapped = participants.map(p => ({
                 ...p,
@@ -1235,30 +1371,7 @@
                 preferredPositions: p.preferredPositions || [p.position || "MM"]
             }));
 
-            let buckets = Array.from({ length: count }, () => []);
-
-            if (mode === "stratified") {
-                mapped.sort((a, b) => a.level - b.level);
-                const size = Math.ceil(mapped.length / count);
-                let gIdx = 0;
-                mapped.forEach(p => {
-                    buckets[gIdx].push(p);
-                    if (buckets[gIdx].length >= size && gIdx < count - 1) gIdx++;
-                });
-            } else {
-                mapped.sort((a, b) => b.level - a.level);
-                let gIdx = 0, inc = true;
-                mapped.forEach(p => {
-                    buckets[gIdx].push(p);
-                    if (inc) {
-                        gIdx++;
-                        if (gIdx >= count) { gIdx = count - 1; inc = false; }
-                    } else {
-                        gIdx--;
-                        if (gIdx < 0) { gIdx = 0; inc = true; }
-                    }
-                });
-            }
+            const buckets = distributeWithCriterionAndRoles(mapped, count, mode, criterion, strength);
 
             const teams = buckets.map((groupPlayers, idx) => {
                 const built = buildTeamWithFormation(groupPlayers, formationKey);
@@ -1268,7 +1381,8 @@
                 };
             });
 
-            const modeLabel = mode === "stratified" ? "Samma nivå" : "Blandade nivåer";
+            const critName = criterionLabels[criterion] || 'Viktat helhetsindex';
+            const modeLabel = `${mode === "stratified" ? "Samma nivå" : "Blandade nivåer"} · ${critName} ${strength}%`;
             renderMatchTeamsCards(teams, modeLabel, formationKey, "");
         };
 
@@ -1322,6 +1436,8 @@
                     format,
                     count,
                     balanceType,
+                    criterion: selectedMatchCriterion,
+                    criterionStrength: selectedMatchStrength,
                     instruction: `${instruction} (Formation: ${formationKey})`.trim(),
                     players: participants
                 });
@@ -1514,6 +1630,8 @@
                     format: "training",
                     count,
                     balanceType,
+                    criterion: selectedWorkoutCriterion,
+                    criterionStrength: selectedWorkoutStrength,
                     instruction,
                     players: selectedPlayers
                 });
@@ -1605,7 +1723,7 @@
                             <span>
                                 <strong>${p.name}</strong>
                                 <span style="font-size:0.75rem; color:#6c757d">
-                                    (Snittnivå: ${getPlayerLevel(p)})
+                                    (Snittnivå: ${getPlayerLevel(p)} · Vikt: ${getPlayerWeightedIndex(p).toFixed(1)})
                                 </span>
                             </span>
                             <button class="btn btn-danger"
@@ -2495,7 +2613,7 @@
                     <button class="btn btn-secondary" style="margin-top:0; width:100%;" onclick="resetWorkoutAttendance()">Återställ (markera alla)</button>
                 </div>
 
-                <!-- SAMMANSLAGEN GRUPPINDELNING (SNABB + AI-BOLLPLANK) -->
+                <!-- SAMMANSLAGEN GRUPPINDELNING (SNABB + REGLAGE + AI-BOLLPLANK) -->
                 <div style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #cbd5e1;">
                     <h3 style="margin-bottom: 0.5rem;">👥 Skapa träningsgrupper</h3>
 
@@ -2503,6 +2621,28 @@
                     <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
                         <button type="button" class="btn workout-mode-btn active-btn" data-mode="balanced" onclick="setWorkoutMode('balanced')" style="flex:1; padding: 0.5rem;">Blandade nivåer</button>
                         <button type="button" class="btn workout-mode-btn" data-mode="stratified" onclick="setWorkoutMode('stratified')" style="flex:1; padding: 0.5rem;">Samma nivå</button>
+                    </div>
+
+                    <div class="criterion-control-box">
+                        <label for="workout-criterion-select" style="margin-bottom:0.2rem;">Styrkriterium:</label>
+                        <select id="workout-criterion-select" onchange="setWorkoutCriterion(this.value)" style="margin-bottom:0.5rem; padding:0.45rem; font-size:0.9rem;">
+                            <option value="weighted" selected>Viktat helhetsindex (35% Teknik, 35% Taktik, 20% Fysik, 10% Ment)</option>
+                            <option value="tech">Teknik</option>
+                            <option value="tact">Taktik / Spelförståelse</option>
+                            <option value="phys">Fysik / Speltempo</option>
+                            <option value="ment">Mentalitet / Coachbarhet</option>
+                        </select>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                            <label for="workout-strength-slider" style="margin-bottom:0;">Kriteriestyrning (dragkraft):</label>
+                            <span id="workout-strength-value" style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">65 %</span>
+                        </div>
+                        <input type="range" id="workout-strength-slider" min="0" max="100" step="5" value="65" oninput="setWorkoutStrength(this.value)">
+                        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#6c757d;">
+                            <span>0 % (Fri/varierad)</span>
+                            <span>50 % (Balanserat)</span>
+                            <span>100 % (Styr hårt)</span>
+                        </div>
                     </div>
 
                     <label>Antal grupper (Default: 3):</label>
@@ -2625,11 +2765,11 @@
                             </tr>
                             <tr>
                                 <td style="font-weight:bold; background:#f1f3f5;">Mentalitet</td>
-                                <td>Väldigt osäker, svårt med motivation eller att ta instruktioner</td>
-                                <td>Osäker, svårt med motivation eller att ta instruktioner</td>
-                                <td>Stabilt självförtroende, kan ta instruktioner och anpassa sig</td>
-                                <td>Starkt självförtroende, tar ansvar och leder laget</td>
-                                <td>Mycket stark mentalitet, tar stort ansvar och inspirerar andra</td>
+                                <td>Behöver trygghet och tydliga ramar i nya moment, prövar i lugnt tempo</td>
+                                <td>Växer med tydlig coachning och positivt stöd, kan påverkas av dagsform</td>
+                                <td>Stabilt självförtroende, tar emot instruktioner och anpassar sig</td>
+                                <td>Starkt självförtroende, tar ansvar och stöttar medspelare</td>
+                                <td>Mycket stark spelattityd, tar stort ansvar och driver gruppen</td>
                             </tr>
                             <tr>
                                 <td style="font-weight:bold; background:#f1f3f5;">Fysik</td>
@@ -2735,7 +2875,7 @@
                     <div class="tactics-squad-container" id="match-squad-list"></div>
                 </div>
 
-                <!-- SAMMANSLAGEN LAG- & CUPPANEL + AI-BOLLPLANK -->
+                <!-- SAMMANSLAGEN LAG- & CUPPANEL + REGLAGE + AI-BOLLPLANK -->
                 <div class="no-print" style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #cbd5e1;">
                     <h3 style="margin-bottom: 0.5rem;">🏆 Skapa match- eller cuplag (nivå, position &amp; formation)</h3>
 
@@ -2752,6 +2892,28 @@
                     <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
                         <button type="button" class="btn match-mode-btn active-btn" data-mode="balanced" onclick="setMatchMode('balanced')" style="flex:1; padding: 0.5rem;">Blandade nivåer</button>
                         <button type="button" class="btn match-mode-btn" data-mode="stratified" onclick="setMatchMode('stratified')" style="flex:1; padding: 0.5rem;">Samma nivå</button>
+                    </div>
+
+                    <div class="criterion-control-box">
+                        <label for="match-criterion-select" style="margin-bottom:0.2rem;">Styrkriterium:</label>
+                        <select id="match-criterion-select" onchange="setMatchCriterion(this.value)" style="margin-bottom:0.5rem; padding:0.45rem; font-size:0.9rem;">
+                            <option value="weighted" selected>Viktat helhetsindex (35% Teknik, 35% Taktik, 20% Fysik, 10% Ment)</option>
+                            <option value="tech">Teknik</option>
+                            <option value="tact">Taktik / Spelförståelse</option>
+                            <option value="phys">Fysik / Speltempo</option>
+                            <option value="ment">Mentalitet / Coachbarhet</option>
+                        </select>
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.2rem;">
+                            <label for="match-strength-slider" style="margin-bottom:0;">Kriteriestyrning (dragkraft):</label>
+                            <span id="match-strength-value" style="font-size:0.82rem; font-weight:700; color:var(--primary-dark);">70 %</span>
+                        </div>
+                        <input type="range" id="match-strength-slider" min="0" max="100" step="5" value="70" oninput="setMatchStrength(this.value)">
+                        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:#6c757d;">
+                            <span>0 % (Fri/varierad)</span>
+                            <span>50 % (Balanserat)</span>
+                            <span>100 % (Styr hårt)</span>
+                        </div>
                     </div>
 
                     <label>Antal lag (1 = matchtrupp, 2–5 = cuplag):</label>
