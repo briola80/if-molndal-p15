@@ -1114,7 +1114,6 @@
 
             const remaining = [...members];
 
-            // 1. Placera om spelaren har en uttrycklig roll/position som matchar en ledig plats
             remaining.forEach((p, i) => {
                 if (!p) return;
                 const explicitPos = String(p.positionSlot || "").trim().toLowerCase();
@@ -1127,7 +1126,6 @@
                 }
             });
 
-            // 2. Placera utifrån spelarens föredragna positioner
             remaining.forEach((p, i) => {
                 if (!p || p.id == null) return;
                 const prefs = p.preferredPositions || (p.position ? [p.position] : ["MM"]);
@@ -1143,7 +1141,6 @@
                 }
             });
 
-            // 3. Fyll kvarvarande lediga startplatser
             remaining.forEach((p, i) => {
                 if (!p || p.id == null) return;
                 const slot = slots.find(s => !s.playerId);
@@ -1249,7 +1246,6 @@
                     if (buckets[gIdx].length >= size && gIdx < count - 1) gIdx++;
                 });
             } else {
-                // Blandade nivåer (ormfördelning efter nivå)
                 mapped.sort((a, b) => b.level - a.level);
                 let gIdx = 0, inc = true;
                 mapped.forEach(p => {
@@ -1587,7 +1583,7 @@
                 countEl.textContent = `(${playersData.length} st registrerade)`;
             }
 
-            container.innerHTML = playersData.map((p, index) => {
+            container.innerHTML = playersData.map((p) => {
                 if (!p.preferredPositions) {
                     p.preferredPositions = [p.position || "MM"];
                 }
@@ -1612,14 +1608,11 @@
                                     (Snittnivå: ${getPlayerLevel(p)})
                                 </span>
                             </span>
-                            <div style="display:flex; align-items:center; gap:0.5rem;">
-                                <input type="checkbox" checked id="player-chk-${index}">
-                                <button class="btn btn-danger"
-                                        style="padding:0.2rem 0.4rem; font-size:0.75rem;"
-                                        onclick="removePlayer(${p.id})">
-                                    Ta bort
-                                </button>
-                            </div>
+                            <button class="btn btn-danger"
+                                    style="padding:0.2rem 0.5rem; font-size:0.75rem;"
+                                    onclick="removePlayer(${p.id})">
+                                Ta bort
+                            </button>
                         </div>
                         <div style="font-weight:600; font-size:0.75rem; color:#495057;">
                             Föredragna positioner:
@@ -1953,12 +1946,10 @@
             const benchBox = document.getElementById('match-sideline-bench-content');
             const avgBadge = document.getElementById('match-avg-badge');
             const searchInput = document.getElementById('match-search');
-            const countBadge = document.getElementById('match-participants-count');
             if(!squadContainer || !pitchTokens || !benchBox || !avgBadge) return;
 
             const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
-            // Bevara nuvarande deltagarval vid omritning, med alla valda från start
             const existingCheckboxes = Array.from(document.querySelectorAll('.match-part-chk'));
             const hasExistingState = existingCheckboxes.length > 0;
             const prevCheckedSet = new Set(
