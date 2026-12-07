@@ -75,11 +75,42 @@
             ment: 'Mentalitet / Coachbarhet'
         };
 
+        // Mer noggrann gradering i steg om 0.5 på skalan 1.0–5.0
+        function normalizeRating(val, fallback = 2.5) {
+            const num = parseFloat(String(val ?? '').replace(',', '.'));
+            if (!Number.isFinite(num)) return fallback;
+            const clamped = Math.max(1.0, Math.min(5.0, num));
+            return Math.round(clamped * 2) / 2;
+        }
+
+        function formatRating(val) {
+            return normalizeRating(val).toFixed(1);
+        }
+
+        function getRatingTier(val) {
+            const n = normalizeRating(val);
+            if (n < 1.75) return 1;
+            if (n < 2.75) return 2;
+            if (n < 3.75) return 3;
+            if (n < 4.5) return 4;
+            return 5;
+        }
+
+        function normalizePlayerScores(p) {
+            return {
+                ...p,
+                tact: normalizeRating(p.tact, 2.5),
+                tech: normalizeRating(p.tech, 2.5),
+                ment: normalizeRating(p.ment, 2.5),
+                phys: normalizeRating(p.phys, 2.5)
+            };
+        }
+
         function getPlayerWeightedIndex(p) {
-            const tact = Number(p.tact) || 3;
-            const tech = Number(p.tech) || 3;
-            const phys = Number(p.phys) || 3;
-            const ment = Number(p.ment) || 3;
+            const tact = normalizeRating(p.tact, 2.5);
+            const tech = normalizeRating(p.tech, 2.5);
+            const phys = normalizeRating(p.phys, 2.5);
+            const ment = normalizeRating(p.ment, 2.5);
             const totalW = (levelWeights.tech + levelWeights.tact + levelWeights.phys + levelWeights.ment) || 1;
             const sum = tech * levelWeights.tech + tact * levelWeights.tact + phys * levelWeights.phys + ment * levelWeights.ment;
             return Number((sum / totalW).toFixed(2));
@@ -89,7 +120,7 @@
             if (!criterion || criterion === 'weighted') {
                 return getPlayerWeightedIndex(p);
             }
-            const val = Number(p[criterion]);
+            const val = normalizeRating(p[criterion], getPlayerWeightedIndex(p));
             return Number.isFinite(val) ? val : getPlayerWeightedIndex(p);
         }
 
@@ -97,7 +128,7 @@
             const targetVal = getCriterionValue(p, criterion);
             const alpha = Math.max(0, Math.min(100, Number(strength))) / 100;
             const jitter = (Math.random() - 0.5) * 2.4 * (1 - alpha);
-            return targetVal * alpha + (3 + jitter) * (1 - alpha);
+            return targetVal * alpha + (3.0 + jitter) * (1 - alpha);
         }
 
         function getPrimaryRoleBucket(p) {
@@ -117,7 +148,7 @@
 
             const scored = playersList
                 .map(p => ({
-                    ...p,
+                    ...normalizePlayerScores(p),
                     _critVal: getCriterionValue(p, criterion),
                     _sortScore: getPlayerControlScore(p, criterion, strength),
                     _roleBucket: getPrimaryRoleBucket(p)
@@ -287,14 +318,17 @@
                 return;
             }
 
-            let presentPlayers = playersData.filter(p => presentPlayerIds.includes(p.id)).map(p => ({
-                ...p,
-                id: p.id,
-                name: p.name,
-                level: parseFloat(getPlayerLevel(p)),
-                weightedIndex: getPlayerWeightedIndex(p),
-                preferredPositions: p.preferredPositions || [p.position || "MM"]
-            }));
+            let presentPlayers = playersData.filter(p => presentPlayerIds.includes(p.id)).map(p => {
+                const norm = normalizePlayerScores(p);
+                return {
+                    ...norm,
+                    id: p.id,
+                    name: p.name,
+                    level: parseFloat(getPlayerLevel(norm)),
+                    weightedIndex: getPlayerWeightedIndex(norm),
+                    preferredPositions: p.preferredPositions || [p.position || "MM"]
+                };
+            });
 
             const mode = selectedWorkoutMode;
             const paramVal = selectedGroupCount;
@@ -580,13 +614,13 @@
     .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 0.4rem; text-align: center; }
     .matrix-table th { background: #e9ecef; color: var(--primary-dark); font-weight: 700; cursor: pointer; user-select: none; position: sticky; top: 0; z-index: 10; }
     .matrix-table th:hover { background: #dee2e6; }
-    .matrix-table td input { width: 45px; text-align: center; padding: 0.2rem; margin: 0; font-size: 0.85rem; font-weight: bold; border-radius: 4px; }
+    .matrix-table td input { width: 54px; text-align: center; padding: 0.22rem; margin: 0; font-size: 0.85rem; font-weight: bold; border-radius: 4px; }
 
-    input.level-1 { background-color: #d4edda !important; color: #155724; border-color: #c3e6cb; }
-    input.level-2 { background-color: #d1ecf1 !important; color: #0c5460; border-color: #bee5eb; }
-    input.level-3 { background-color: #fff3cd !important; color: #856404; border-color: #ffeeba; }
-    input.level-4 { background-color: #ffeeba !important; color: #856404; border-color: #ffdf7e; }
-    input.level-5 { background-color: #f8d7da !important; color: #721c24; border-color: #f5c6cb; }
+    .level-1 { background-color: #d4edda !important; color: #155724; border-color: #c3e6cb; }
+    .level-2 { background-color: #d1ecf1 !important; color: #0c5460; border-color: #bee5eb; }
+    .level-3 { background-color: #fff3cd !important; color: #856404; border-color: #ffeeba; }
+    .level-4 { background-color: #ffeeba !important; color: #856404; border-color: #ffdf7e; }
+    .level-5 { background-color: #f8d7da !important; color: #721c24; border-color: #f5c6cb; }
 
     .badge-level-1 { background-color: #d4edda; color: #155724; padding: 0.2rem 0.4rem; border-radius: 4px; border: 1px solid #c3e6cb; }
     .badge-level-2 { background-color: #d1ecf1; color: #0c5460; padding: 0.2rem 0.4rem; border-radius: 4px; border: 1px solid #bee5eb; }
@@ -872,7 +906,7 @@
             }
         }
 
-        let playersData = loadLocalJson('if_molndal_players_v7', defaultPlayers);
+        let playersData = loadLocalJson('if_molndal_players_v7', defaultPlayers).map(normalizePlayerScores);
         let placedSlots = loadLocalJson('if_molndal_placed_slots_v1', {}); 
         let matchPlacedSlots = loadLocalJson('if_molndal_match_placed_slots_v1', {});
         let matchBenchPlayers = loadLocalJson('if_molndal_match_bench_v8', {});
@@ -1054,7 +1088,7 @@
                 }
 
                 const data = doc.data() || {};
-                if (Array.isArray(data.playersData)) playersData = data.playersData;
+                if (Array.isArray(data.playersData)) playersData = data.playersData.map(normalizePlayerScores);
                 if (data.placedSlots && typeof data.placedSlots === 'object') placedSlots = data.placedSlots;
                 if (data.matchPlacedSlots && typeof data.matchPlacedSlots === 'object') matchPlacedSlots = data.matchPlacedSlots;
                 if (data.matchBenchPlayers && typeof data.matchBenchPlayers === 'object') matchBenchPlayers = data.matchBenchPlayers;
@@ -1107,11 +1141,12 @@
         }
 
         function getPlayerLevel(p) {
-            return ((p.tact + p.tech + p.ment + p.phys) / 4).toFixed(1);
+            const norm = normalizePlayerScores(p);
+            return ((norm.tact + norm.tech + norm.ment + norm.phys) / 4).toFixed(1);
         }
 
         function getRoundedLevelInt(val) {
-            return Math.max(1, Math.min(5, Math.round(val)));
+            return getRatingTier(val);
         }
 
         const AI_ENDPOINT = "https://if-molndal-p15.briola1980.workers.dev/api/ai";
@@ -1144,31 +1179,46 @@
                 instruction: combinedInstruction,
                 locked,
                 currentProposal: aiState[mode]?.proposal || null,
-                players: players.map(p => ({
-                    id: p.id,
-                    name: p.name,
-                    avgLevel: parseFloat(getPlayerLevel(p)),
-                    weightedIndex: getPlayerWeightedIndex(p),
-                    tact: p.tact,
-                    tech: p.tech,
-                    ment: p.ment,
-                    phys: p.phys,
-                    preferredPositions: p.preferredPositions || (p.position ? [p.position] : [])
-                }))
+                players: players.map(rawP => {
+                    const p = normalizePlayerScores(rawP);
+                    return {
+                        id: p.id,
+                        name: p.name,
+                        avgLevel: parseFloat(getPlayerLevel(p)),
+                        weightedIndex: getPlayerWeightedIndex(p),
+                        tact: p.tact,
+                        tech: p.tech,
+                        ment: p.ment,
+                        phys: p.phys,
+                        preferredPositions: p.preferredPositions || (p.position ? [p.position] : [])
+                    };
+                })
             };
 
-            const res = await fetch(AI_ENDPOINT, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
-                body: JSON.stringify(payload)
-            });
+            let res;
+            try {
+                res = await fetch(AI_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+            } catch (netErr) {
+                throw new Error("Kunde inte nå AI-tjänsten (Load failed / nätverksfel). Kontrollera internet, adblocker/VPN eller Cloudflare Worker.");
+            }
 
-            const data = await res.json();
+            const rawText = await res.text();
+            let data = null;
+            try {
+                data = rawText ? JSON.parse(rawText) : {};
+            } catch (parseErr) {
+                throw new Error(`Oväntat svar från servern (HTTP ${res.status}): ${rawText.slice(0, 120)}`);
+            }
+
             if (!res.ok || data.error) {
-                throw new Error(data.error || "AI-anropet misslyckades.");
+                throw new Error(data.error || `AI-anropet misslyckades (HTTP ${res.status}).`);
             }
 
             aiState[mode].proposal = data;
@@ -1210,19 +1260,19 @@
                 const foundByName = item.name ? byName.get(String(item.name).trim().toLowerCase()) : null;
                 const match = foundById || foundByName;
                 if (match) {
+                    const norm = normalizePlayerScores(match);
                     return {
-                        ...match,
-                        ...item,
+                        ...norm,
                         id: match.id,
                         name: item.name || match.name,
-                        level: Number(item.level ?? item.avgLevel ?? getPlayerLevel(match)),
+                        level: parseFloat(getPlayerLevel(norm)),
                         positionSlot: item.position || item.role || item.pos || null
                     };
                 }
                 return {
                     id: item.id || item.playerId || null,
                     name: item.name || "Okänd spelare",
-                    level: Number(item.level ?? item.avgLevel) || 2,
+                    level: normalizeRating(item.level ?? item.avgLevel, 2.5),
                     preferredPositions: item.preferredPositions || ["MM"],
                     positionSlot: item.position || item.role || item.pos || null
                 };
@@ -1230,9 +1280,11 @@
 
             const nameStr = String(item || "").trim();
             const match = byName.get(nameStr.toLowerCase());
-            return match
-                ? { ...match, level: parseFloat(getPlayerLevel(match)), preferredPositions: match.preferredPositions || [match.position || "MM"], positionSlot: null }
-                : { id: null, name: nameStr, level: 2, preferredPositions: ["MM"], positionSlot: null };
+            if (match) {
+                const norm = normalizePlayerScores(match);
+                return { ...norm, level: parseFloat(getPlayerLevel(norm)), preferredPositions: match.preferredPositions || [match.position || "MM"], positionSlot: null };
+            }
+            return { id: null, name: nameStr, level: 2.5, preferredPositions: ["MM"], positionSlot: null };
         }
 
         function buildTeamWithFormation(members, formationKey) {
@@ -1365,11 +1417,14 @@
             const criterion = selectedMatchCriterion;
             const strength = selectedMatchStrength;
 
-            const mapped = participants.map(p => ({
-                ...p,
-                level: parseFloat(getPlayerLevel(p)),
-                preferredPositions: p.preferredPositions || [p.position || "MM"]
-            }));
+            const mapped = participants.map(p => {
+                const norm = normalizePlayerScores(p);
+                return {
+                    ...norm,
+                    level: parseFloat(getPlayerLevel(norm)),
+                    preferredPositions: p.preferredPositions || [p.position || "MM"]
+                };
+            });
 
             const buckets = distributeWithCriterionAndRoles(mapped, count, mode, criterion, strength);
 
@@ -1515,11 +1570,11 @@
                         const foundById = item.playerId != null ? byId.get(String(item.playerId)) : null;
                         const foundByName = item.name ? byName.get(String(item.name).trim().toLowerCase()) : null;
                         const match = foundById || foundByName;
-                        return match ? { ...match, ...item, name: item.name || match.name } : { name: item.name || "Okänd spelare", level: Number(item.level) || 2 };
+                        return match ? { ...normalizePlayerScores(match), name: item.name || match.name } : { name: item.name || "Okänd spelare", level: normalizeRating(item.level, 2.5) };
                     }
                     const nameStr = String(item || "").trim();
                     const match = byName.get(nameStr.toLowerCase());
-                    return match || { name: nameStr, level: 2 };
+                    return match ? normalizePlayerScores(match) : { name: nameStr, level: 2.5 };
                 }).filter(m => m && m.name);
 
                 const levels = members.map(m => Number(m.level ?? getPlayerLevel(m))).filter(n => !Number.isNaN(n) && n > 0);
@@ -1692,6 +1747,7 @@
             }
         };
         
+        // Truppfliken: visar speglad nivå/index men låter inte redigera nivåerna här
         function renderPlayerRows() {
             const container = document.getElementById('player-rows');
             if (!container) return;
@@ -1702,6 +1758,7 @@
             }
 
             container.innerHTML = playersData.map((p) => {
+                const norm = normalizePlayerScores(p);
                 if (!p.preferredPositions) {
                     p.preferredPositions = [p.position || "MM"];
                 }
@@ -1723,7 +1780,7 @@
                             <span>
                                 <strong>${p.name}</strong>
                                 <span style="font-size:0.75rem; color:#6c757d">
-                                    (Snittnivå: ${getPlayerLevel(p)} · Vikt: ${getPlayerWeightedIndex(p).toFixed(1)})
+                                    (Snittnivå: ${getPlayerLevel(norm)} · Vikt: ${getPlayerWeightedIndex(norm).toFixed(2)} · Tak ${formatRating(norm.tact)} / Tek ${formatRating(norm.tech)} / Men ${formatRating(norm.ment)} / Fys ${formatRating(norm.phys)})
                                 </span>
                             </span>
                             <button class="btn btn-danger"
@@ -1776,9 +1833,12 @@
                 } else if (col === 'avg') {
                     valA = parseFloat(getPlayerLevel(a));
                     valB = parseFloat(getPlayerLevel(b));
+                } else if (col === 'weighted') {
+                    valA = getPlayerWeightedIndex(a);
+                    valB = getPlayerWeightedIndex(b);
                 } else {
-                    valA = a[col];
-                    valB = b[col];
+                    valA = normalizeRating(a[col], 2.5);
+                    valB = normalizeRating(b[col], 2.5);
                 }
 
                 if (valA < valB) return sortAsc ? -1 : 1;
@@ -1793,21 +1853,32 @@
             renderMatchUI();
         };
 
+        // Enda platsen där nivåpoäng redigeras (1.0–5.0 med 0.5-steg)
         function renderMatrixTable() {
             const tbody = document.getElementById('matrix-tbody');
             if(!tbody) return;
-            tbody.innerHTML = playersData.map((p) => {
-                const realIndex = playersData.findIndex(item => item.id === p.id);
+            tbody.innerHTML = playersData.map((rawP) => {
+                const p = normalizePlayerScores(rawP);
+                const realIndex = playersData.findIndex(item => item.id === rawP.id);
                 const avgNum = parseFloat(getPlayerLevel(p));
+                const weightedNum = getPlayerWeightedIndex(p);
                 const roundedAvg = getRoundedLevelInt(avgNum);
+                const roundedWeighted = getRoundedLevelInt(weightedNum);
+
+                const renderCellInput = (field) => {
+                    const tier = getRatingTier(p[field]);
+                    return `<input type="number" min="1.0" max="5.0" step="0.5" value="${formatRating(p[field])}" class="level-${tier}" onchange="updateScore(${realIndex}, '${field}', this.value)">`;
+                };
+
                 return `
                     <tr>
                         <td style="text-align:left; font-weight:600;">${p.name}</td>
-                        <td><input type="number" min="1" max="5" value="${p.tact}" class="level-${p.tact}" onchange="updateScore(${realIndex}, 'tact', this.value)"></td>
-                        <td><input type="number" min="1" max="5" value="${p.tech}" class="level-${p.tech}" onchange="updateScore(${realIndex}, 'tech', this.value)"></td>
-                        <td><input type="number" min="1" max="5" value="${p.ment}" class="level-${p.ment}" onchange="updateScore(${realIndex}, 'ment', this.value)"></td>
-                        <td><input type="number" min="1" max="5" value="${p.phys}" class="level-${p.phys}" onchange="updateScore(${realIndex}, 'phys', this.value)"></td>
+                        <td>${renderCellInput('tact')}</td>
+                        <td>${renderCellInput('tech')}</td>
+                        <td>${renderCellInput('ment')}</td>
+                        <td>${renderCellInput('phys')}</td>
                         <td><span id="avg-${realIndex}" class="badge-level-${roundedAvg}"><strong>${avgNum.toFixed(1)}</strong></span></td>
+                        <td><span class="badge-level-${roundedWeighted}" style="font-size:0.75rem;">${weightedNum.toFixed(2)}</span></td>
                         <td><button class="btn btn-danger" style="padding:0.2rem 0.4rem; font-size:0.75rem;" onclick="removePlayer(${p.id})">X</button></td>
                     </tr>
                 `;
@@ -1815,11 +1886,10 @@
         }
 
         window.updateScore = function(index, field, val) {
-            let num = parseInt(val);
-            if(isNaN(num)) num = 1;
-            if(num < 1) num = 1;
-            if(num > 5) num = 5;
-            playersData[index][field] = num;
+            if (!playersData[index]) return;
+            const normalizedVal = normalizeRating(val, 2.5);
+            playersData[index][field] = normalizedVal;
+            playersData[index] = normalizePlayerScores(playersData[index]);
             savePlayersToStorage();
             renderMatrixTable();
             renderPlayerRows();
@@ -1843,8 +1913,8 @@
                     valA = parseFloat(getPlayerLevel(a));
                     valB = parseFloat(getPlayerLevel(b));
                 } else {
-                    valA = a[col];
-                    valB = b[col];
+                    valA = normalizeRating(a[col], 2.5);
+                    valB = normalizeRating(b[col], 2.5);
                 }
 
                 if (valA < valB) return asc ? -1 : 1;
@@ -1861,10 +1931,10 @@
             playersData.push({
                 id: Date.now(),
                 name: name,
-                tact: 2,
-                tech: 2,
-                ment: 2,
-                phys: 2,
+                tact: 2.0,
+                tech: 2.0,
+                ment: 2.0,
+                phys: 2.0,
                 position: "MM",
                 preferredPositions: ["MM"]
             });
@@ -2317,7 +2387,7 @@
                 matchPlacedSlots = savedMatchTeamsData[teamName].placedSlots || savedMatchTeamsData[teamName].placed || {};
                 matchBenchPlayers = savedMatchTeamsData[teamName].bench || {};
                 if(savedMatchTeamsData[teamName].players) {
-                    playersData = savedMatchTeamsData[teamName].players;
+                    playersData = savedMatchTeamsData[teamName].players.map(normalizePlayerScores);
                 }
                 syncAllToCloud();
                 renderMatchUI();
@@ -2420,7 +2490,7 @@
             if(savedTeamsData[teamName]) {
                 placedSlots = savedTeamsData[teamName].placedSlots || savedTeamsData[teamName].placed || {};
                 if(savedTeamsData[teamName].players) {
-                    playersData = savedTeamsData[teamName].players;
+                    playersData = savedTeamsData[teamName].players.map(normalizePlayerScores);
                 }
                 syncAllToCloud();
                 renderTacticsUI();
@@ -2624,7 +2694,7 @@
                     </div>
 
                     <div class="criterion-control-box">
-                        <label for="workout-criterion-select" style="margin-bottom:0.2rem;">Styrkriterium:</label>
+                        <label for="workout-criterion-select" style="margin-bottom:0.2rem;">Styrkriterium (från Nivåmatris):</label>
                         <select id="workout-criterion-select" onchange="setWorkoutCriterion(this.value)" style="margin-bottom:0.5rem; padding:0.45rem; font-size:0.9rem;">
                             <option value="weighted" selected>Viktat helhetsindex (35% Teknik, 35% Taktik, 20% Fysik, 10% Ment)</option>
                             <option value="tech">Teknik</option>
@@ -2731,19 +2801,19 @@
         <!-- TAB 2: NIVÅMATRIS -->
         <div id="levels" class="tab-content">
             <div class="card">
-                <h2>Spelarnivåer &amp; Matris (1–5)</h2>
-                <p style="font-size:0.8rem; color:#6c757d; margin-bottom:0.75rem;">Ändra siffrorna (1–5) direkt i tabellen. Kolumnrubrikerna följer med vid skrollning. Både inmatningsrutor och snittkolumnen färgas automatiskt efter nivå. Klicka på kolumnrubrikerna för att sortera!</p>
+                <h2>Spelarnivåer &amp; Matris (1.0–5.0, steg 0.5)</h2>
+                <p style="font-size:0.8rem; color:#6c757d; margin-bottom:0.75rem;">Enda platsen där nivåbedömningen redigeras. Ange värden från <strong>1.0</strong> till <strong>5.0</strong> i steg om <strong>0.5</strong> (t.ex. 2.5). Ändringarna sparas och speglas automatiskt till Träning, Lag/Match, Taktik och Trupp. Klicka på kolumnrubrikerna för att sortera.</p>
                 
                 <div style="overflow-x:auto; margin-bottom: 1rem;">
                     <table class="criteria-table">
                         <thead>
                             <tr>
                                 <th style="background:#333; width:15%;">Kategori</th>
-                                <th class="crit-l1" style="width:17%;">Nivå 1 (Lätt)</th>
-                                <th class="crit-l2" style="width:17%;">Nivå 2 (Lätt/medel)</th>
-                                <th class="crit-l3" style="width:17%;">Nivå 3 (Medel)</th>
-                                <th class="crit-l4" style="width:17%;">Nivå 4 (Medel/svår)</th>
-                                <th class="crit-l5" style="width:17%;">Nivå 5 (Svår)</th>
+                                <th class="crit-l1" style="width:17%;">Nivå 1 (1.0–1.5)</th>
+                                <th class="crit-l2" style="width:17%;">Nivå 2 (2.0–2.5)</th>
+                                <th class="crit-l3" style="width:17%;">Nivå 3 (3.0–3.5)</th>
+                                <th class="crit-l4" style="width:17%;">Nivå 4 (4.0)</th>
+                                <th class="crit-l5" style="width:17%;">Nivå 5 (4.5–5.0)</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -2793,6 +2863,7 @@
                                 <th onclick="sortMatrix('ment')">Mentalitet ↕</th>
                                 <th onclick="sortMatrix('phys')">Fysik ↕</th>
                                 <th onclick="sortMatrix('avg')">Snitt ↕</th>
+                                <th onclick="sortMatrix('weighted')">Viktat ↕</th>
                                 <th>-</th>
                             </tr>
                         </thead>
@@ -2820,7 +2891,7 @@
                     <label style="margin-bottom:0.2rem;">Sök spelare på namn:</label>
                     <input type="text" id="tactics-search" placeholder="Skriv för att söka..." oninput="renderTacticsUI()" style="margin-bottom: 0.5rem;">
                     
-                    <label style="margin-bottom:0.2rem;">Visa nivåer (flerval):</label>
+                    <label style="margin-bottom:0.2rem;">Visa nivåer (flerval – hämtas från Nivåmatris):</label>
                     <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; font-weight: 600;">
                         <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="tactics-lvl-1" checked onchange="renderTacticsUI()"> Nivå 1</label>
                         <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="tactics-lvl-2" checked onchange="renderTacticsUI()"> Nivå 2</label>
@@ -2888,7 +2959,7 @@
                         <option value="11v11-442">11v11 (4-4-2)</option>
                     </select>
 
-                    <label>Fördelning efter nivå &amp; position:</label>
+                    <label>Fördelning efter nivå &amp; position (från Nivåmatris):</label>
                     <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
                         <button type="button" class="btn match-mode-btn active-btn" data-mode="balanced" onclick="setMatchMode('balanced')" style="flex:1; padding: 0.5rem;">Blandade nivåer</button>
                         <button type="button" class="btn match-mode-btn" data-mode="stratified" onclick="setMatchMode('stratified')" style="flex:1; padding: 0.5rem;">Samma nivå</button>
@@ -2994,6 +3065,7 @@
         <div id="squad" class="tab-content">
             <div class="card">
                 <h2>Trupphantering <span id="squad-player-count" style="font-size: 0.8rem; font-weight: normal; color: #6c757d; margin-left: 0.5rem;"></span></h2>
+                <p style="font-size:0.8rem; color:#6c757d; margin-bottom:0.65rem;">Nivåbedömningen redigeras enbart under fliken <strong>Nivåer</strong> och visas här som speglad data.</p>
                 <div class="add-player-box">
                     <input type="text" id="new-player-name" placeholder="Ny spelares namn...">
                     <button class="btn" style="width: auto; padding: 0.6rem 1rem;" onclick="addPlayer()">Lägg till</button>
