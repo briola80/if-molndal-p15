@@ -892,7 +892,6 @@
                 if (isSavingToCloud) return;
 
                 if (!doc.exists) {
-                    // Första gången dokumentet skapas: ladda upp nuvarande data så alla enheter har samma utgångsläge
                     syncAllToCloud();
                     return;
                 }
@@ -957,6 +956,7 @@
         function getRoundedLevelInt(val) {
             return Math.max(1, Math.min(5, Math.round(val)));
         }
+
         const AI_ENDPOINT = "https://if-molndal-p15.briola1980.workers.dev/api/ai";
 
         const aiState = {
@@ -972,17 +972,54 @@
             if (!players || players.length < 2) {
                 throw new Error("Välj minst 2 spelare först.");
             }
-            function getSelectedTrainingPlayers() {
-            const checkedBoxes = Array.from(document.querySelectorAll('#generator input[type="checkbox"]:checked'));
-            const checkedIds = checkedBoxes
-                .map(cb => cb.value || cb.dataset.playerId || cb.id)
-                .filter(Boolean);
 
-            const allPlayers = Array.isArray(window.players) ? window.players : (typeof players !== "undefined" ? players : []);
-            if (checkedIds.length > 0 && allPlayers.length > 0) {
-                const matched = allPlayers.filter(p =>
-                    checkedIds.includes(String(p.id)) || checkedIds.includes(String(p.name))
-                );
+            const token = await user.getIdToken();
+            const payload = {
+                mode,
+                format,
+                count,
+                balanceType,
+                instruction: instruction.trim(),
+                locked,
+                currentProposal: aiState[mode]?.proposal || null,
+                players: players.map(p => ({
+                    id: p.id,
+                    name: p.name,
+                    avgLevel: parseFloat(getPlayerLevel(p)),
+                    tact: p.tact,
+                    tech: p.tech,
+                    ment: p.ment,
+                    phys: p.phys,
+                    preferredPositions: p.preferredPositions || (p.position ? [p.position] : [])
+                }))
+            };
+
+            const res = await fetch(AI_ENDPOINT, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const data = await res.json();
+            if (!res.ok || data.error) {
+                throw new Error(data.error || "AI-anropet misslyckades.");
+            }
+
+            aiState[mode].proposal = data;
+            return data;
+        }
+
+        function getSelectedTrainingPlayers() {
+            const allPlayers = Array.isArray(playersData) ? playersData : [];
+            const checkedBoxes = Array.from(document.querySelectorAll('.workout-att-chk:checked'));
+            if (checkedBoxes.length > 0 && allPlayers.length > 0) {
+                const checkedIds = checkedBoxes
+                    .map(cb => parseInt(cb.getAttribute('data-player-id'), 10))
+                    .filter(id => !Number.isNaN(id));
+                const matched = allPlayers.filter(p => checkedIds.includes(p.id));
                 if (matched.length >= 2) return matched;
             }
             return allPlayers;
@@ -1074,45 +1111,6 @@
             if (promptEl) promptEl.value = "";
             renderTrainingAIProposal(null);
         };
-
-            const token = await user.getIdToken();
-            const payload = {
-                mode,
-                format,
-                count,
-                balanceType,
-                instruction: instruction.trim(),
-                locked,
-                currentProposal: aiState[mode]?.proposal || null,
-                players: players.map(p => ({
-                    id: p.id,
-                    name: p.name,
-                    avgLevel: parseFloat(getPlayerLevel(p)),
-                    tact: p.tact,
-                    tech: p.tech,
-                    ment: p.ment,
-                    phys: p.phys,
-                    preferredPositions: p.preferredPositions || (p.position ? [p.position] : [])
-                }))
-            };
-
-            const res = await fetch(AI_ENDPOINT, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
-                body: JSON.stringify(payload)
-            });
-
-            const data = await res.json();
-            if (!res.ok || data.error) {
-                throw new Error(data.error || "AI-anropet misslyckades.");
-            }
-
-            aiState[mode].proposal = data;
-            return data;
-        }
 
         window.saveCustomExercise = function() {
             const name = document.getElementById('custom-exercise-name').value.trim();
@@ -1289,56 +1287,56 @@
         };
 
         function sortPlayersList() {
-    const col = currentSortCol || 'name';
-    const asc = currentSortCol ? sortAsc : true;
+            const col = currentSortCol || 'name';
+            const asc = currentSortCol ? sortAsc : true;
 
-    playersData.sort((a, b) => {
-        let valA, valB;
-        if (col === 'name') {
-            valA = String(a.name || '').trim();
-            valB = String(b.name || '').trim();
-            return asc
-                ? valA.localeCompare(valB, 'sv', { sensitivity: 'base' })
-                : valB.localeCompare(valA, 'sv', { sensitivity: 'base' });
-        } else if (col === 'avg') {
-            valA = parseFloat(getPlayerLevel(a));
-            valB = parseFloat(getPlayerLevel(b));
-        } else {
-            valA = a[col];
-            valB = b[col];
+            playersData.sort((a, b) => {
+                let valA, valB;
+                if (col === 'name') {
+                    valA = String(a.name || '').trim();
+                    valB = String(b.name || '').trim();
+                    return asc
+                        ? valA.localeCompare(valB, 'sv', { sensitivity: 'base' })
+                        : valB.localeCompare(valA, 'sv', { sensitivity: 'base' });
+                } else if (col === 'avg') {
+                    valA = parseFloat(getPlayerLevel(a));
+                    valB = parseFloat(getPlayerLevel(b));
+                } else {
+                    valA = a[col];
+                    valB = b[col];
+                }
+
+                if (valA < valB) return asc ? -1 : 1;
+                if (valA > valB) return asc ? 1 : -1;
+                return String(a.name || '').localeCompare(String(b.name || ''), 'sv', { sensitivity: 'base' });
+            });
         }
 
-        if (valA < valB) return asc ? -1 : 1;
-        if (valA > valB) return asc ? 1 : -1;
-        return String(a.name || '').localeCompare(String(b.name || ''), 'sv', { sensitivity: 'base' });
-    });
-}
+        window.addPlayer = function() {
+            const nameInput = document.getElementById('new-player-name');
+            const name = nameInput.value.trim();
+            if (!name) { alert("Skriv in ett namn."); return; }
 
-window.addPlayer = function() {
-    const nameInput = document.getElementById('new-player-name');
-    const name = nameInput.value.trim();
-    if (!name) { alert("Skriv in ett namn."); return; }
+            playersData.push({
+                id: Date.now(),
+                name: name,
+                tact: 2,
+                tech: 2,
+                ment: 2,
+                phys: 2,
+                position: "MM",
+                preferredPositions: ["MM"]
+            });
 
-    playersData.push({
-        id: Date.now(),
-        name: name,
-        tact: 2,
-        tech: 2,
-        ment: 2,
-        phys: 2,
-        position: "MM",
-        preferredPositions: ["MM"]
-    });
-
-    sortPlayersList();
-    savePlayersToStorage();
-    nameInput.value = "";
-    renderPlayerRows();
-    renderMatrixTable();
-    renderTacticsUI();
-    renderMatchUI();
-    renderWorkoutAttendance();
-};
+            sortPlayersList();
+            savePlayersToStorage();
+            nameInput.value = "";
+            renderPlayerRows();
+            renderMatrixTable();
+            renderTacticsUI();
+            renderMatchUI();
+            renderWorkoutAttendance();
+        };
 
         window.removePlayer = function(id) {
             const pToRemove = playersData.find(p => p.id === id);
@@ -2091,40 +2089,40 @@ window.addPlayer = function() {
             <div class="card">
                 <h2>Skapa Träningspass &amp; Närvaro</h2>
                 <div id="ai-training-panel" class="ai-panel" style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin: 16px 0; background: #f8fafc;">
-    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-        <strong>AI-bollplank: Träningsgrupper</strong>
-        <div style="display: flex; gap: 8px; align-items: center;">
-            <label for="ai-training-count">Antal grupper:</label>
-            <select id="ai-training-count">
-                <option value="2" selected>2 grupper</option>
-                <option value="3">3 grupper</option>
-                <option value="4">4 grupper</option>
-            </select>
-            <select id="ai-training-balance">
-                <option value="balanced" selected>Jämna nivåer</option>
-                <option value="skill_focus">Fokus på färdighet/tempo</option>
-            </select>
-        </div>
-    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+                        <strong>AI-bollplank: Träningsgrupper</strong>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                            <label for="ai-training-count">Antal grupper:</label>
+                            <select id="ai-training-count">
+                                <option value="2" selected>2 grupper</option>
+                                <option value="3">3 grupper</option>
+                                <option value="4">4 grupper</option>
+                            </select>
+                            <select id="ai-training-balance">
+                                <option value="balanced" selected>Jämna nivåer</option>
+                                <option value="skill_focus">Fokus på färdighet/tempo</option>
+                            </select>
+                        </div>
+                    </div>
 
-    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-        <input
-            type="text"
-            id="ai-training-prompt"
-            placeholder="T.ex. Dela i 3 jämna grupper, håll X och Y i samma grupp..."
-            style="flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8;"
-        />
-        <button type="button" id="ai-training-ask-btn" onclick="handleTrainingAIAsk()">
-            Fråga AI
-        </button>
-        <button type="button" id="ai-training-reset-btn" onclick="resetTrainingAI()" style="display: none;">
-            Rensa bollplank
-        </button>
-    </div>
+                    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+                        <input
+                            type="text"
+                            id="ai-training-prompt"
+                            placeholder="T.ex. Dela i 3 jämna grupper, håll X och Y i samma grupp..."
+                            style="flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8;"
+                        />
+                        <button type="button" id="ai-training-ask-btn" onclick="handleTrainingAIAsk()">
+                            Fråga AI
+                        </button>
+                        <button type="button" id="ai-training-reset-btn" onclick="resetTrainingAI()" style="display: none;">
+                            Rensa bollplank
+                        </button>
+                    </div>
 
-    <div id="ai-training-status" style="margin-top: 10px; font-size: 0.9rem; color: #334155;"></div>
-    <div id="ai-training-result" style="margin-top: 12px;"></div>
-</div>
+                    <div id="ai-training-status" style="margin-top: 10px; font-size: 0.9rem; color: #334155;"></div>
+                    <div id="ai-training-result" style="margin-top: 12px;"></div>
+                </div>
                 
                 <h3>📋 Närvarande spelare</h3>
                 <p style="font-size: 0.8rem; color: #6c757d; margin-bottom: 0.5rem;">Bocka av vilka som är på plats (hämtas från truppen):</p>
