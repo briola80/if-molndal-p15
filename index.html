@@ -1871,7 +1871,7 @@
         const renderRatingSelect = (field) => {
             const currentVal = normalizeRating(p[field], 2.5);
             const tier = getRatingTier(currentVal);
-            const optionsHtml = ratingOptions.map(val => {
+            const optionsHtml = ratingOptions.map((val) => {
                 const formatted = val.toFixed(1);
                 const selected = Math.abs(currentVal - val) < 0.01 ? 'selected' : '';
                 return `<option value="${formatted}" ${selected}>${formatted}</option>`;
