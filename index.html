@@ -1030,29 +1030,45 @@
             const resetBtn = document.getElementById('ai-training-reset-btn');
             if (!resultEl) return;
 
-            if (!proposal || !Array.isArray(proposal.teams)) {
+            if (!proposal) {
                 resultEl.innerHTML = "";
                 if (resetBtn) resetBtn.style.display = "none";
                 return;
             }
 
+            const teamsList = Array.isArray(proposal.teams)
+                ? proposal.teams
+                : Array.isArray(proposal.groups)
+                    ? proposal.groups
+                    : Array.isArray(proposal)
+                        ? proposal
+                        : null;
+
+            if (!teamsList || teamsList.length === 0) {
+                if (resetBtn) resetBtn.style.display = "inline-block";
+                resultEl.innerHTML = `<pre style="white-space: pre-wrap; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem;">${JSON.stringify(proposal, null, 2)}</pre>`;
+                return;
+            }
+
             if (resetBtn) resetBtn.style.display = "inline-block";
 
-            const teamsHtml = proposal.teams.map(team => {
+            const teamsHtml = teamsList.map((team, idx) => {
                 const playersList = []
                     .concat(Array.isArray(team.starters) ? team.starters : [])
                     .concat(Array.isArray(team.bench) ? team.bench : [])
-                    .concat(Array.isArray(team.players) ? team.players : []);
+                    .concat(Array.isArray(team.players) ? team.players : [])
+                    .concat(Array.isArray(team.members) ? team.members : []);
 
                 const namesHtml = playersList.length > 0
-                    ? playersList.map(sp => `<li>${sp.name || sp}</li>`).join("")
+                    ? playersList.map(sp => `<li>${typeof sp === "string" ? sp : (sp.name || JSON.stringify(sp))}</li>`).join("")
                     : "<li>Inga spelare listade</li>";
 
-                const avgText = typeof team.avgLevel === "number" ? ` (snitt ${team.avgLevel.toFixed(1)})` : "";
+                const avgVal = typeof team.avgLevel === "number" ? team.avgLevel : parseFloat(team.avgLevel);
+                const avgText = !Number.isNaN(avgVal) ? ` (snitt ${avgVal.toFixed(1)})` : "";
 
                 return `
                     <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #ffffff;">
-                        <div style="font-weight: 600; margin-bottom: 6px;">${team.name || "Grupp"}${avgText}</div>
+                        <div style="font-weight: 600; margin-bottom: 6px;">${team.name || `Grupp ${idx + 1}`}${avgText}</div>
                         <ul style="margin: 0; padding-left: 18px;">${namesHtml}</ul>
                     </div>
                 `;
