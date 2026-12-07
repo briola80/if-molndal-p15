@@ -52,6 +52,10 @@
         let selectedGroupCount = 3; // Standardvärde 3 grupper
         let selectedWorkoutMode = 'balanced'; // Standard: blandade nivåer
 
+        let selectedMatchTeamCount = 2; // Standard: 2 lag för match/cup
+        let selectedMatchMode = 'balanced'; // Standard: blandade nivåer
+        let currentMatchProposals = [];
+
         window.setGroupCount = function(count) {
             selectedGroupCount = count;
             document.querySelectorAll('.group-count-btn').forEach(btn => {
@@ -67,6 +71,28 @@
             selectedWorkoutMode = mode;
             document.querySelectorAll('.workout-mode-btn').forEach(btn => {
                 if(btn.getAttribute('data-mode') === mode) {
+                    btn.classList.add('active-btn');
+                } else {
+                    btn.classList.remove('active-btn');
+                }
+            });
+        };
+
+        window.setMatchTeamCount = function(count) {
+            selectedMatchTeamCount = count;
+            document.querySelectorAll('.match-count-btn').forEach(btn => {
+                if (parseInt(btn.getAttribute('data-count'), 10) === count) {
+                    btn.classList.add('active-btn');
+                } else {
+                    btn.classList.remove('active-btn');
+                }
+            });
+        };
+
+        window.setMatchMode = function(mode) {
+            selectedMatchMode = mode;
+            document.querySelectorAll('.match-mode-btn').forEach(btn => {
+                if (btn.getAttribute('data-mode') === mode) {
                     btn.classList.add('active-btn');
                 } else {
                     btn.classList.remove('active-btn');
@@ -391,7 +417,8 @@
     button.btn-success:hover { background-color: #1b5e20; }
 
     /* Tydlig stil för valda/aktiva knappar (krävs för god kontrast) */
-    .workout-mode-btn.active-btn, .group-count-btn.active-btn {
+    .workout-mode-btn.active-btn, .group-count-btn.active-btn,
+    .match-mode-btn.active-btn, .match-count-btn.active-btn {
         background-color: #212529 !important;
         color: #ffffff !important;
         border-color: #000000 !important;
@@ -848,6 +875,8 @@
             renderWorkoutAttendance();
             setGroupCount(3);
             setWorkoutMode('balanced');
+            setMatchTeamCount(2);
+            setMatchMode('balanced');
         }
 
         function writeLocalCache() {
@@ -1024,6 +1053,330 @@
             }
             return allPlayers;
         }
+
+        function getSelectedMatchParticipants() {
+            const allPlayers = Array.isArray(playersData) ? playersData : [];
+            const checkedBoxes = Array.from(document.querySelectorAll('.match-part-chk:checked'));
+            if (checkedBoxes.length > 0) {
+                const checkedIds = checkedBoxes
+                    .map(cb => parseInt(cb.getAttribute('data-player-id'), 10))
+                    .filter(id => !Number.isNaN(id));
+                return allPlayers.filter(p => checkedIds.includes(p.id));
+            }
+            return [];
+        }
+
+        function resolvePlayerRef(item) {
+            const allPlayers = Array.isArray(playersData) ? playersData : [];
+            const byId = new Map(allPlayers.map(p => [String(p.id), p]));
+            const byName = new Map(allPlayers.map(p => [String(p.name || "").trim().toLowerCase(), p]));
+
+            if (item && typeof item === "object") {
+                const foundById = item.playerId != null ? byId.get(String(item.playerId)) : (item.id != null ? byId.get(String(item.id)) : null);
+                const foundByName = item.name ? byName.get(String(item.name).trim().toLowerCase()) : null;
+                const match = foundById || foundByName;
+                if (match) {
+                    return {
+                        ...match,
+                        ...item,
+                        id: match.id,
+                        name: item.name || match.name,
+                        level: Number(item.level ?? item.avgLevel ?? getPlayerLevel(match)),
+                        positionSlot: item.position || item.role || item.pos || null
+                    };
+                }
+                return {
+                    id: item.id || item.playerId || null,
+                    name: item.name || "Okänd spelare",
+                    level: Number(item.level ?? item.avgLevel) || 2,
+                    preferredPositions: item.preferredPositions || ["MM"],
+                    positionSlot: item.position || item.role || item.pos || null
+                };
+            }
+
+            const nameStr = String(item || "").trim();
+            const match = byName.get(nameStr.toLowerCase());
+            return match
+                ? { ...match, level: parseFloat(getPlayerLevel(match)), preferredPositions: match.preferredPositions || [match.position || "MM"], positionSlot: null }
+                : { id: null, name: nameStr, level: 2, preferredPositions: ["MM"], positionSlot: null };
+        }
+
+        function buildTeamWithFormation(members, formationKey) {
+            const slotsTemplate = formationSlots[formationKey] || formationSlots["7v7-231"];
+            const slots = slotsTemplate.map((s, idx) => ({
+                slotKey: `match_slot_${idx}`,
+                posName: s.posName,
+                role: s.role,
+                coord: s.coord,
+                playerId: null,
+                player: null
+            }));
+
+            const remaining = [...members];
+
+            // 1. Placera om spelaren har en uttrycklig roll/position som matchar en ledig plats
+            remaining.forEach((p, i) => {
+                if (!p) return;
+                const explicitPos = String(p.positionSlot || "").trim().toLowerCase();
+                if (!explicitPos) return;
+                const slot = slots.find(s => !s.playerId && (s.posName.toLowerCase() === explicitPos || s.role.toLowerCase() === explicitPos));
+                if (slot && p.id != null) {
+                    slot.playerId = p.id;
+                    slot.player = p;
+                    remaining[i] = null;
+                }
+            });
+
+            // 2. Placera utifrån spelarens föredragna positioner
+            remaining.forEach((p, i) => {
+                if (!p || p.id == null) return;
+                const prefs = p.preferredPositions || (p.position ? [p.position] : ["MM"]);
+                for (const pref of prefs) {
+                    const pLower = String(pref || "").trim().toLowerCase();
+                    const slot = slots.find(s => !s.playerId && (s.role.toLowerCase() === pLower || s.posName.toLowerCase() === pLower));
+                    if (slot) {
+                        slot.playerId = p.id;
+                        slot.player = p;
+                        remaining[i] = null;
+                        break;
+                    }
+                }
+            });
+
+            // 3. Fyll kvarvarande lediga startplatser
+            remaining.forEach((p, i) => {
+                if (!p || p.id == null) return;
+                const slot = slots.find(s => !s.playerId);
+                if (slot) {
+                    slot.playerId = p.id;
+                    slot.player = p;
+                    remaining[i] = null;
+                }
+            });
+
+            const bench = remaining.filter(Boolean);
+            const allPlayersList = members.filter(Boolean);
+            const levels = allPlayersList.map(m => Number(m.level ?? getPlayerLevel(m))).filter(n => !Number.isNaN(n) && n > 0);
+            const avgLevel = levels.length ? (levels.reduce((a, b) => a + b, 0) / levels.length) : 0;
+
+            return {
+                slots,
+                bench,
+                players: allPlayersList,
+                avgLevel
+            };
+        }
+
+        function renderMatchTeamsCards(teams, modeLabel, formationKey, reasoning = "") {
+            const resultBox = document.getElementById("match-teams-result");
+            const contentBox = document.getElementById("match-teams-content");
+            const reasoningEl = document.getElementById("ai-match-reasoning");
+            const resetBtn = document.getElementById("ai-match-reset-btn");
+
+            if (reasoningEl) {
+                if (reasoning) {
+                    reasoningEl.style.display = "block";
+                    reasoningEl.innerHTML = `<strong>AI:s motivering:</strong> ${reasoning}`;
+                } else {
+                    reasoningEl.style.display = "none";
+                    reasoningEl.innerHTML = "";
+                }
+            }
+
+            if (resetBtn) {
+                resetBtn.style.display = aiState.match_teams.proposal ? "inline-block" : "none";
+            }
+
+            if (!resultBox || !contentBox) return;
+
+            currentMatchProposals = teams;
+            const totalPlayers = teams.reduce((sum, t) => sum + t.players.length, 0);
+
+            const headerHtml = `<h4>Lagförslag (${totalPlayers} deltagare · ${formationKey} · ${modeLabel}):</h4><hr style="margin:0.3rem 0">`;
+
+            const cardsHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.6rem; margin-top: 0.5rem;">` +
+                teams.map((t, idx) => {
+                    if (t.players.length === 0) return "";
+                    const avgText = t.avgLevel ? `Snitt: ${Number(t.avgLevel).toFixed(1)}` : "";
+                    const startersCount = t.slots.filter(s => s.playerId).length;
+                    const benchCount = t.bench.length;
+                    const listHtml = t.players.map((p, pIdx) => {
+                        const prefsText = (p.preferredPositions && p.preferredPositions.length) ? p.preferredPositions.join(", ") : (p.position || "MM");
+                        return `<li>${pIdx + 1}. <strong>${p.name}</strong> <span style="color:#6c757d; font-size:0.75rem;">(${prefsText})</span></li>`;
+                    }).join("");
+
+                    return `
+                        <div class="group-card" style="margin-top: 0; margin-bottom: 0; background: #f8fafc; border-color: #cbd5e1;">
+                            <h5 style="margin-bottom: 0.3rem; display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;">
+                                <span>${t.name || `Lag ${idx + 1}`} <span class="stats-span" style="font-size:0.75rem; font-weight:600; color:#495057;">(${t.players.length} st · ${avgText})</span></span>
+                                <button type="button" class="btn btn-success no-print" style="margin-top:0; width:auto; padding:0.25rem 0.55rem; font-size:0.75rem;" onclick="applyGeneratedMatchTeam(${idx})">Visa på plan ➔</button>
+                            </h5>
+                            <div style="font-size:0.75rem; color:#495057; margin-bottom:0.35rem;">Startelva: ${startersCount} · Ersättare: ${benchCount}</div>
+                            <ol style="padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 0;">${listHtml}</ol>
+                        </div>
+                    `;
+                }).join("") + `</div>`;
+
+            contentBox.innerHTML = headerHtml + cardsHtml;
+            resultBox.style.display = "block";
+        }
+
+        window.generateMatchTeams = function() {
+            const participants = getSelectedMatchParticipants();
+            if (participants.length === 0) {
+                alert("Markera minst en deltagande spelare för match eller cup.");
+                return;
+            }
+
+            const formationKey = document.getElementById("match-formation-select")?.value || "7v7-231";
+            const count = selectedMatchTeamCount || 2;
+            const mode = selectedMatchMode || "balanced";
+
+            const mapped = participants.map(p => ({
+                ...p,
+                level: parseFloat(getPlayerLevel(p)),
+                preferredPositions: p.preferredPositions || [p.position || "MM"]
+            }));
+
+            let buckets = Array.from({ length: count }, () => []);
+
+            if (mode === "stratified") {
+                mapped.sort((a, b) => a.level - b.level);
+                const size = Math.ceil(mapped.length / count);
+                let gIdx = 0;
+                mapped.forEach(p => {
+                    buckets[gIdx].push(p);
+                    if (buckets[gIdx].length >= size && gIdx < count - 1) gIdx++;
+                });
+            } else {
+                // Blandade nivåer (ormfördelning efter nivå)
+                mapped.sort((a, b) => b.level - a.level);
+                let gIdx = 0, inc = true;
+                mapped.forEach(p => {
+                    buckets[gIdx].push(p);
+                    if (inc) {
+                        gIdx++;
+                        if (gIdx >= count) { gIdx = count - 1; inc = false; }
+                    } else {
+                        gIdx--;
+                        if (gIdx < 0) { gIdx = 0; inc = true; }
+                    }
+                });
+            }
+
+            const teams = buckets.map((groupPlayers, idx) => {
+                const built = buildTeamWithFormation(groupPlayers, formationKey);
+                return {
+                    name: count === 1 ? "Matchtrupp" : `Lag ${idx + 1}`,
+                    ...built
+                };
+            });
+
+            const modeLabel = mode === "stratified" ? "Samma nivå" : "Blandade nivåer";
+            renderMatchTeamsCards(teams, modeLabel, formationKey, "");
+        };
+
+        window.applyGeneratedMatchTeam = function(teamIndex) {
+            const team = currentMatchProposals[teamIndex];
+            if (!team) return;
+
+            const newSlots = {};
+            team.slots.forEach(s => {
+                newSlots[s.slotKey] = {
+                    posName: s.posName,
+                    role: s.role,
+                    coord: s.coord,
+                    playerId: s.playerId || null
+                };
+            });
+
+            const newBench = {};
+            team.bench.forEach(p => {
+                if (p && p.id != null) newBench[p.id] = true;
+            });
+
+            matchPlacedSlots = newSlots;
+            matchBenchPlayers = newBench;
+            matchSelectedPlayerIds = [];
+            saveMatchPlacedSlotsToStorage();
+            renderMatchUI();
+        };
+
+        window.handleMatchAIAsk = async function() {
+            const promptEl = document.getElementById("ai-match-prompt");
+            const statusEl = document.getElementById("ai-match-status");
+            const askBtn = document.getElementById("ai-match-ask-btn");
+            const formationKey = document.getElementById("match-formation-select")?.value || "7v7-231";
+            const format = formationKey.split("-")[0] || "7v7";
+            const count = selectedMatchTeamCount || 2;
+            const balanceType = selectedMatchMode === "stratified" ? "stratified" : "balanced";
+            const instruction = promptEl?.value || "";
+            const participants = getSelectedMatchParticipants();
+
+            try {
+                if (participants.length < 2) {
+                    throw new Error("Markera minst 2 deltagare först.");
+                }
+                if (askBtn) askBtn.disabled = true;
+                aiState.match_teams.loading = true;
+                if (statusEl) statusEl.textContent = "Frågar AI om match-/cuplag...";
+
+                const proposal = await askTeamAI({
+                    mode: "match_teams",
+                    format,
+                    count,
+                    balanceType,
+                    instruction: `${instruction} (Formation: ${formationKey})`.trim(),
+                    players: participants
+                });
+
+                const rawList = Array.isArray(proposal?.teams)
+                    ? proposal.teams
+                    : Array.isArray(proposal?.groups)
+                        ? proposal.groups
+                        : [];
+
+                const teams = rawList.map((t, idx) => {
+                    const rawStar = Array.isArray(t.starters) ? t.starters : [];
+                    const rawBench = Array.isArray(t.bench) ? t.bench : [];
+                    const rawPlayers = Array.isArray(t.players) ? t.players : Array.isArray(t.members) ? t.members : [];
+                    const combined = [...rawStar, ...rawBench, ...rawPlayers].map(resolvePlayerRef).filter(m => m && m.name);
+                    const built = buildTeamWithFormation(combined, formationKey);
+                    return {
+                        name: t.name || `Lag ${idx + 1}`,
+                        ...built,
+                        avgLevel: typeof t.avgLevel === "number" ? t.avgLevel : built.avgLevel
+                    };
+                });
+
+                const modeLabel = balanceType === "stratified" ? "Samma nivå (AI)" : "Blandade nivåer (AI)";
+                renderMatchTeamsCards(teams, modeLabel, formationKey, proposal.reasoning || "");
+
+                if (teams.length > 0) {
+                    applyGeneratedMatchTeam(0);
+                }
+
+                if (statusEl) statusEl.textContent = "Förslag klart – skriv en ny instruktion i rutan och klicka Fråga AI för att bolla vidare.";
+                if (promptEl) promptEl.value = "";
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `Fel: ${err.message}`;
+            } finally {
+                aiState.match_teams.loading = false;
+                if (askBtn) askBtn.disabled = false;
+            }
+        };
+
+        window.resetMatchAI = function() {
+            aiState.match_teams.proposal = null;
+            const statusEl = document.getElementById("ai-match-status");
+            const promptEl = document.getElementById("ai-match-prompt");
+            const reasoningEl = document.getElementById("ai-match-reasoning");
+            const resetBtn = document.getElementById("ai-match-reset-btn");
+            if (statusEl) statusEl.textContent = "AI-bollplanket är rensat.";
+            if (promptEl) promptEl.value = "";
+            if (reasoningEl) { reasoningEl.style.display = "none"; reasoningEl.innerHTML = ""; }
+            if (resetBtn) resetBtn.style.display = "none";
+        };
 
         function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
             const rawList = Array.isArray(proposal?.teams)
@@ -1600,23 +1953,21 @@
             const benchBox = document.getElementById('match-sideline-bench-content');
             const avgBadge = document.getElementById('match-avg-badge');
             const searchInput = document.getElementById('match-search');
+            const countBadge = document.getElementById('match-participants-count');
             if(!squadContainer || !pitchTokens || !benchBox || !avgBadge) return;
 
             const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : "";
 
-            const activeLevels = [];
-            for(let i=1; i<=5; i++) {
-                const chk = document.getElementById(`match-lvl-${i}`);
-                if(chk && chk.checked) activeLevels.push(i);
-            }
+            // Bevara nuvarande deltagarval vid omritning, med alla valda från start
+            const existingCheckboxes = Array.from(document.querySelectorAll('.match-part-chk'));
+            const hasExistingState = existingCheckboxes.length > 0;
+            const prevCheckedSet = new Set(
+                existingCheckboxes
+                    .filter(cb => cb.checked)
+                    .map(cb => parseInt(cb.getAttribute('data-player-id'), 10))
+            );
 
-            const filteredPlayers = playersData.filter(p => {
-                const matchesName = p.name.toLowerCase().includes(searchQuery);
-                const avgNum = parseFloat(getPlayerLevel(p));
-                const roundedAvg = getRoundedLevelInt(avgNum);
-                const matchesLevel = activeLevels.includes(roundedAvg);
-                return matchesName && matchesLevel;
-            });
+            const filteredPlayers = playersData.filter(p => p.name.toLowerCase().includes(searchQuery));
 
             const playerMatchSlotMap = {};
             Object.keys(matchPlacedSlots).forEach(sk => {
@@ -1629,38 +1980,38 @@
             squadContainer.innerHTML = filteredPlayers.map((p) => {
                 const isPlaced = placedMatchPlayerIds.includes(p.id);
                 const isBench = matchBenchPlayers[p.id] !== undefined;
-                const isSelected = matchSelectedPlayerIds.includes(p.id);
                 const avgNum = parseFloat(getPlayerLevel(p));
-                const roundedAvg = getRoundedLevelInt(avgNum);
+                const isChecked = hasExistingState ? prevCheckedSet.has(p.id) : true;
+                const prefs = (p.preferredPositions && p.preferredPositions.length) ? p.preferredPositions.join(", ") : (p.position || "MM");
 
                 let currentAssignedVal = "";
                 if (isBench) currentAssignedVal = "ERSATTARE";
                 else if (playerMatchSlotMap[p.id]) currentAssignedVal = playerMatchSlotMap[p.id];
 
                 let statusBadge = '';
-                if(isPlaced) statusBadge = '<span style="color:#1565c0; font-size:0.75rem;">(Startelva)</span>';
-                if(isBench) statusBadge = '<span style="color:#f57c00; font-size:0.75rem;">(Ersättare)</span>';
+                if(isPlaced) statusBadge = '<span style="color:#1565c0; font-size:0.75rem; font-weight:600;">(Plan)</span>';
+                if(isBench) statusBadge = '<span style="color:#d97706; font-size:0.75rem; font-weight:600;">(Bänk)</span>';
 
                 return `
                     <div class="tactics-player-row ${isPlaced ? 'placed' : ''} ${isBench ? 'bench' : ''}">
                         <div class="tactics-player-info">
-                            <div class="tactics-player-left" onclick="toggleMatchSelection(${p.id})">
-                                <strong style="cursor:pointer;">${p.name}</strong>
-                                <span class="badge-level-${roundedAvg}" style="font-size:0.65rem; padding:0.1rem 0.3rem;">Snitt: ${avgNum.toFixed(1)}</span>
+                            <label class="tactics-player-left" style="margin-bottom:0; font-weight:normal;">
+                                <input type="checkbox" class="match-part-chk" data-player-id="${p.id}" ${isChecked ? 'checked' : ''} onchange="updateMatchParticipantCount()" style="width:auto; margin-bottom:0;">
+                                <strong>${p.name}</strong>
+                                <span style="font-size:0.72rem; color:#6c757d;">${prefs} · Snitt ${avgNum.toFixed(1)}</span>
                                 ${statusBadge}
-                            </div>
-                            <div style="display: flex; align-items: center; gap: 0.4rem;">
-                                <select class="tactics-pos-select" onchange="assignPlayerToMatchRole(${p.id}, this.value)" onclick="event.stopPropagation()">
-                                    <option value="" ${!currentAssignedVal ? 'selected' : ''} disabled>Välj roll/pos...</option>
-                                    <option value="ERSATTARE" ${currentAssignedVal === 'ERSATTARE' ? 'selected' : ''}>Ersättare</option>
-                                    ${Object.keys(matchPlacedSlots).map(sk => `<option value="${sk}" ${currentAssignedVal === sk ? 'selected' : ''}>Start: ${matchPlacedSlots[sk].posName}</option>`).join('')}
-                                </select>
-                                <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleMatchSelection(${p.id})">
-                            </div>
+                            </label>
+                            <select class="tactics-pos-select" onchange="assignPlayerToMatchRole(${p.id}, this.value)" onclick="event.stopPropagation()">
+                                <option value="" ${!currentAssignedVal ? 'selected' : ''} disabled>Position...</option>
+                                <option value="ERSATTARE" ${currentAssignedVal === 'ERSATTARE' ? 'selected' : ''}>Ersättare</option>
+                                ${Object.keys(matchPlacedSlots).map(sk => `<option value="${sk}" ${currentAssignedVal === sk ? 'selected' : ''}>${matchPlacedSlots[sk].posName}</option>`).join('')}
+                            </select>
                         </div>
                     </div>
                 `;
             }).join('');
+
+            updateMatchParticipantCount();
 
             const benchIds = Object.keys(matchBenchPlayers);
             if(benchIds.length === 0) {
@@ -1729,9 +2080,19 @@
             }
         }
 
+        window.updateMatchParticipantCount = function() {
+            const countBadge = document.getElementById("match-participants-count");
+            if (!countBadge) return;
+            const checked = document.querySelectorAll(".match-part-chk:checked").length;
+            const total = playersData.length;
+            countBadge.textContent = `${checked} av ${total} deltagare valda`;
+        };
+
         window.applyMatchFormation = function(formName) {
             const slots = formationSlots[formName];
             if (!slots) return;
+            const sel = document.getElementById("match-formation-select");
+            if (sel) sel.value = formName;
             matchPlacedSlots = {};
             slots.forEach((s, idx) => {
                 const slotKey = `match_slot_${idx}`;
@@ -1762,7 +2123,7 @@
                 if (slot.playerId) {
                     slot.playerId = null;
                 } else {
-                    alert(`Plats: ${slot.posName}. Markera en spelare i listan ovan och klicka här för att placera.`);
+                    alert(`Plats: ${slot.posName}. Välj spelarens position i listan ovan eller klicka på en utplacerad spelare för att flytta.`);
                 }
             }
             saveMatchPlacedSlotsToStorage();
@@ -1801,8 +2162,10 @@
         };
 
         window.selectAllMatchPlayers = function(status) {
-            matchSelectedPlayerIds = status ? playersData.map(p => p.id) : [];
-            renderMatchUI();
+            document.querySelectorAll('.match-part-chk').forEach(chk => {
+                chk.checked = !!status;
+            });
+            updateMatchParticipantCount();
         };
 
         window.clearMatchTactics = function() { 
@@ -2034,58 +2397,24 @@
             const group = currentGeneratedGroups[groupIndex];
             if (!group || group.length === 0) return;
 
-            matchPlacedSlots = {};
-            matchBenchPlayers = {};
-
-            if (Object.keys(matchPlacedSlots).length === 0) {
-                const defaultSlots = formationSlots["7v7-231"];
-                defaultSlots.forEach((s, idx) => {
-                    const slotKey = `match_slot_${idx}`;
-                    matchPlacedSlots[slotKey] = {
-                        posName: s.posName,
-                        role: s.role,
-                        coord: s.coord,
-                        playerId: null
-                    };
-                });
-            }
-
-            let unplaced = [];
-
-            group.forEach(p => {
-                let placed = false;
-                const prefs = p.preferredPositions || ["MM"];
-                
-                for (let pref of prefs) {
-                    for (let sk of Object.keys(matchPlacedSlots)) {
-                        if (!matchPlacedSlots[sk].playerId && matchPlacedSlots[sk].role.toLowerCase() === pref.toLowerCase()) {
-                            matchPlacedSlots[sk].playerId = p.id;
-                            placed = true;
-                            break;
-                        }
-                    }
-                    if (placed) break;
-                }
-
-                if (!placed) {
-                    for (let sk of Object.keys(matchPlacedSlots)) {
-                        if (!matchPlacedSlots[sk].playerId) {
-                            matchPlacedSlots[sk].playerId = p.id;
-                            placed = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!placed) {
-                    unplaced.push(p.id);
-                }
+            const built = buildTeamWithFormation(group, "7v7-231");
+            const newSlots = {};
+            built.slots.forEach(s => {
+                newSlots[s.slotKey] = {
+                    posName: s.posName,
+                    role: s.role,
+                    coord: s.coord,
+                    playerId: s.playerId || null
+                };
             });
 
-            unplaced.forEach(pid => {
-                matchBenchPlayers[pid] = true;
+            const newBench = {};
+            built.bench.forEach(p => {
+                if (p && p.id != null) newBench[p.id] = true;
             });
 
+            matchPlacedSlots = newSlots;
+            matchBenchPlayers = newBench;
             saveMatchPlacedSlotsToStorage();
             renderMatchUI();
 
@@ -2396,49 +2725,88 @@
             </div>
         </div>
 
-        <!-- TAB 4: LAG / MATCH -->
+        <!-- TAB 4: LAG / MATCH & CUP -->
         <div id="match" class="tab-content">
             <div class="card">
-                <h2 class="no-print">⚽ Matchlag &amp; Ersättare</h2>
-                
-                <div class="no-print" style="background: #f1f3f5; padding: 0.6rem; border-radius: 6px; margin-bottom: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem;">
-                    <label style="margin-bottom:0;">Sparade matchtrupper:</label>
-                    <div style="display: flex; gap: 0.5rem;">
-                        <select id="match-saved-teams-select" style="margin-bottom:0; flex:1;"></select>
-                        <button class="btn btn-secondary" style="margin-top:0; width:auto; padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="loadSelectedMatchTeam()">Ladda lag</button>
+                <h2 class="no-print">⚽ Match &amp; Cup – Lagindelning</h2>
+
+                <!-- DELTAGARE I MATCH / CUP -->
+                <div class="no-print" style="margin-bottom: 0.9rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.35rem; flex-wrap:wrap;">
+                        <label style="margin-bottom:0;">Deltagare i match / cup:</label>
+                        <span id="match-participants-count" style="font-size:0.78rem; font-weight:600; color:#495057;">0 deltagare valda</span>
                     </div>
-                    <button class="btn" style="padding:0.4rem; font-size:0.8rem; background-color: #1976d2;" onclick="saveCurrentMatchTeamAsNamed()">💾 Spara matchlag inkl. ersättare &amp; info...</button>
+                    <input type="text" id="match-search" placeholder="Sök spelare..." oninput="renderMatchUI()" style="margin-bottom:0.45rem;">
+                    <div style="display:flex; gap:0.4rem; margin-bottom:0.5rem;">
+                        <button type="button" class="btn" style="padding:0.35rem; font-size:0.78rem;" onclick="selectAllMatchPlayers(true)">Markera alla</button>
+                        <button type="button" class="btn btn-secondary" style="margin-top:0; padding:0.35rem; font-size:0.78rem;" onclick="selectAllMatchPlayers(false)">Avmarkera alla</button>
+                    </div>
+                    <div class="tactics-squad-container" id="match-squad-list"></div>
                 </div>
 
-                <div class="no-print" style="background: #e9ecef; padding: 0.6rem; border-radius: 6px; margin-bottom: 0.75rem;">
-                    <label style="margin-bottom:0.2rem;">Sök spelare på namn:</label>
-                    <input type="text" id="match-search" placeholder="Skriv för att söka..." oninput="renderMatchUI()" style="margin-bottom: 0.5rem;">
-                    
-                    <label style="margin-bottom:0.2rem;">Visa nivåer (flerval):</label>
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.85rem; font-weight: 600;">
-                        <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="match-lvl-1" checked onchange="renderMatchUI()"> Nivå 1</label>
-                        <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="match-lvl-2" checked onchange="renderMatchUI()"> Nivå 2</label>
-                        <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="match-lvl-3" checked onchange="renderMatchUI()"> Nivå 3</label>
-                        <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="match-lvl-4" checked onchange="renderMatchUI()"> Nivå 4</label>
-                        <label style="display:flex; align-items:center; gap:0.2rem; cursor:pointer;"><input type="checkbox" id="match-lvl-5" checked onchange="renderMatchUI()"> Nivå 5</label>
+                <!-- SAMMANSLAGEN LAG- & CUPPANEL + AI-BOLLPLANK -->
+                <div class="no-print" style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-bottom: 0.5rem;">🏆 Skapa match- eller cuplag (nivå, position &amp; formation)</h3>
+
+                    <label for="match-formation-select">Formation / spelform:</label>
+                    <select id="match-formation-select" onchange="applyMatchFormation(this.value)" style="margin-bottom: 0.75rem;">
+                        <option value="7v7-231" selected>7v7 (2-3-1)</option>
+                        <option value="9v9-332">9v9 (3-3-2)</option>
+                        <option value="9v9-1323">9v9 (1-3-2-3)</option>
+                        <option value="11v11-433">11v11 (4-3-3)</option>
+                        <option value="11v11-442">11v11 (4-4-2)</option>
+                    </select>
+
+                    <label>Fördelning efter nivå &amp; position:</label>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
+                        <button type="button" class="btn match-mode-btn active-btn" data-mode="balanced" onclick="setMatchMode('balanced')" style="flex:1; padding: 0.5rem;">Blandade nivåer</button>
+                        <button type="button" class="btn match-mode-btn" data-mode="stratified" onclick="setMatchMode('stratified')" style="flex:1; padding: 0.5rem;">Samma nivå</button>
+                    </div>
+
+                    <label>Antal lag (1 = matchtrupp, 2–5 = cuplag):</label>
+                    <div style="display: flex; gap: 0.3rem; margin-bottom: 0.75rem;">
+                        <button type="button" class="btn match-count-btn" data-count="1" onclick="setMatchTeamCount(1)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">1</button>
+                        <button type="button" class="btn match-count-btn active-btn" data-count="2" onclick="setMatchTeamCount(2)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">2</button>
+                        <button type="button" class="btn match-count-btn" data-count="3" onclick="setMatchTeamCount(3)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">3</button>
+                        <button type="button" class="btn match-count-btn" data-count="4" onclick="setMatchTeamCount(4)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">4</button>
+                        <button type="button" class="btn match-count-btn" data-count="5" onclick="setMatchTeamCount(5)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">5</button>
+                    </div>
+
+                    <button type="button" class="btn btn-success" onclick="generateMatchTeams()" style="margin-top: 0.25rem;">
+                        ⚽ Skapa lag från deltagare
+                    </button>
+
+                    <div style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed #cbd5e1;">
+                        <label for="ai-match-prompt" style="margin-bottom: 0.3rem;">✨ AI-bollplank för serie &amp; cup (nivå, position &amp; önskemål):</label>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input
+                                type="text"
+                                id="ai-match-prompt"
+                                placeholder="T.ex. Jämna cuplag, säkerställ målvakt/yttrar, håll ihop kompisar..."
+                                style="flex: 1; min-width: 210px; margin-bottom: 0; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #94a3b8;"
+                            />
+                            <button type="button" id="ai-match-ask-btn" class="btn" onclick="handleMatchAIAsk()" style="width: auto; margin-top: 0; padding: 0.55rem 1rem; background: #1e293b; color: #fff; border: none;">
+                                ✨ Fråga AI
+                            </button>
+                            <button type="button" id="ai-match-reset-btn" class="btn btn-secondary" onclick="resetMatchAI()" style="display: none; width: auto; margin-top: 0; padding: 0.55rem 0.85rem;">
+                                Rensa
+                            </button>
+                        </div>
+                        <div id="ai-match-status" style="margin-top: 0.45rem; font-size: 0.85rem; color: #334155;"></div>
+                        <div id="ai-match-reasoning" style="display: none; margin-top: 0.5rem; padding: 0.65rem 0.8rem; border-radius: 8px; background: #eef2ff; color: #1e293b; font-size: 0.88rem;"></div>
                     </div>
                 </div>
 
-                <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.5rem;">
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem; flex:1;" onclick="applyMatchFormation('7v7-231')">7v7 (2-3-1)</button>
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem; flex:1;" onclick="applyMatchFormation('9v9-332')">9v9 (3-3-2)</button>
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem; flex:1;" onclick="applyMatchFormation('9v9-1323')">9v9 (1-3-2-3)</button>
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem; flex:1;" onclick="applyMatchFormation('11v11-433')">11v11 (4-3-3)</button>
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem; flex:1;" onclick="applyMatchFormation('11v11-442')">11v11 (4-4-2)</button>
-                    <button class="btn btn-secondary" style="margin-top:0; padding: 0.3rem; font-size: 0.75rem;" onclick="clearMatchTactics()">Rensa</button>
-                </div>
-                
-                <div class="no-print" style="margin-bottom: 0.4rem; display: flex; gap: 0.5rem;">
-                    <button class="btn" style="padding: 0.3rem; font-size: 0.75rem;" onclick="selectAllMatchPlayers(true)">Markera alla synliga</button>
-                    <button class="btn btn-secondary" style="margin-top:0; padding: 0.3rem; font-size: 0.75rem;" onclick="selectAllMatchPlayers(false)">Avmarkera</button>
+                <!-- RESULTAT AV LAGINDELNING / AI-FÖRSLAG -->
+                <div id="match-teams-result" class="no-print" style="margin-bottom: 1rem; display: none; background: white; padding: 0.9rem; border-radius: 8px; border: 1px solid var(--border);">
+                    <div id="match-teams-content"></div>
                 </div>
 
-                <div class="tactics-squad-container no-print" id="match-squad-list"></div>
+                <!-- PLAN & ERSÄTTARE -->
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem; flex-wrap:wrap;" class="no-print">
+                    <h3 style="margin-bottom:0;">Plan &amp; Ersättare</h3>
+                    <button type="button" class="btn btn-secondary" style="margin-top:0; width:auto; padding:0.3rem 0.65rem; font-size:0.78rem;" onclick="clearMatchTactics()">Rensa plan</button>
+                </div>
 
                 <div id="match-export-area" class="tactics-layout-container">
                     <div class="tactics-pitch" id="match-pitch-area">
@@ -2455,8 +2823,18 @@
                         <div id="match-sideline-bench-content"></div>
                     </div>
                 </div>
+
+                <!-- SPARA / LADDA MATCHLAG -->
+                <div class="no-print" style="background: #f1f3f5; padding: 0.65rem; border-radius: 6px; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.45rem;">
+                    <label style="margin-bottom:0;">Sparade matchlag:</label>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <select id="match-saved-teams-select" style="margin-bottom:0; flex:1;"></select>
+                        <button class="btn btn-secondary" style="margin-top:0; width:auto; padding:0.4rem 0.8rem; font-size:0.8rem;" onclick="loadSelectedMatchTeam()">Ladda</button>
+                    </div>
+                    <button class="btn" style="padding:0.45rem; font-size:0.82rem; background-color: #1976d2; color:#fff; border:none;" onclick="saveCurrentMatchTeamAsNamed()">💾 Spara aktuellt matchlag</button>
+                </div>
             </div>
-            <button class="btn btn-success no-print" onclick="exportMatchSnapshot()" style="margin-top: 1rem;">📸 Spara / Dela bild på matchlag</button>
+            <button class="btn btn-success no-print" onclick="exportMatchSnapshot()" style="margin-top: 0.5rem;">📸 Spara / Dela bild på matchlag</button>
         </div>
 
         <!-- TAB 5: TRUPP -->
