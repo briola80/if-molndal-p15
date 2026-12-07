@@ -69,18 +69,17 @@ export default {
           JSON.stringify(body)
         ].join("\n");
 
-        const geminiRes = await fetch(
-          "[https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=)" +
-            encodeURIComponent(String(env.GEMINI_API_KEY).trim()),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }],
-              generationConfig: { responseMimeType: "application/json" }
-            })
-          }
-        );
+                const target = new URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
+        target.searchParams.set("key", String(env.GEMINI_API_KEY).replace(/\s+/g, ""));
+
+        const geminiRes = await fetch(target.toString(), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: promptText }] }],
+            generationConfig: { responseMimeType: "application/json" }
+          })
+        });
 
         const geminiData = await geminiRes.json();
         if (!geminiRes.ok) {
