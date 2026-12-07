@@ -1,4 +1,4 @@
-Hela koden nu: <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sv">
 <head>
     <meta charset="UTF-8">
@@ -1025,72 +1025,133 @@ Hela koden nu: <!DOCTYPE html>
             return allPlayers;
         }
 
-        function renderTrainingAIProposal(proposal) {
-            const resultEl = document.getElementById('ai-training-result');
-            const resetBtn = document.getElementById('ai-training-reset-btn');
-            if (!resultEl) return;
-
-            if (!proposal) {
-                resultEl.innerHTML = "";
-                if (resetBtn) resetBtn.style.display = "none";
-                return;
-            }
-
-            const teamsList = Array.isArray(proposal.teams)
+        function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
+            const rawList = Array.isArray(proposal?.teams)
                 ? proposal.teams
-                : Array.isArray(proposal.groups)
+                : Array.isArray(proposal?.groups)
                     ? proposal.groups
                     : Array.isArray(proposal)
                         ? proposal
-                        : null;
+                        : [];
 
-            if (!teamsList || teamsList.length === 0) {
-                if (resetBtn) resetBtn.style.display = "inline-block";
-                resultEl.innerHTML = `<pre style="white-space: pre-wrap; background: #fff; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.85rem;">${JSON.stringify(proposal, null, 2)}</pre>`;
+            const allPlayers = typeof playersData !== "undefined" && Array.isArray(playersData) ? playersData : [];
+            const byName = new Map(allPlayers.map(p => [String(p.name || "").trim().toLowerCase(), p]));
+            const byId = new Map(allPlayers.map(p => [String(p.id), p]));
+
+            const resolvedGroups = rawList.map((t, idx) => {
+                const rawMembers = []
+                    .concat(Array.isArray(t.starters) ? t.starters : [])
+                    .concat(Array.isArray(t.bench) ? t.bench : [])
+                    .concat(Array.isArray(t.players) ? t.players : [])
+                    .concat(Array.isArray(t.members) ? t.members : []);
+
+                const members = rawMembers.map(item => {
+                    if (item && typeof item === "object") {
+                        const foundById = item.playerId != null ? byId.get(String(item.playerId)) : null;
+                        const foundByName = item.name ? byName.get(String(item.name).trim().toLowerCase()) : null;
+                        const match = foundById || foundByName;
+                        return match ? { ...match, ...item, name: item.name || match.name } : { name: item.name || "Okänd spelare", level: Number(item.level) || 2 };
+                    }
+                    const nameStr = String(item || "").trim();
+                    const match = byName.get(nameStr.toLowerCase());
+                    return match || { name: nameStr, level: 2 };
+                }).filter(m => m && m.name);
+
+                const levels = members.map(m => Number(m.level ?? getPlayerLevel(m))).filter(n => !Number.isNaN(n) && n > 0);
+                const computedAvg = levels.length ? (levels.reduce((a, b) => a + b, 0) / levels.length) : 0;
+                const avgLevel = typeof t.avgLevel === "number" ? t.avgLevel : (parseFloat(t.avgLevel) || computedAvg);
+
+                return {
+                    name: t.name || `Grupp ${idx + 1}`,
+                    avgLevel,
+                    players: members
+                };
+            });
+
+            const totalPlayers = resolvedGroups.reduce((sum, g) => sum + g.players.length, 0);
+            const modeLabel = mode === "stratified" ? "Samma nivå (AI)" : "Blandade nivåer (AI)";
+
+            return {
+                groups: resolvedGroups,
+                groupCount: resolvedGroups.length || groupCount,
+                totalPlayers,
+                modeLabel
+            };
+        }
+
+        function renderAIProposalIntoWorkoutGroups(proposal) {
+            const reasoningEl = document.getElementById("ai-training-reasoning");
+            const resetBtn = document.getElementById("ai-training-reset-btn");
+            const resultBox = document.getElementById("workout-groups-result");
+            const contentBox = document.getElementById("workout-groups-content");
+
+            if (!proposal) {
+                if (reasoningEl) {
+                    reasoningEl.style.display = "none";
+                    reasoningEl.innerHTML = "";
+                }
+                if (resetBtn) resetBtn.style.display = "none";
                 return;
             }
 
             if (resetBtn) resetBtn.style.display = "inline-block";
 
-            const teamsHtml = teamsList.map((team, idx) => {
-                const playersList = []
-                    .concat(Array.isArray(team.starters) ? team.starters : [])
-                    .concat(Array.isArray(team.bench) ? team.bench : [])
-                    .concat(Array.isArray(team.players) ? team.players : [])
-                    .concat(Array.isArray(team.members) ? team.members : []);
+            if (reasoningEl) {
+                if (proposal.reasoning) {
+                    reasoningEl.style.display = "block";
+                    reasoningEl.innerHTML = `<strong>AI:s motivering:</strong> ${proposal.reasoning}`;
+                } else {
+                    reasoningEl.style.display = "none";
+                }
+            }
 
-                const namesHtml = playersList.length > 0
-                    ? playersList.map(sp => `<li>${typeof sp === "string" ? sp : (sp.name || JSON.stringify(sp))}</li>`).join("")
-                    : "<li>Inga spelare listade</li>";
+            const currentCount = typeof selectedGroupCount !== "undefined" ? selectedGroupCount : 3;
+            const currentMode = typeof selectedWorkoutMode !== "undefined" ? selectedWorkoutMode : "balanced";
+            const normalized = normalizeAIProposalToWorkoutGroups(proposal, currentCount, currentMode);
 
-                const avgVal = typeof team.avgLevel === "number" ? team.avgLevel : parseFloat(team.avgLevel);
-                const avgText = !Number.isNaN(avgVal) ? ` (snitt ${avgVal.toFixed(1)})` : "";
+            if (typeof currentGeneratedGroups !== "undefined") {
+                currentGeneratedGroups = normalized.groups.map(g => g.players);
+            }
+
+            if (!resultBox || !contentBox) return;
+
+            const showStatsCheckbox = document.getElementById("include-group-stats");
+            const showStats = showStatsCheckbox ? !!showStatsCheckbox.checked : true;
+
+            const headerHtml = `<h4>Skapade grupper (${normalized.totalPlayers} spelare, Läge: ${normalized.modeLabel}):</h4><hr style="margin:0.3rem 0">`;
+
+            const cardsHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">` + normalized.groups.map((grp, gIdx) => {
+                if (grp.players.length === 0) return "";
+                const avgText = grp.avgLevel ? ` (Snitt: ${Number(grp.avgLevel).toFixed(1)})` : "";
+                const listHtml = grp.players.map((p, pIdx) => `<li>${pIdx + 1}. ${p.name}</li>`).join("");
 
                 return `
-                    <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; background: #ffffff;">
-                        <div style="font-weight: 600; margin-bottom: 6px;">${team.name || `Grupp ${idx + 1}`}${avgText}</div>
-                        <ul style="margin: 0; padding-left: 18px;">${namesHtml}</ul>
+                    <div class="group-card" style="margin-top: 0; margin-bottom: 0;">
+                        <h5 style="margin-bottom: 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span>${grp.name} <span class="stats-span">(${grp.players.length} st${avgText})</span></span>
+                            <button class="btn btn-secondary no-print" style="margin-top:0; width:auto; padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="sendGroupToMatch(${gIdx})">Skicka ➔</button>
+                        </h5>
+                        <ol style="padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 0;">${listHtml}</ol>
                     </div>
                 `;
-            }).join("");
+            }).join("") + `</div>`;
 
-            resultEl.innerHTML = `
-                ${proposal.reasoning ? `<div style="margin-bottom: 10px; padding: 10px 12px; border-radius: 8px; background: #eef2ff; color: #1e293b;"><strong>AI:s motivering:</strong> ${proposal.reasoning}</div>` : ""}
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;">
-                    ${teamsHtml}
-                </div>
-            `;
+            contentBox.innerHTML = headerHtml + cardsHtml;
+            if (!showStats) {
+                contentBox.classList.add("hide-stats");
+            } else {
+                contentBox.classList.remove("hide-stats");
+            }
+            resultBox.style.display = "block";
         }
 
         window.handleTrainingAIAsk = async function() {
-            const countEl = document.getElementById('ai-training-count');
-            const balanceEl = document.getElementById('ai-training-balance');
             const promptEl = document.getElementById('ai-training-prompt');
             const statusEl = document.getElementById('ai-training-status');
             const askBtn = document.getElementById('ai-training-ask-btn');
 
-            const count = parseInt(countEl?.value || "2", 10);
-            const balanceType = balanceEl?.value || "balanced";
+            const count = selectedGroupCount || 3;
+            const balanceType = selectedWorkoutMode === 'stratified' ? 'stratified' : 'balanced';
             const instruction = promptEl?.value || "";
             const selectedPlayers = getSelectedTrainingPlayers();
 
@@ -1108,7 +1169,7 @@ Hela koden nu: <!DOCTYPE html>
                     players: selectedPlayers
                 });
 
-                renderTrainingAIProposal(proposal);
+                renderAIProposalIntoWorkoutGroups(proposal);
                 if (statusEl) statusEl.textContent = "Förslag klart – skriv en ny instruktion i rutan och klicka Fråga AI för att bolla vidare.";
                 if (promptEl) promptEl.value = "";
             } catch (err) {
@@ -1125,7 +1186,7 @@ Hela koden nu: <!DOCTYPE html>
             const promptEl = document.getElementById('ai-training-prompt');
             if (statusEl) statusEl.textContent = "Bollplanket är rensat. Nästa fråga startar från ett nytt förslag.";
             if (promptEl) promptEl.value = "";
-            renderTrainingAIProposal(null);
+            renderAIProposalIntoWorkoutGroups(null);
         };
 
         window.saveCustomExercise = function() {
@@ -2104,41 +2165,6 @@ Hela koden nu: <!DOCTYPE html>
         <div id="generator" class="tab-content active">
             <div class="card">
                 <h2>Skapa Träningspass &amp; Närvaro</h2>
-                <div id="ai-training-panel" class="ai-panel" style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin: 16px 0; background: #f8fafc;">
-                    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
-                        <strong>AI-bollplank: Träningsgrupper</strong>
-                        <div style="display: flex; gap: 8px; align-items: center;">
-                            <label for="ai-training-count">Antal grupper:</label>
-                            <select id="ai-training-count">
-                                <option value="2" selected>2 grupper</option>
-                                <option value="3">3 grupper</option>
-                                <option value="4">4 grupper</option>
-                            </select>
-                            <select id="ai-training-balance">
-                                <option value="balanced" selected>Jämna nivåer</option>
-                                <option value="skill_focus">Fokus på färdighet/tempo</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
-                        <input
-                            type="text"
-                            id="ai-training-prompt"
-                            placeholder="T.ex. Dela i 3 jämna grupper, håll X och Y i samma grupp..."
-                            style="flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8;"
-                        />
-                        <button type="button" id="ai-training-ask-btn" onclick="handleTrainingAIAsk()">
-                            Fråga AI
-                        </button>
-                        <button type="button" id="ai-training-reset-btn" onclick="resetTrainingAI()" style="display: none;">
-                            Rensa bollplank
-                        </button>
-                    </div>
-
-                    <div id="ai-training-status" style="margin-top: 10px; font-size: 0.9rem; color: #334155;"></div>
-                    <div id="ai-training-result" style="margin-top: 12px;"></div>
-                </div>
                 
                 <h3>📋 Närvarande spelare</h3>
                 <p style="font-size: 0.8rem; color: #6c757d; margin-bottom: 0.5rem;">Bocka av vilka som är på plats (hämtas från truppen):</p>
@@ -2149,10 +2175,10 @@ Hela koden nu: <!DOCTYPE html>
                     <button class="btn btn-secondary" style="margin-top:0; width:100%;" onclick="resetWorkoutAttendance()">Återställ (markera alla)</button>
                 </div>
 
-                <!-- GRUPPINDELNING DIREKT UNDER NÄRVARO MED KNAPPAR -->
-                <div style="background: #f1f3f5; padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; border: 1px solid var(--border);">
-                    <h3>👥 Skapa träningsgrupper</h3>
-                    
+                <!-- SAMMANSLAGEN GRUPPINDELNING (SNABB + AI-BOLLPLANK) -->
+                <div style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-bottom: 0.5rem;">👥 Skapa träningsgrupper</h3>
+
                     <label>Fördelningsmetod:</label>
                     <div style="display: flex; gap: 0.5rem; margin-bottom: 0.75rem;">
                         <button type="button" class="btn workout-mode-btn active-btn" data-mode="balanced" onclick="setWorkoutMode('balanced')" style="flex:1; padding: 0.5rem;">Blandade nivåer</button>
@@ -2167,8 +2193,30 @@ Hela koden nu: <!DOCTYPE html>
                         <button type="button" class="btn group-count-btn" data-count="4" onclick="setGroupCount(4)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">4</button>
                         <button type="button" class="btn group-count-btn" data-count="5" onclick="setGroupCount(5)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">5</button>
                     </div>
-                    
-                    <button class="btn btn-success" onclick="generateGroupsFromWorkout()" style="margin-top: 0.25rem;">👥 Skapa grupper baserat på närvarande</button>
+
+                    <button type="button" class="btn btn-success" onclick="generateGroupsFromWorkout()" style="margin-top: 0.25rem;">
+                        👥 Skapa grupper baserat på närvarande
+                    </button>
+
+                    <div style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed #cbd5e1;">
+                        <label for="ai-training-prompt" style="margin-bottom: 0.3rem;">✨ AI-bollplank (valfri instruktion för att justera eller bolla vidare):</label>
+                        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <input
+                                type="text"
+                                id="ai-training-prompt"
+                                placeholder="T.ex. Håll ihop kompisar, jämna ut fysiken eller ta hänsyn till önskemål..."
+                                style="flex: 1; min-width: 210px; margin-bottom: 0; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #94a3b8;"
+                            />
+                            <button type="button" id="ai-training-ask-btn" class="btn" onclick="handleTrainingAIAsk()" style="width: auto; margin-top: 0; padding: 0.55rem 1rem; background: #1e293b; color: #fff; border: none;">
+                                ✨ Fråga AI
+                            </button>
+                            <button type="button" id="ai-training-reset-btn" class="btn btn-secondary" onclick="resetTrainingAI()" style="display: none; width: auto; margin-top: 0; padding: 0.55rem 0.85rem;">
+                                Rensa
+                            </button>
+                        </div>
+                        <div id="ai-training-status" style="margin-top: 0.45rem; font-size: 0.85rem; color: #334155;"></div>
+                        <div id="ai-training-reasoning" style="display: none; margin-top: 0.5rem; padding: 0.65rem 0.8rem; border-radius: 8px; background: #eef2ff; color: #1e293b; font-size: 0.88rem;"></div>
+                    </div>
                 </div>
 
                 <div id="workout-groups-result" style="margin-bottom: 1rem; display: none;">
