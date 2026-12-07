@@ -1132,18 +1132,57 @@
             renderMatchUI();
         };
 
-        window.addPlayer = function() {
-            const nameInput = document.getElementById('new-player-name');
-            const name = nameInput.value.trim();
-            if (!name) { alert("Skriv in ett namn."); return; }
-            playersData.push({ id: Date.now(), name: name, tact: 2, tech: 2, ment: 2, phys: 2, position: "MM", preferredPositions: ["MM"] });
-            savePlayersToStorage();
-            nameInput.value = "";
-            renderPlayerRows();
-            renderMatrixTable();
-            renderTacticsUI();
-            renderMatchUI();
-        };
+        function sortPlayersList() {
+    const col = currentSortCol || 'name';
+    const asc = currentSortCol ? sortAsc : true;
+
+    playersData.sort((a, b) => {
+        let valA, valB;
+        if (col === 'name') {
+            valA = String(a.name || '').trim();
+            valB = String(b.name || '').trim();
+            return asc
+                ? valA.localeCompare(valB, 'sv', { sensitivity: 'base' })
+                : valB.localeCompare(valA, 'sv', { sensitivity: 'base' });
+        } else if (col === 'avg') {
+            valA = parseFloat(getPlayerLevel(a));
+            valB = parseFloat(getPlayerLevel(b));
+        } else {
+            valA = a[col];
+            valB = b[col];
+        }
+
+        if (valA < valB) return asc ? -1 : 1;
+        if (valA > valB) return asc ? 1 : -1;
+        return String(a.name || '').localeCompare(String(b.name || ''), 'sv', { sensitivity: 'base' });
+    });
+}
+
+window.addPlayer = function() {
+    const nameInput = document.getElementById('new-player-name');
+    const name = nameInput.value.trim();
+    if (!name) { alert("Skriv in ett namn."); return; }
+
+    playersData.push({
+        id: Date.now(),
+        name: name,
+        tact: 2,
+        tech: 2,
+        ment: 2,
+        phys: 2,
+        position: "MM",
+        preferredPositions: ["MM"]
+    });
+
+    sortPlayersList();
+    savePlayersToStorage();
+    nameInput.value = "";
+    renderPlayerRows();
+    renderMatrixTable();
+    renderTacticsUI();
+    renderMatchUI();
+    renderWorkoutAttendance();
+};
 
         window.removePlayer = function(id) {
             const pToRemove = playersData.find(p => p.id === id);
