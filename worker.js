@@ -2,12 +2,13 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const allowedOrigins = [
-      "https://if-molndal-p2015.web.app",
-      "https://if-molndal-p2015.firebaseapp.com",
-      "https://if-molndal-p15.briola1980.workers.dev",
-      "http://localhost:5000",
-      "http://127.0.0.1:5000"
-    ];
+  "https://if-molndal-p2015.web.app",
+  "https://if-molndal-p2015.firebaseapp.com",
+  "https://if-molndal-p15.briola1980.workers.dev",
+  "https://briola80.github.io",
+  "http://localhost:5000",
+  "http://127.0.0.1:5000"
+];
     const origin = request.headers.get("Origin") || "";
     const corsHeaders = {
       "Access-Control-Allow-Origin": allowedOrigins.includes(origin) ? origin : allowedOrigins[0],
