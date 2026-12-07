@@ -11,14 +11,15 @@
     <!-- Inkluderar html2canvas för ögonblicksbilder och PDF-export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     
-   <!-- Firebase App & Auth SDK (Compat) -->
+    <!-- Firebase App, Auth & Firestore SDK (Compat) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
     <!-- 1. Ladda externa övningar först -->
     <script src="exercises.js"></script>
     
-   <script>
+    <script>
     const adminEmails = [
         "briola1980@gmail.com",
         "Christoffer.soderlundy@gmail.com"
@@ -28,9 +29,9 @@
         if (!user || !user.email) return false;
         return adminEmails.includes(user.email.toLowerCase().trim());
     }
-   </script>
+    </script>
 
-   <!-- Öppnar formulär ny övning (toggle) -->
+    <!-- Öppnar formulär ny övning (toggle) -->
     <script>
         function toggleAddExerciseForm() {
             const formContainer = document.getElementById('add-exercise-form-container');
@@ -193,7 +194,7 @@
         };
     </script>
     
-  <style>
+    <style>
     :root {
         --primary: #d32f2f;
         --primary-dark: #b71c1c;
@@ -544,7 +545,7 @@
         h3, h4 { font-size: 0.95rem !important; }
         .exercise-card, .card { padding: 0.75rem; margin-bottom: 0.75rem; }
     }
-  </style>
+    </style>
 
     <script>
         const firebaseConfig = {
@@ -557,8 +558,12 @@
             measurementId: "G-ETW86BHXL0"
         };
         firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const CLOUD_TEAM_DOC = db.collection('teams').doc('if-molndal-p2015');
 
         let customExercisesData = JSON.parse(localStorage.getItem('if_molndal_custom_exercises_v1')) || [];
+        let cloudUnsubscribe = null;
+        let isSavingToCloud = false;
         
         function getAllExercises() {
             const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
@@ -668,7 +673,7 @@
             renderExercises();
         };
 
-       const defaultPlayers = [
+        const defaultPlayers = [
             { id: 1, name: "Alexander H", tact: 2, tech: 2, ment: 2, phys: 2, position: "MM", preferredPositions: ["MM"] },
             { id: 3, name: "Andreas T H", tact: 2, tech: 3, ment: 3, phys: 2, position: "MM", preferredPositions: ["MM", "HM"] },
             { id: 4, name: "Arman S", tact: 1, tech: 2, ment: 2, phys: 2, position: "MM", preferredPositions: ["MM"] },
@@ -707,10 +712,21 @@
             { id: 37, name: "Younes M", tact: 4, tech: 4, ment: 3, phys: 4, position: "MM", preferredPositions: ["MM"] }
         ];
 
-        let playersData = JSON.parse(localStorage.getItem('if_molndal_players_v7')) || defaultPlayers;
-        let placedSlots = JSON.parse(localStorage.getItem('if_molndal_placed_slots_v1')) || {}; 
-        let matchPlacedSlots = JSON.parse(localStorage.getItem('if_molndal_match_placed_slots_v1')) || {};
-        let matchBenchPlayers = JSON.parse(localStorage.getItem('if_molndal_match_bench_v8')) || {};
+        function loadLocalJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        let playersData = loadLocalJson('if_molndal_players_v7', defaultPlayers);
+        let placedSlots = loadLocalJson('if_molndal_placed_slots_v1', {}); 
+        let matchPlacedSlots = loadLocalJson('if_molndal_match_placed_slots_v1', {});
+        let matchBenchPlayers = loadLocalJson('if_molndal_match_bench_v8', {});
+        let savedTeamsData = loadLocalJson('if_molndal_saved_teams', {});
+        let savedMatchTeamsData = loadLocalJson('if_molndal_saved_match_teams', {});
         let selectedPlayerIds = []; 
         let matchSelectedPlayerIds = [];
         let currentSortCol = null;
@@ -779,13 +795,6 @@
         };
 
         document.addEventListener("DOMContentLoaded", function() {
-            const APP_VERSION = 'v8';
-            if (localStorage.getItem('if_molndal_app_version') !== APP_VERSION) {
-                localStorage.removeItem('if_molndal_players_v7');
-                localStorage.removeItem('if_molndal_placed_slots_v1');
-                localStorage.setItem('if_molndal_app_version', APP_VERSION);
-            }
-            
             firebase.auth().onAuthStateChanged(function(user) {
                 const loginOverlay = document.getElementById('login-overlay');
                 const userEmailBadge = document.getElementById('header-user-email');
@@ -795,7 +804,12 @@
                         userEmailBadge.textContent = user.email;
                     }
                     initializeAppUI();
+                    subscribeToTeamCloud();
                 } else {
+                    if (cloudUnsubscribe) {
+                        cloudUnsubscribe();
+                        cloudUnsubscribe = null;
+                    }
                     loginOverlay.style.display = 'flex';
                 }
             });
@@ -832,8 +846,78 @@
             updateSavedTeamsDropdown();
             updateMatchSavedTeamsDropdown();
             renderWorkoutAttendance();
-            setGroupCount(3); // Standard: 3 grupper
-            setWorkoutMode('balanced'); // Standard: blandade
+            setGroupCount(3);
+            setWorkoutMode('balanced');
+        }
+
+        function writeLocalCache() {
+            localStorage.setItem('if_molndal_players_v7', JSON.stringify(playersData));
+            localStorage.setItem('if_molndal_placed_slots_v1', JSON.stringify(placedSlots));
+            localStorage.setItem('if_molndal_match_placed_slots_v1', JSON.stringify(matchPlacedSlots));
+            localStorage.setItem('if_molndal_match_bench_v8', JSON.stringify(matchBenchPlayers));
+            localStorage.setItem('if_molndal_saved_teams', JSON.stringify(savedTeamsData));
+            localStorage.setItem('if_molndal_saved_match_teams', JSON.stringify(savedMatchTeamsData));
+            localStorage.setItem('if_molndal_custom_exercises_v1', JSON.stringify(customExercisesData));
+        }
+
+        function syncAllToCloud() {
+            writeLocalCache();
+            const user = firebase.auth().currentUser;
+            if (!user) return;
+
+            isSavingToCloud = true;
+            CLOUD_TEAM_DOC.set({
+                playersData: playersData,
+                placedSlots: placedSlots,
+                matchPlacedSlots: matchPlacedSlots,
+                matchBenchPlayers: matchBenchPlayers,
+                savedTeamsData: savedTeamsData,
+                savedMatchTeamsData: savedMatchTeamsData,
+                customExercisesData: customExercisesData,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                updatedBy: user.email || 'okänd'
+            }, { merge: true })
+            .catch(err => {
+                console.warn("Kunde inte synka till Firestore:", err);
+            })
+            .finally(() => {
+                setTimeout(() => { isSavingToCloud = false; }, 250);
+            });
+        }
+
+        function subscribeToTeamCloud() {
+            if (cloudUnsubscribe) cloudUnsubscribe();
+
+            cloudUnsubscribe = CLOUD_TEAM_DOC.onSnapshot((doc) => {
+                if (isSavingToCloud) return;
+
+                if (!doc.exists) {
+                    // Första gången dokumentet skapas: ladda upp nuvarande data så alla enheter har samma utgångsläge
+                    syncAllToCloud();
+                    return;
+                }
+
+                const data = doc.data() || {};
+                if (Array.isArray(data.playersData)) playersData = data.playersData;
+                if (data.placedSlots && typeof data.placedSlots === 'object') placedSlots = data.placedSlots;
+                if (data.matchPlacedSlots && typeof data.matchPlacedSlots === 'object') matchPlacedSlots = data.matchPlacedSlots;
+                if (data.matchBenchPlayers && typeof data.matchBenchPlayers === 'object') matchBenchPlayers = data.matchBenchPlayers;
+                if (data.savedTeamsData && typeof data.savedTeamsData === 'object') savedTeamsData = data.savedTeamsData;
+                if (data.savedMatchTeamsData && typeof data.savedMatchTeamsData === 'object') savedMatchTeamsData = data.savedMatchTeamsData;
+                if (Array.isArray(data.customExercisesData)) customExercisesData = data.customExercisesData;
+
+                writeLocalCache();
+                renderPlayerRows();
+                renderMatrixTable();
+                renderTacticsUI();
+                renderMatchUI();
+                updateSavedTeamsDropdown();
+                updateMatchSavedTeamsDropdown();
+                renderWorkoutAttendance();
+                renderExerciseFilters();
+            }, (err) => {
+                console.warn("Realtidssynk pausad/fel:", err);
+            });
         }
 
         window.switchTab = function(tabId, btn) {
@@ -855,16 +939,15 @@
         };
 
         function savePlayersToStorage() {
-            localStorage.setItem('if_molndal_players_v7', JSON.stringify(playersData));
+            syncAllToCloud();
         }
 
         function savePlacedSlotsToStorage() {
-            localStorage.setItem('if_molndal_placed_slots_v1', JSON.stringify(placedSlots));
+            syncAllToCloud();
         }
 
         function saveMatchPlacedSlotsToStorage() {
-            localStorage.setItem('if_molndal_match_placed_slots_v1', JSON.stringify(matchPlacedSlots));
-            localStorage.setItem('if_molndal_match_bench_v8', JSON.stringify(matchBenchPlayers));
+            syncAllToCloud();
         }
 
         function getPlayerLevel(p) {
@@ -893,7 +976,7 @@
             };
 
             customExercisesData.push(newEx);
-            localStorage.setItem('if_molndal_custom_exercises_v1', JSON.stringify(customExercisesData));
+            syncAllToCloud();
             
             document.getElementById('custom-exercise-name').value = "";
             document.getElementById('custom-ex-desc').value = "";
@@ -906,7 +989,7 @@
         window.removeCustomExercise = function(id) {
             if (confirm("Vill du ta bort denna egna övning?")) {
                 customExercisesData = customExercisesData.filter(ex => ex.id !== id);
-                localStorage.setItem('if_molndal_custom_exercises_v1', JSON.stringify(customExercisesData));
+                syncAllToCloud();
                 renderExerciseFilters(); 
             }
         };
@@ -1078,9 +1161,7 @@
                 selectedPlayerIds = selectedPlayerIds.filter(selectedId => selectedId !== id);
                 matchSelectedPlayerIds = matchSelectedPlayerIds.filter(selectedId => selectedId !== id);
                 
-                savePlayersToStorage();
-                savePlacedSlotsToStorage();
-                saveMatchPlacedSlotsToStorage();
+                syncAllToCloud();
                 renderPlayerRows();
                 renderMatrixTable();
                 renderTacticsUI();
@@ -1465,13 +1546,12 @@
         window.saveCurrentMatchTeamAsNamed = function() {
             const teamName = prompt("Ange namn på matchtrupp/lag (t.ex. Match mot Fässberg):");
             if (!teamName || !teamName.trim()) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_match_teams')) || {};
-            savedTeams[teamName.trim()] = {
+            savedMatchTeamsData[teamName.trim()] = {
                 placedSlots: matchPlacedSlots,
                 bench: matchBenchPlayers,
                 players: playersData
             };
-            localStorage.setItem('if_molndal_saved_match_teams', JSON.stringify(savedTeams));
+            syncAllToCloud();
             updateMatchSavedTeamsDropdown();
             alert(`Matchlaget "${teamName}" har sparats!`);
         };
@@ -1479,8 +1559,7 @@
         function updateMatchSavedTeamsDropdown() {
             const selectEl = document.getElementById('match-saved-teams-select');
             if(!selectEl) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_match_teams')) || {};
-            const keys = Object.keys(savedTeams);
+            const keys = Object.keys(savedMatchTeamsData);
             if(keys.length === 0) {
                 selectEl.innerHTML = '<option value="">Inga sparade matchlag ännu</option>';
                 return;
@@ -1492,15 +1571,13 @@
             const selectEl = document.getElementById('match-saved-teams-select');
             const teamName = selectEl.value;
             if(!teamName) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_match_teams')) || {};
-            if(savedTeams[teamName]) {
-                matchPlacedSlots = savedTeams[teamName].placedSlots || savedTeams[teamName].placed || {};
-                matchBenchPlayers = savedTeams[teamName].bench || {};
-                if(savedTeams[teamName].players) {
-                    playersData = savedTeams[teamName].players;
-                    savePlayersToStorage();
+            if(savedMatchTeamsData[teamName]) {
+                matchPlacedSlots = savedMatchTeamsData[teamName].placedSlots || savedMatchTeamsData[teamName].placed || {};
+                matchBenchPlayers = savedMatchTeamsData[teamName].bench || {};
+                if(savedMatchTeamsData[teamName].players) {
+                    playersData = savedMatchTeamsData[teamName].players;
                 }
-                saveMatchPlacedSlotsToStorage();
+                syncAllToCloud();
                 renderMatchUI();
                 renderPlayerRows();
                 renderMatrixTable();
@@ -1508,7 +1585,6 @@
             }
         };
 
-        // --- GEMENSAM DELNINGS- OCH NEDLADDNINGSFUNKTION ---
         function shareOrDownloadCanvas(canvas, filename, title, text) {
             canvas.toBlob(blob => {
                 const file = new File([blob], filename, { type: "image/png" });
@@ -1539,7 +1615,6 @@
             document.body.removeChild(link);
         }
 
-        // Export 1: Träningsgrupper
         window.exportWorkoutGroupsSnapshot = function() {
             const containerElement = document.getElementById('workout-groups-content');
             if(!containerElement) return;
@@ -1551,7 +1626,6 @@
             });
         };
 
-        // Export 2: Taktiktavla
         window.exportTacticsSnapshot = function() {
             const pitchElement = document.getElementById('tactics-pitch-area');
             if(!pitchElement) return;
@@ -1563,7 +1637,6 @@
             });
         };
 
-        // Export 3: Lag / Match
         window.exportMatchSnapshot = function() {
             const exportArea = document.getElementById('match-export-area');
             if(!exportArea) return;
@@ -1578,12 +1651,11 @@
         window.saveCurrentTeamAsNamed = function() {
             const teamName = prompt("Ange namn på laguppställningen (t.ex. Matchlag Blå):");
             if (!teamName || !teamName.trim()) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_teams')) || {};
-            savedTeams[teamName.trim()] = {
+            savedTeamsData[teamName.trim()] = {
                 placedSlots: placedSlots,
                 players: playersData
             };
-            localStorage.setItem('if_molndal_saved_teams', JSON.stringify(savedTeams));
+            syncAllToCloud();
             updateSavedTeamsDropdown();
             alert(`Laget "${teamName}" har sparats!`);
         };
@@ -1591,8 +1663,7 @@
         function updateSavedTeamsDropdown() {
             const selectEl = document.getElementById('saved-teams-select');
             if(!selectEl) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_teams')) || {};
-            const keys = Object.keys(savedTeams);
+            const keys = Object.keys(savedTeamsData);
             if(keys.length === 0) {
                 selectEl.innerHTML = '<option value="">Inga sparade lag ännu</option>';
                 return;
@@ -1604,14 +1675,12 @@
             const selectEl = document.getElementById('saved-teams-select');
             const teamName = selectEl.value;
             if(!teamName) return;
-            let savedTeams = JSON.parse(localStorage.getItem('if_molndal_saved_teams')) || {};
-            if(savedTeams[teamName]) {
-                placedSlots = savedTeams[teamName].placedSlots || savedTeams[teamName].placed || {};
-                if(savedTeams[teamName].players) {
-                    playersData = savedTeams[teamName].players;
-                    savePlayersToStorage();
+            if(savedTeamsData[teamName]) {
+                placedSlots = savedTeamsData[teamName].placedSlots || savedTeamsData[teamName].placed || {};
+                if(savedTeamsData[teamName].players) {
+                    playersData = savedTeamsData[teamName].players;
                 }
-                savePlacedSlotsToStorage();
+                syncAllToCloud();
                 renderTacticsUI();
                 renderPlayerRows();
                 renderMatrixTable();
