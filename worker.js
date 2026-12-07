@@ -1,118 +1,384 @@
-const ALLOWED_ORIGINS = [
-  "https://if-molndal-p2015.web.app",
-  "https://if-molndal-p2015.firebaseapp.com",
-  "https://if-molndal-p15.briola1980.workers.dev",
-  "https://briola80.github.io",
-  "http://localhost:5000",
-  "http://127.0.0.1:5000"
-];
+export default {
+  async fetch(request, env, ctx) {
+    const allowedOrigins = [
+      "https://if-molndal-p2015.web.app",
+      "https://if-molndal-p2015.firebaseapp.com",
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "http://127.0.0.1:5500"
+    ];
 
-function getCorsHeaders(request) {
-  const origin = request.headers.get("Origin") || "";
-  return {
-    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Authorization"
-  };
+    const origin = request.headers.get("Origin") || "";
+    const corsOrigin = allowedOrigins.includes(origin) ? origin : allowedOrigins[0];
+
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": corsOrigin,
+      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+      "Access-Control-Max-Age": "86400"
+    };
+
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+
+    const url = new URL(request.url);
+    if (url.pathname !== "/api/ai") {
+      return new Response(JSON.stringify({ error: "Not found" }), {
+        status: 404,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+
+    if (request.method !== "POST") {
+      return new Response(JSON.stringify({ error: "Method not allowed" }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+
+    try {
+      const authHeader = request.headers.get("Authorization") || "";
+      const token = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+
+      if (!token) {
+        return new Response(JSON.stringify({ error: "Saknar inloggningstoken." }), {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      const decodedToken = await verifyFirebaseIdToken(token, env.FIREBASE_PROJECT_ID || "if-molndal-p2015");
+      if (!decodedToken) {
+        return new Response(JSON.stringify({ error: "Ogiltig eller utgången inloggning." }), {
+          status: 401,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      const body = await request.json();
+      const {
+        mode = "training_groups",
+        format = "7v7",
+        count = 2,
+        balanceType = "balanced",
+        criterion = "weighted",
+        criterionStrength = 65,
+        instruction = "",
+        locked = [],
+        currentProposal = null,
+        players = []
+      } = body || {};
+
+      if (!Array.isArray(players) || players.length < 2) {
+        return new Response(JSON.stringify({ error: "Minst 2 spelare krävs." }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      const apiKey = env.GEMINI_API_KEY;
+      if (!apiKey) {
+        return new Response(JSON.stringify({ error: "GEMINI_API_KEY saknas i worker-miljön." }), {
+          status: 500,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      const safeCount = Math.max(1, Math.min(8, Number(count) || 2));
+      const safeStrength = Math.max(0, Math.min(100, Number(criterionStrength) || 0));
+      const criterionMeta = getCriterionMeta(criterion);
+      const strengthGuidance = getStrengthGuidance(safeStrength, balanceType);
+
+      const systemPrompt = [
+        "Du är en erfaren ungdomsfotbollstränare och planeringsassistent för IF Mölndal P-2015 (pojkar födda 2015, 7v7/9v9/11v11).",
+        "Du hjälper ledare att skapa träningsgrupper eller match-/cuplag på svenska med fokus på trygghet, spelglädje, jämnhet eller tydlig nivåanpassning beroende på begärt läge, kriterium och dragkraft.",
+        "Du ska ALDRIG hitta på spelare som inte finns i indata. Använd exakt de spelarnamn och id som skickas in.",
+        "När du bygger match- eller cuplag ska du ta hänsyn till spelarnas föredragna positioner (preferredPositions) och aktuell formation/spelform, samt tydligt skilja på startelva (starters) och ersättare (bench).",
+        "Svara ENDAST med giltig JSON utan markdown-kodblock."
+      ].join(" ");
+
+      const userPrompt = JSON.stringify({
+        task: mode === "match_teams" ? "Skapa match-/cuplag" : "Skapa träningsgrupper",
+        mode,
+        format,
+        groupOrTeamCount: safeCount,
+        balanceType,
+        balanceDescription: balanceType === "stratified"
+          ? "Gruppera spelare med liknande nivå ihop (nivåindelade grupper/lag)"
+          : "Blanda nivåerna så att varje grupp/lag blir så jämn och balanserad som möjligt",
+        criterion: {
+          key: criterionMeta.key,
+          label: criterionMeta.label,
+          description: criterionMeta.description
+        },
+        criterionStrength: {
+          percent: safeStrength,
+          guidance: strengthGuidance
+        },
+        coachInstruction: instruction || "Ingen extra instruktion.",
+        lockedPlayers: locked,
+        previousProposalToRefine: currentProposal,
+        players: players.map(p => ({
+          id: p.id,
+          name: p.name,
+          avgLevel: p.avgLevel,
+          weightedIndex: p.weightedIndex ?? p.avgLevel,
+          tact: p.tact,
+          tech: p.tech,
+          ment: p.ment,
+          phys: p.phys,
+          preferredPositions: p.preferredPositions || []
+        })),
+        outputSchema: {
+          reasoning: "Kort, tydlig motivering på svenska (2-4 meningar) som förklarar hur valt kriterium, dragkraft (%) och eventuella ledarönskemål har vägt in.",
+          groups: [
+            {
+              name: "Grupp 1",
+              avgLevel: 2.5,
+              players: [
+                { id: 1, name: "Spelarnamn", level: 2.5, position: "MM" }
+              ]
+            }
+          ],
+          teams: [
+            {
+              name: "Lag 1",
+              avgLevel: 2.5,
+              starters: [
+                { id: 1, name: "Spelarnamn", level: 2.5, position: "MM" }
+              ],
+              bench: [
+                { id: 2, name: "Spelarnamn", level: 2.0, position: "ERSATTARE" }
+              ]
+            }
+          ]
+        }
+      }, null, 2);
+
+      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+      const geminiRes = await fetch(geminiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          systemInstruction: {
+            parts: [{ text: systemPrompt }]
+          },
+          contents: [
+            {
+              role: "user",
+              parts: [{ text: userPrompt }]
+            }
+          ],
+          generationConfig: {
+            temperature: safeStrength <= 25 ? 0.65 : 0.35,
+            responseMimeType: "application/json"
+          }
+        })
+      });
+
+      const geminiJson = await geminiRes.json();
+      if (!geminiRes.ok) {
+        const errMsg = geminiJson?.error?.message || "Fel från Gemini API.";
+        return new Response(JSON.stringify({ error: errMsg }), {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      const parsed = safeParseJson(rawText);
+
+      if (!parsed) {
+        return new Response(JSON.stringify({ error: "AI returnerade ogiltigt JSON-format.", raw: rawText }), {
+          status: 502,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      if (mode === "match_teams" && Array.isArray(parsed.teams) && !Array.isArray(parsed.groups)) {
+        parsed.groups = parsed.teams.map((t, idx) => ({
+          name: t.name || `Lag ${idx + 1}`,
+          avgLevel: t.avgLevel,
+          players: [...(t.starters || []), ...(t.bench || [])]
+        }));
+      }
+
+      if (mode === "training_groups" && Array.isArray(parsed.groups) && !Array.isArray(parsed.teams)) {
+        parsed.teams = parsed.groups.map((g, idx) => ({
+          name: g.name || `Grupp ${idx + 1}`,
+          avgLevel: g.avgLevel,
+          starters: g.players || [],
+          bench: []
+        }));
+      }
+
+      return new Response(JSON.stringify(parsed), {
+        status: 200,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    } catch (err) {
+      return new Response(JSON.stringify({ error: err?.message || "Internt workerfel." }), {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+  }
+};
+
+function getCriterionMeta(criterion) {
+  switch (criterion) {
+    case "tech":
+      return {
+        key: "tech",
+        label: "Teknik",
+        description: "Bollkontroll, mottagning, passningar och skott (fältet 'tech', 1-5)."
+      };
+    case "tact":
+      return {
+        key: "tact",
+        label: "Taktik / Spelförståelse",
+        description: "Speluppfattning, ytor, positionering och anpassning (fältet 'tact', 1-5)."
+      };
+    case "phys":
+      return {
+        key: "phys",
+        label: "Fysik / Speltempo",
+        description: "Snabbhet, uthållighet, styrka och ork i tempo (fältet 'phys', 1-5)."
+      };
+    case "ment":
+      return {
+        key: "ment",
+        label: "Mentalitet / Coachbarhet",
+        description: "Trygghet, coachbarhet, fokus och laganda (fältet 'ment', 1-5)."
+      };
+    case "weighted":
+    default:
+      return {
+        key: "weighted",
+        label: "Viktat helhetsindex",
+        description: "Viktat index baserat på 35% Teknik, 35% Taktik, 20% Fysik och 10% Mentalitet (fältet 'weightedIndex')."
+      };
+  }
 }
 
-function jsonResponse(payload, status, corsHeaders) {
-  return new Response(JSON.stringify(payload), {
-    status,
-    headers: { ...corsHeaders, "Content-Type": "application/json" }
-  });
+function getStrengthGuidance(strengthPercent, balanceType) {
+  if (strengthPercent <= 15) {
+    return `Dragkraften är mycket låg (${strengthPercent}%): låt kriteriet styra minimalt och prioritera variation, social trygghet och ledarens fritextinstruktioner.`;
+  }
+  if (strengthPercent <= 45) {
+    return `Dragkraften är måttlig (${strengthPercent}%): väg in valt kriterium i rimlig utsträckning (${balanceType === "stratified" ? "liknande nivåer ihop" : "jämn spridning"}) men låt positioner och fritextinstruktioner väga tungt.`;
+  }
+  if (strengthPercent <= 75) {
+    return `Dragkraften är tydlig (${strengthPercent}%): låt valt kriterium styra fördelningen markant (${balanceType === "stratified" ? "tydligt nivåindelade grupper/lag" : "tydligt utjämnat kriteriesnitt mellan grupper/lag"}) samtidigt som positioner beaktas.`;
+  }
+  return `Dragkraften är mycket hög (${strengthPercent}%): låt valt kriterium styra hårt och prioriterat i fördelningen (${balanceType === "stratified" ? "strikt nivåindelning efter valt kriterium" : "maximal utjämning av valt kriterium mellan lag/grupper"}).`;
 }
 
-function extractGeminiJsonText(geminiData) {
-  const parts = geminiData?.candidates?.[0]?.content?.parts || [];
-  const textPart =
-    parts.find((p) => typeof p.text === "string" && !p.thought) ||
-    parts.find((p) => typeof p.text === "string");
-
-  return (textPart?.text || "")
+function safeParseJson(text) {
+  if (!text) return null;
+  const cleaned = text
     .replace(/^```json\s*/i, "")
     .replace(/^```\s*/i, "")
     .replace(/\s*```$/i, "")
     .trim();
-}
 
-export default {
-  async fetch(request, env) {
-    const url = new URL(request.url);
-    const corsHeaders = getCorsHeaders(request);
-
-    if (url.pathname === "/api/ai") {
-      if (request.method === "OPTIONS") {
-        return new Response(null, { status: 204, headers: corsHeaders });
-      }
-
-      if (request.method !== "POST") {
-        return jsonResponse({ error: "Endast POST stöds" }, 405, corsHeaders);
-      }
-
-      const authHeader = request.headers.get("Authorization") || "";
-      if (!authHeader.startsWith("Bearer ") || authHeader.length < 20) {
-        return jsonResponse({ error: "Obehörigt anrop" }, 401, corsHeaders);
-      }
-
-      if (!env.GEMINI_API_KEY) {
-        return jsonResponse({ error: "GEMINI_API_KEY saknas i Production" }, 500, corsHeaders);
-      }
-
+  try {
+    return JSON.parse(cleaned);
+  } catch (e) {
+    const firstBrace = cleaned.indexOf("{");
+    const lastBrace = cleaned.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace > firstBrace) {
       try {
-        const body = await request.json();
-        const promptText = [
-          "Du hjälper en ungdomsfotbollstränare (P-2015) att dela in spelare i träningsgrupper eller matchlag.",
-          "Svara ENDAST med giltig JSON utan markdown-kodblock.",
-          'Struktur: {"reasoning":"kort motivering","teams":[{"name":"Lag 1","avgLevel":2.5,"starters":[{"slot":"MV","playerId":1,"name":"Spelare"}],"bench":[]}]}',
-          "Indata:",
-          JSON.stringify(body)
-        ].join("\n");
-
-                const target = new URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent");
-        target.searchParams.set("key", String(env.GEMINI_API_KEY).replace(/\s+/g, ""));
-
-        const geminiRes = await fetch(target.toString(), {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: promptText }] }],
-            generationConfig: { responseMimeType: "application/json" }
-          })
-        });
-
-        const geminiData = await geminiRes.json();
-        if (!geminiRes.ok) {
-          return jsonResponse(
-            { error: geminiData?.error?.message || `Gemini API-fel (${geminiRes.status})` },
-            502,
-            corsHeaders
-          );
-        }
-
-        const rawText = extractGeminiJsonText(geminiData);
-        if (!rawText) {
-          return jsonResponse(
-            {
-              error: "Gemini returnerade ett tomt svar.",
-              debugFinishReason: geminiData?.candidates?.[0]?.finishReason || "unknown"
-            },
-            502,
-            corsHeaders
-          );
-        }
-
-        const parsed = JSON.parse(rawText);
-        return jsonResponse(parsed, 200, corsHeaders);
-      } catch (err) {
-        return jsonResponse(
-          { error: `Kunde inte hämta AI-förslag: ${err.message}` },
-          500,
-          corsHeaders
-        );
+        return JSON.parse(cleaned.slice(firstBrace, lastBrace + 1));
+      } catch (e2) {
+        return null;
       }
     }
-
-    return env.ASSETS.fetch(request);
+    return null;
   }
-};
+}
+
+async function verifyFirebaseIdToken(idToken, projectId) {
+  const parts = idToken.split(".");
+  if (parts.length !== 3) return null;
+
+  try {
+    const header = JSON.parse(base64UrlDecode(parts[0]));
+    const payload = JSON.parse(base64UrlDecode(parts[1]));
+
+    const now = Math.floor(Date.now() / 1000);
+    if (!header.kid || header.alg !== "RS256") return null;
+    if (payload.aud !== projectId) return null;
+    if (payload.iss !== `[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`) return null;
+    if (!payload.sub || typeof payload.sub !== "string") return null;
+    if (typeof payload.exp !== "number" || payload.exp <= now) return null;
+    if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
+
+    const certsRes = await fetch("[https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com](https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com)");
+    if (!certsRes.ok) return null;
+    const certs = await certsRes.json();
+    const certPem = certs[header.kid];
+    if (!certPem) return null;
+
+    const cryptoKey = await importX509Certificate(certPem);
+    const dataToVerify = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const signature = base64UrlToUint8Array(parts[2]);
+
+    const valid = await crypto.subtle.verify(
+      { name: "RSASSA-PKCS1-v1_5" },
+      cryptoKey,
+      signature,
+      dataToVerify
+    );
+
+    return valid ? payload : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function base64UrlDecode(str) {
+  const bytes = base64UrlToUint8Array(str);
+  return new TextDecoder().decode(bytes);
+}
+
+function base64UrlToUint8Array(str) {
+  let base64 = str.replace(/-/g, "+").replace(/_/g, "/");
+  while (base64.length % 4) {
+    base64 += "=";
+  }
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
+
+async function importX509Certificate(pem) {
+  const pemBody = pem
+    .replace(/-----BEGIN CERTIFICATE-----/g, "")
+    .replace(/-----END CERTIFICATE-----/g, "")
+    .replace(/\s+/g, "");
+  const derBytes = base64ToUint8Array(pemBody);
+
+  return crypto.subtle.importKey(
+    "x509",
+    derBytes.buffer,
+    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+    false,
+    ["verify"]
+  );
+}
+
+function base64ToUint8Array(base64) {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  return bytes;
+}
