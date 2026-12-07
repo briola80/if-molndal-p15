@@ -1855,35 +1855,44 @@
 
         // Enda platsen där nivåpoäng redigeras (1.0–5.0 med 0.5-steg)
         function renderMatrixTable() {
-            const tbody = document.getElementById('matrix-tbody');
-            if(!tbody) return;
-            tbody.innerHTML = playersData.map((rawP) => {
-                const p = normalizePlayerScores(rawP);
-                const realIndex = playersData.findIndex(item => item.id === rawP.id);
-                const avgNum = parseFloat(getPlayerLevel(p));
-                const weightedNum = getPlayerWeightedIndex(p);
-                const roundedAvg = getRoundedLevelInt(avgNum);
-                const roundedWeighted = getRoundedLevelInt(weightedNum);
+    const tbody = document.getElementById('matrix-tbody');
+    if (!tbody) return;
 
-                const renderCellInput = (field) => {
-                    const tier = getRatingTier(p[field]);
-                    return `<input type="number" min="1.0" max="5.0" step="0.5" value="${formatRating(p[field])}" class="level-${tier}" onchange="updateScore(${realIndex}, '${field}', this.value)">`;
-                };
+    const ratingOptions = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
 
-                return `
-                    <tr>
-                        <td style="text-align:left; font-weight:600;">${p.name}</td>
-                        <td>${renderCellInput('tact')}</td>
-                        <td>${renderCellInput('tech')}</td>
-                        <td>${renderCellInput('ment')}</td>
-                        <td>${renderCellInput('phys')}</td>
-                        <td><span id="avg-${realIndex}" class="badge-level-${roundedAvg}"><strong>${avgNum.toFixed(1)}</strong></span></td>
-                        <td><span class="badge-level-${roundedWeighted}" style="font-size:0.75rem;">${weightedNum.toFixed(2)}</span></td>
-                        <td><button class="btn btn-danger" style="padding:0.2rem 0.4rem; font-size:0.75rem;" onclick="removePlayer(${p.id})">X</button></td>
-                    </tr>
-                `;
+    tbody.innerHTML = playersData.map((rawP) => {
+        const p = normalizePlayerScores(rawP);
+        const realIndex = playersData.findIndex(item => item.id === rawP.id);
+        const avgNum = parseFloat(getPlayerLevel(p));
+        const weightedNum = getPlayerWeightedIndex(p);
+        const roundedAvg = getRoundedLevelInt(avgNum);
+        const roundedWeighted = getRoundedLevelInt(weightedNum);
+
+        const renderRatingSelect = (field) => {
+            const currentVal = normalizeRating(p[field], 2.5);
+            const tier = getRatingTier(currentVal);
+            const optionsHtml = ratingOptions.map(val => {
+                const formatted = val.toFixed(1);
+                const selected = Math.abs(currentVal - val) < 0.01 ? 'selected' : '';
+                return `<option value="${formatted}" ${selected}>${formatted}</option>`;
             }).join('');
-        }
+
+            return `<select class="level-${tier}" style="width:68px; padding:0.2rem 0.25rem; margin:0; font-size:0.82rem; font-weight:700; border-radius:4px;" onchange="updateScore(${realIndex}, '${field}', this.value)">${optionsHtml}</select>`;
+        };
+
+        return `
+            <tr>
+                <td style="text-align:left; font-weight:600;">${p.name}</td>
+                <td>${renderRatingSelect('tact')}</td>
+                <td>${renderRatingSelect('tech')}</td>
+                <td>${renderRatingSelect('ment')}</td>
+                <td>${renderRatingSelect('phys')}</td>
+                <td><span id="avg-${realIndex}" class="badge-level-${roundedAvg}"><strong>${avgNum.toFixed(1)}</strong></span></td>
+                <td><span class="badge-level-${roundedWeighted}" style="font-size:0.75rem;">${weightedNum.toFixed(2)}</span></td>
+            </tr>
+        `;
+    }).join('');
+}
 
         window.updateScore = function(index, field, val) {
             if (!playersData[index]) return;
@@ -2853,25 +2862,28 @@
                     </table>
                 </div>
 
-                <div class="matrix-container">
-                    <table class="matrix-table">
-                        <thead>
-                            <tr>
-                                <th style="text-align:left;" onclick="sortMatrix('name')">Namn ↕</th>
-                                <th onclick="sortMatrix('tact')">Taktik ↕</th>
-                                <th onclick="sortMatrix('tech')">Teknik ↕</th>
-                                <th onclick="sortMatrix('ment')">Mentalitet ↕</th>
-                                <th onclick="sortMatrix('phys')">Fysik ↕</th>
-                                <th onclick="sortMatrix('avg')">Snitt ↕</th>
-                                <th onclick="sortMatrix('weighted')">Viktat ↕</th>
-                                <th>-</th>
-                            </tr>
-                        </thead>
-                        <tbody id="matrix-tbody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
+                <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:0.65rem 0.8rem; margin-bottom:0.85rem; font-size:0.82rem; color:#334155;">
+    <strong>Vad betyder Viktat betyg?</strong> Det är ett sammanvägt index på skalan <strong>1.0–5.0</strong> som prioriterar det som väger tyngst i 7-mannafotboll:
+    <strong>Teknik (35 %)</strong> + <strong>Taktik / spelförståelse (35 %)</strong> + <strong>Fysik / speltempo (20 %)</strong> + <strong>Mentalitet (10 %)</strong>.
+    Det gör att lag- och gruppfördelningen kan styras efter spelbarhet och balans utan att enskilda topp- eller bottenpoäng i en enskild egenskap slår igenom för hårt. Borttagning av spelare görs under fliken <strong>Trupp</strong>.
+</div>
+
+<div class="matrix-container">
+    <table class="matrix-table">
+        <thead>
+            <tr>
+                <th style="text-align:left;" onclick="sortMatrix('name')">Namn ↕</th>
+                <th onclick="sortMatrix('tact')">Taktik ↕</th>
+                <th onclick="sortMatrix('tech')">Teknik ↕</th>
+                <th onclick="sortMatrix('ment')">Mentalitet ↕</th>
+                <th onclick="sortMatrix('phys')">Fysik ↕</th>
+                <th onclick="sortMatrix('avg')">Snitt ↕</th>
+                <th onclick="sortMatrix('weighted')">Viktat ↕</th>
+            </tr>
+        </thead>
+        <tbody id="matrix-tbody"></tbody>
+    </table>
+</div>
 
         <!-- TAB 3: TAKTIKTAVLA -->
         <div id="tactics" class="tab-content">
