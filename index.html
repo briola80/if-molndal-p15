@@ -1988,6 +1988,41 @@ window.addPlayer = function() {
         <div id="generator" class="tab-content active">
             <div class="card">
                 <h2>Skapa Träningspass &amp; Närvaro</h2>
+                <div id="ai-training-panel" class="ai-panel" style="border: 1px solid #cbd5e1; border-radius: 12px; padding: 16px; margin: 16px 0; background: #f8fafc;">
+    <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+        <strong>AI-bollplank: Träningsgrupper</strong>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <label for="ai-training-count">Antal grupper:</label>
+            <select id="ai-training-count">
+                <option value="2" selected>2 grupper</option>
+                <option value="3">3 grupper</option>
+                <option value="4">4 grupper</option>
+            </select>
+            <select id="ai-training-balance">
+                <option value="balanced" selected>Jämna nivåer</option>
+                <option value="skill_focus">Fokus på färdighet/tempo</option>
+            </select>
+        </div>
+    </div>
+
+    <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+        <input
+            type="text"
+            id="ai-training-prompt"
+            placeholder="T.ex. Dela i 3 jämna grupper, håll X och Y i samma grupp..."
+            style="flex: 1; min-width: 240px; padding: 8px 12px; border-radius: 8px; border: 1px solid #94a3b8;"
+        />
+        <button type="button" id="ai-training-ask-btn" onclick="handleTrainingAIAsk()">
+            Fråga AI
+        </button>
+        <button type="button" id="ai-training-reset-btn" onclick="resetTrainingAI()" style="display: none;">
+            Rensa bollplank
+        </button>
+    </div>
+
+    <div id="ai-training-status" style="margin-top: 10px; font-size: 0.9rem; color: #334155;"></div>
+    <div id="ai-training-result" style="margin-top: 12px;"></div>
+</div>
                 
                 <h3>📋 Närvarande spelare</h3>
                 <p style="font-size: 0.8rem; color: #6c757d; margin-bottom: 0.5rem;">Bocka av vilka som är på plats (hämtas från truppen):</p>
