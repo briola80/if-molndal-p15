@@ -69,7 +69,9 @@ export default {
           JSON.stringify(body)
         ].join("\n");
 
-        const endpoint = `[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$){encodeURIComponent(env.GEMINI_API_KEY)}`;
+        const keyParam = encodeURIComponent(env.GEMINI_API_KEY);
+        const endpoint = "[https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=](https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=)" + keyParam;
+
         const geminiRes = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
