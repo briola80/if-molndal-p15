@@ -84,7 +84,7 @@ export default {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
         });
-      }
+      
 
       const safeCount = Math.max(1, Math.min(8, Number(count) || 2));
       const safeStrength = Math.max(0, Math.min(100, Number(criterionStrength) || 0));
@@ -311,9 +311,18 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     const payload = JSON.parse(base64UrlDecode(parts[1]));
 
     const now = Math.floor(Date.now() / 1000);
-    if (!header.kid || header.alg !== "RS256") return null;
-    if (payload.aud !== projectId) return null;
-    if (payload.iss !== `https://securetoken.google.com/${projectId}`) return null;
+        if (!header.kid || header.alg !== "RS256") {
+      console.error("Bad header:", header);
+      return null;
+    }
+    if (payload.aud !== projectId) {
+      console.error("Bad aud:", payload.aud, "expected:", projectId);
+      return null;
+    }
+    if (payload.iss !== `https://securetoken.google.com/${projectId}`) {
+      console.error("Bad iss:", payload.iss);
+      return null;
+    }
     if (!payload.sub || typeof payload.sub !== "string") return null;
     if (typeof payload.exp !== "number" || payload.exp <= now) return null;
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
