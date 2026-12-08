@@ -730,6 +730,104 @@
         h3, h4 { font-size: 0.95rem !important; }
         .exercise-card, .card { padding: 0.75rem; margin-bottom: 0.75rem; }
     }
+    .top-page-bar {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.top-page-bar-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0.55rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-dropdown-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+.nav-dropdown-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #fff5f5;
+    color: var(--primary-dark);
+    border: 1px solid #f3c2c2;
+    border-radius: 8px;
+    padding: 0.45rem 0.85rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.nav-dropdown-btn:hover {
+    background: #fde8e8;
+    border-color: var(--primary);
+}
+
+.nav-chevron {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+.nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 220px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.35rem;
+    z-index: 1000;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+}
+
+.nav-dropdown-menu.open {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.nav-item:hover {
+    background: #f8f9fa;
+    color: var(--primary);
+}
+
+.nav-item.active {
+    background: #fff5f5;
+    color: var(--primary);
+}
+
+.nav-item.locked-tab {
+    color: #868e96;
+}
     </style>
 
     <script>
@@ -1110,23 +1208,65 @@
             });
         }
 
-        window.switchTab = function(tabId, btn) {
-            const restrictedTabs = ['levels', 'match', 'tactics', 'squad'];
-            if (restrictedTabs.includes(tabId)) {
-                const currentUser = firebase.auth().currentUser;
-                if (!checkIfAdmin(currentUser)) {
-                    alert("Denna flik är låst och endast tillgänglig för behöriga tränare/ledare.");
-                    return;
-                }
-            }
+        window.toggleNavDropdown = function(event) {
+    if (event) event.stopPropagation();
+    const menu = document.getElementById('navDropdownMenu');
+    const btn = document.getElementById('navDropdownBtn');
+    if (!menu || !btn) return;
+    const isOpen = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+};
 
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            const target = document.getElementById(tabId);
-            if (target) target.classList.add('active');
-            if (btn) btn.classList.add('active');
-            window.scrollTo(0, 0);
-        };
+window.closeNavDropdown = function() {
+    const menu = document.getElementById('navDropdownMenu');
+    const btn = document.getElementById('navDropdownBtn');
+    if (menu) menu.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+};
+
+document.addEventListener('click', function(event) {
+    const wrapper = document.getElementById('navDropdownWrapper');
+    if (wrapper && !wrapper.contains(event.target)) {
+        closeNavDropdown();
+    }
+});
+
+window.selectNavTab = function(tabId, label, itemEl) {
+    switchTab(tabId, itemEl);
+    closeNavDropdown();
+};
+
+window.switchTab = function(tabId, btn) {
+    const restrictedTabs = ['levels', 'match', 'tactics', 'squad'];
+    if (restrictedTabs.includes(tabId)) {
+        const currentUser = firebase.auth().currentUser;
+        if (!checkIfAdmin(currentUser)) {
+            alert("Denna flik är låst och endast tillgänglig för behöriga tränare/ledare.");
+            return;
+        }
+    }
+
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+
+    const target = document.getElementById(tabId);
+    if (target) target.classList.add('active');
+
+    const activeItem = btn || document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+    if (activeItem) activeItem.classList.add('active');
+
+    const titleEl = document.getElementById('navCurrentTitle');
+    const labelText = (activeItem && activeItem.getAttribute('data-label')) ||
+        (tabId === 'generator' ? '⏱️ Träning' :
+         tabId === 'exercises' ? '📚 Övningar' :
+         tabId === 'match' ? '⚽ Lag/Match' :
+         tabId === 'tactics' ? '📋 Taktik' :
+         tabId === 'squad' ? '👥 Trupp' :
+         tabId === 'levels' ? '📊 Nivåer' : '⏱️ Träning');
+
+    if (titleEl) titleEl.textContent = labelText;
+    window.scrollTo(0, 0);
+};
 
         function savePlayersToStorage() {
             syncAllToCloud();
@@ -2640,8 +2780,8 @@ window.addPlayer = function() {
             saveMatchPlacedSlotsToStorage();
             renderMatchUI();
 
-            const matchBtn = document.querySelector('button[onclick*="match"]');
-            if (matchBtn) switchTab('match', matchBtn);
+                        const matchItem = document.querySelector('.nav-item[data-tab="match"]');
+            if (matchItem) switchTab('match', matchItem);
             alert(`Grupp ${groupIndex + 1} har skickats till Lag/Match-fliken (${group.length} spelare utplacerade efter profil/position)!`);
         };
     </script>
