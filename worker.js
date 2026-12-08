@@ -313,12 +313,12 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     const now = Math.floor(Date.now() / 1000);
     if (!header.kid || header.alg !== "RS256") return null;
     if (payload.aud !== projectId) return null;
-    if (payload.iss !== `[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`) return null;
+    if (payload.iss !== `https://securetoken.google.com/${projectId}`) return null;
     if (!payload.sub || typeof payload.sub !== "string") return null;
     if (typeof payload.exp !== "number" || payload.exp <= now) return null;
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
 
-    const certsRes = await fetch("[https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com](https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com)");
+    const certsRes = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
     if (!certsRes.ok) return null;
     const certs = await certsRes.json();
     const certPem = certs[header.kid];
