@@ -1933,30 +1933,42 @@
         }
 
         window.addPlayer = function() {
-            const nameInput = document.getElementById('new-player-name');
-            const name = nameInput.value.trim();
-            if (!name) { alert("Skriv in ett namn."); return; }
+    const nameInput = document.getElementById('new-player-name');
+    const posSelect = document.getElementById('new-player-position');
+    const levelSelect = document.getElementById('new-player-level');
 
-            playersData.push({
-                id: Date.now(),
-                name: name,
-                tact: 2.0,
-                tech: 2.0,
-                ment: 2.0,
-                phys: 2.0,
-                position: "MM",
-                preferredPositions: ["MM"]
-            });
+    const name = nameInput ? nameInput.value.trim() : "";
+    if (!name) {
+        alert("Skriv in ett namn.");
+        return;
+    }
 
-            sortPlayersList();
-            savePlayersToStorage();
-            nameInput.value = "";
-            renderPlayerRows();
-            renderMatrixTable();
-            renderTacticsUI();
-            renderMatchUI();
-            renderWorkoutAttendance();
-        };
+    const selectedPos = posSelect && posSelect.value ? posSelect.value : "MM";
+    const initialScore = normalizeRating(levelSelect ? levelSelect.value : 2.0, 2.0);
+
+    playersData.push({
+        id: Date.now(),
+        name: name,
+        tact: initialScore,
+        tech: initialScore,
+        ment: initialScore,
+        phys: initialScore,
+        position: selectedPos,
+        preferredPositions: [selectedPos]
+    });
+
+    sortPlayersList();
+    savePlayersToStorage();
+    if (nameInput) nameInput.value = "";
+    if (posSelect) posSelect.value = "MM";
+    if (levelSelect) levelSelect.value = "2.0";
+
+    renderPlayerRows();
+    renderMatrixTable();
+    renderTacticsUI();
+    renderMatchUI();
+    renderWorkoutAttendance();
+};
 
         window.removePlayer = function(id) {
             const pToRemove = playersData.find(p => p.id === id);
@@ -3077,18 +3089,36 @@
         </div>
 
         <!-- TAB 5: TRUPP -->
-        <div id="squad" class="tab-content">
-            <div class="card">
-                <h2>Trupphantering <span id="squad-player-count" style="font-size: 0.8rem; font-weight: normal; color: #6c757d; margin-left: 0.5rem;"></span></h2>
-                <p style="font-size:0.8rem; color:#6c757d; margin-bottom:0.65rem;">Nivåbedömningen redigeras enbart under fliken <strong>Nivåer</strong> och visas här som speglad data.</p>
-                <div class="add-player-box">
-                    <input type="text" id="new-player-name" placeholder="Ny spelares namn...">
-                    <button class="btn" style="width: auto; padding: 0.6rem 1rem;" onclick="addPlayer()">Lägg till</button>
-                </div>
-                
-                <div class="player-list-container" id="player-rows"></div>
-            </div>
-        </div>
+        <div class="add-player-box" style="flex-wrap: wrap;">
+    <input type="text" id="new-player-name" placeholder="Ny spelares namn..." style="min-width: 180px;">
+
+    <select id="new-player-position" style="width: auto; min-width: 130px; margin-bottom: 0;">
+        <option value="MV">MV</option>
+        <option value="VB">VB</option>
+        <option value="CB">CB</option>
+        <option value="HB">HB</option>
+        <option value="VM">VM</option>
+        <option value="MM" selected>MM</option>
+        <option value="HM">HM</option>
+        <option value="VY">VY</option>
+        <option value="HY">HY</option>
+        <option value="Anfallare">Anfallare</option>
+    </select>
+
+    <select id="new-player-level" style="width: auto; min-width: 150px; margin-bottom: 0;">
+        <option value="1.0">Nivå 1.0</option>
+        <option value="1.5">Nivå 1.5</option>
+        <option value="2.0" selected>Nivå 2.0</option>
+        <option value="2.5">Nivå 2.5</option>
+        <option value="3.0">Nivå 3.0</option>
+        <option value="3.5">Nivå 3.5</option>
+        <option value="4.0">Nivå 4.0</option>
+        <option value="4.5">Nivå 4.5</option>
+        <option value="5.0">Nivå 5.0</option>
+    </select>
+
+    <button class="btn" style="width: auto; padding: 0.6rem 1rem;" onclick="addPlayer()">Lägg till</button>
+</div>
 
         <!-- TAB 6: ÖVNINGSBANK -->
         <div id="exercises" class="tab-content">
