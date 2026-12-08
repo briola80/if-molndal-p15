@@ -332,14 +332,21 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
 
     const certsHost = ["www", "googleapis", "com"].join(".");
-    const certsUrl = ["https:", "", certsHost, "robot", "v1", "metadata", "x509", "securetoken@system.gserviceaccount.com"].join("/");
-    const certsRes = await fetch(certsUrl);
-    if (!certsRes.ok) return null;
-    const certs = await certsRes.json();
-    const certPem = certs[header.kid];
-    if (!certPem) return null;
+    const jwksUrl = ["https:", "", certsHost, "service_accounts", "v1", "jwk", "securetoken@system.gserviceaccount.com"].join("/");
+    const jwksRes = await fetch(jwksUrl);
+    if (!jwksRes.ok) return null;
+    const jwks = await jwksRes.json();
+    const jwk = Array.isArray(jwks?.keys) ? jwks.keys.find(k => k.kid === header.kid) : null;
+    if (!jwk) return null;
 
-    const cryptoKey = await importX509Certificate(certPem);
+    const cryptoKey = await crypto.subtle.importKey(
+      "jwk",
+      jwk,
+      { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
+      false,
+      ["verify"]
+    );
+
     const dataToVerify = new TextEncoder().encode(parts[0] + "." + parts[1]);
     const signature = base64UrlToUint8Array(parts[2]);
 
@@ -367,31 +374,6 @@ function base64UrlToUint8Array(str) {
   while (base64.length % 4) {
     base64 += "=";
   }
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-async function importX509Certificate(pem) {
-  const pemBody = pem
-    .replace(/-----BEGIN CERTIFICATE-----/g, "")
-    .replace(/-----END CERTIFICATE-----/g, "")
-    .replace(/\s+/g, "");
-  const derBytes = base64ToUint8Array(pemBody);
-
-  return crypto.subtle.importKey(
-    "x509",
-    derBytes.buffer,
-    { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" },
-    false,
-    ["verify"]
-  );
-}
-
-function base64ToUint8Array(base64) {
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
