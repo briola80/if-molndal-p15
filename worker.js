@@ -158,7 +158,7 @@ export default {
         }
       }, null, 2);
 
-      const model = env.GEMINI_MODEL || "gemini-2.5-flash";
+      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
       const googleApiHost = ["generativelanguage", "googleapis", "com"].join(".");
       const geminiBase = ["https:", "", googleApiHost, "v1beta", "models"].join("/");
       const geminiUrl = geminiBase + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
