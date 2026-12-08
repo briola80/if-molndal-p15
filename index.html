@@ -1774,7 +1774,7 @@ window.switchTab = function(tabId, btn) {
             };
         }
 
-        function renderAIProposalIntoWorkoutGroups(proposal) {
+                function renderAIProposalIntoWorkoutGroups(proposal) {
             const reasoningEl = document.getElementById("ai-training-reasoning");
             const resetBtn = document.getElementById("ai-training-reset-btn");
             const resultBox = document.getElementById("workout-groups-result");
@@ -1804,8 +1804,39 @@ window.switchTab = function(tabId, btn) {
             const currentMode = typeof selectedWorkoutMode !== "undefined" ? selectedWorkoutMode : "balanced";
             const normalized = normalizeAIProposalToWorkoutGroups(proposal, currentCount, currentMode);
 
+            const rawFallbackList = Array.isArray(proposal?.groups)
+                ? proposal.groups
+                : Array.isArray(proposal?.teams)
+                    ? proposal.teams
+                    : [];
+
+            const finalGroups = (normalized.groups && normalized.groups.some(g => g.players.length > 0))
+                ? normalized.groups
+                : rawFallbackList.map((g, idx) => {
+                    const rawList = []
+                        .concat(Array.isArray(g.players) ? g.players : [])
+                        .concat(Array.isArray(g.starters) ? g.starters : [])
+                        .concat(Array.isArray(g.bench) ? g.bench : []);
+                    const players = rawList.map(p => {
+                        if (typeof p === "string") return { name: p, level: 2.5 };
+                        return {
+                            id: p?.id ?? p?.playerId ?? null,
+                            name: p?.name || "Okänd spelare",
+                            level: normalizeRating(p?.level ?? p?.avgLevel, 2.5)
+                        };
+                    });
+                    return {
+                        name: g?.name || `Grupp ${idx + 1}`,
+                        avgLevel: typeof g?.avgLevel === "number" ? g.avgLevel : 0,
+                        players
+                    };
+                });
+
+            const totalPlayers = finalGroups.reduce((sum, g) => sum + g.players.length, 0);
+            const modeLabel = currentMode === "stratified" ? "Samma nivå (AI)" : "Blandade nivåer (AI)";
+
             if (typeof currentGeneratedGroups !== "undefined") {
-                currentGeneratedGroups = normalized.groups.map(g => g.players);
+                currentGeneratedGroups = finalGroups.map(g => g.players);
             }
 
             if (!resultBox || !contentBox) return;
@@ -1813,10 +1844,10 @@ window.switchTab = function(tabId, btn) {
             const showStatsCheckbox = document.getElementById("include-group-stats");
             const showStats = showStatsCheckbox ? !!showStatsCheckbox.checked : true;
 
-            const headerHtml = `<h4>Skapade grupper (${normalized.totalPlayers} spelare, Läge: ${normalized.modeLabel}):</h4><hr style="margin:0.3rem 0">`;
+            const headerHtml = `<h4>Skapade grupper (${totalPlayers} spelare, Läge: ${modeLabel}):</h4><hr style="margin:0.3rem 0">`;
 
-            const cardsHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">` + normalized.groups.map((grp, gIdx) => {
-                if (grp.players.length === 0) return "";
+            const cardsHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">` + finalGroups.map((grp, gIdx) => {
+                if (!grp.players || grp.players.length === 0) return "";
                 const avgText = grp.avgLevel ? ` (Snitt: ${Number(grp.avgLevel).toFixed(1)})` : "";
                 const listHtml = grp.players.map((p, pIdx) => `<li>${pIdx + 1}. ${p.name}</li>`).join("");
 
