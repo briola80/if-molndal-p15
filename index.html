@@ -3088,51 +3088,60 @@
             <button class="btn btn-success no-print" onclick="exportMatchSnapshot()" style="margin-top: 0.5rem;">📸 Spara / Dela bild på matchlag</button>
         </div>
 
-        <!-- TAB 5: TRUPP -->
-        <div style="margin-bottom: 1rem;">
-    <button type="button" id="toggle-add-player-btn" class="btn" style="width: auto; padding: 0.65rem 1.1rem;" onclick="toggleAddPlayerForm()">
-        ➕ Lägg till spelare
-    </button>
+                <!-- TAB 5: TRUPP -->
+        <div id="squad" class="tab-content">
+            <div class="card">
+                <h2>Trupphantering <span id="squad-player-count" style="font-size: 0.8rem; font-weight: normal; color: #6c757d; margin-left: 0.5rem;"></span></h2>
+                <p style="font-size:0.8rem; color:#6c757d; margin-bottom:0.65rem;">Nivåbedömningen redigeras enbart under fliken <strong>Nivåer</strong> och visas här som speglad data.</p>
 
-    <div id="add-player-form-container" style="display: none; background: #f8f9fa; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; margin-top: 0.65rem;">
-        <h3 style="margin-top: 0;">Ny spelare</h3>
+                <div style="margin-bottom: 1rem;">
+                    <button type="button" id="toggle-add-player-btn" class="btn" style="width: auto; padding: 0.65rem 1.1rem;" onclick="toggleAddPlayerForm()">
+                        ➕ Lägg till spelare
+                    </button>
 
-        <label for="new-player-name">Namn:</label>
-        <input type="text" id="new-player-name" placeholder="Ange spelarens namn...">
+                    <div id="add-player-form-container" style="display: none; background: #f8f9fa; border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; margin-top: 0.65rem;">
+                        <h3 style="margin-top: 0;">Ny spelare</h3>
 
-        <label for="new-player-position">Position:</label>
-        <select id="new-player-position">
-            <option value="MV">MV</option>
-            <option value="VB">VB</option>
-            <option value="CB">CB</option>
-            <option value="HB">HB</option>
-            <option value="VM">VM</option>
-            <option value="MM" selected>MM</option>
-            <option value="HM">HM</option>
-            <option value="VY">VY</option>
-            <option value="HY">HY</option>
-            <option value="Anfallare">Anfallare</option>
-        </select>
+                        <label for="new-player-name">Namn:</label>
+                        <input type="text" id="new-player-name" placeholder="Ange spelarens namn...">
 
-        <label for="new-player-level">Nivå (1.0–5.0):</label>
-        <select id="new-player-level">
-            <option value="1.0">Nivå 1.0</option>
-            <option value="1.5">Nivå 1.5</option>
-            <option value="2.0" selected>Nivå 2.0</option>
-            <option value="2.5">Nivå 2.5</option>
-            <option value="3.0">Nivå 3.0</option>
-            <option value="3.5">Nivå 3.5</option>
-            <option value="4.0">Nivå 4.0</option>
-            <option value="4.5">Nivå 4.5</option>
-            <option value="5.0">Nivå 5.0</option>
-        </select>
+                        <label for="new-player-position">Position:</label>
+                        <select id="new-player-position">
+                            <option value="MV">MV</option>
+                            <option value="VB">VB</option>
+                            <option value="CB">CB</option>
+                            <option value="HB">HB</option>
+                            <option value="VM">VM</option>
+                            <option value="MM" selected>MM</option>
+                            <option value="HM">HM</option>
+                            <option value="VY">VY</option>
+                            <option value="HY">HY</option>
+                            <option value="Anfallare">Anfallare</option>
+                        </select>
 
-        <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
-            <button type="button" class="btn btn-success" style="flex: 1;" onclick="addPlayer()">Spara spelare</button>
-            <button type="button" class="btn btn-secondary" style="margin-top: 0; width: auto; padding: 0.75rem 1rem;" onclick="toggleAddPlayerForm()">Avbryt</button>
+                        <label for="new-player-level">Nivå (1.0–5.0):</label>
+                        <select id="new-player-level">
+                            <option value="1.0">Nivå 1.0</option>
+                            <option value="1.5">Nivå 1.5</option>
+                            <option value="2.0" selected>Nivå 2.0</option>
+                            <option value="2.5">Nivå 2.5</option>
+                            <option value="3.0">Nivå 3.0</option>
+                            <option value="3.5">Nivå 3.5</option>
+                            <option value="4.0">Nivå 4.0</option>
+                            <option value="4.5">Nivå 4.5</option>
+                            <option value="5.0">Nivå 5.0</option>
+                        </select>
+
+                        <div style="display: flex; gap: 0.5rem; margin-top: 0.25rem;">
+                            <button type="button" class="btn btn-success" style="flex: 1;" onclick="addPlayer()">Spara spelare</button>
+                            <button type="button" class="btn btn-secondary" style="margin-top: 0; width: auto; padding: 0.75rem 1rem;" onclick="toggleAddPlayerForm()">Avbryt</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="player-list-container" id="player-rows"></div>
+            </div>
         </div>
-    </div>
-</div>
 
         <!-- TAB 6: ÖVNINGSBANK -->
         <div id="exercises" class="tab-content">
