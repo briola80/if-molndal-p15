@@ -1932,7 +1932,23 @@
             });
         }
 
-        window.addPlayer = function() {
+        window.toggleAddPlayerForm = function() {
+    const container = document.getElementById('add-player-form-container');
+    const toggleBtn = document.getElementById('toggle-add-player-btn');
+    if (!container) return;
+
+    const isHidden = container.style.display === 'none' || getComputedStyle(container).display === 'none';
+    container.style.display = isHidden ? 'block' : 'none';
+    if (toggleBtn) {
+        toggleBtn.style.display = isHidden ? 'none' : 'inline-block';
+    }
+    if (isHidden) {
+        const nameInput = document.getElementById('new-player-name');
+        if (nameInput) nameInput.focus();
+    }
+};
+
+window.addPlayer = function() {
     const nameInput = document.getElementById('new-player-name');
     const posSelect = document.getElementById('new-player-position');
     const levelSelect = document.getElementById('new-player-level');
@@ -1959,9 +1975,15 @@
 
     sortPlayersList();
     savePlayersToStorage();
+
     if (nameInput) nameInput.value = "";
     if (posSelect) posSelect.value = "MM";
     if (levelSelect) levelSelect.value = "2.0";
+
+    const container = document.getElementById('add-player-form-container');
+    const toggleBtn = document.getElementById('toggle-add-player-btn');
+    if (container) container.style.display = 'none';
+    if (toggleBtn) toggleBtn.style.display = 'inline-block';
 
     renderPlayerRows();
     renderMatrixTable();
