@@ -1184,6 +1184,8 @@ input[type="range"]::-moz-range-thumb {
             setMatchMode('balanced');
             setMatchCriterion(selectedMatchCriterion);
             setMatchStrength(selectedMatchStrength);
+            renderSavedWorkoutsList();
+
         }
 
         function writeLocalCache() {
@@ -2974,6 +2976,128 @@ window.addPlayer = function() {
             if (reasoningEl) { reasoningEl.style.display = "none"; reasoningEl.innerHTML = ""; }
             if (resetBtn) resetBtn.style.display = "none";
         };
+            let savedWorkoutsData = loadLocalJson('if_molndal_saved_workouts_v1', []);
+
+        function getCurrentWorkoutSnapshot() {
+            const contentEl = document.getElementById("workout-content");
+            const reasoningEl = document.getElementById("ai-workout-reasoning");
+            if (!contentEl || !contentEl.innerHTML.trim()) return null;
+
+            return {
+                id: "workout_" + Date.now(),
+                date: new Date().toISOString().slice(0, 10),
+                format: document.getElementById("gen-format")?.value || "7v7",
+                duration: parseInt(document.getElementById("gen-duration")?.value || "90", 10),
+                playerCount: document.querySelectorAll(".workout-att-chk:checked").length,
+                reasoning: reasoningEl ? reasoningEl.innerHTML : "",
+                html: contentEl.innerHTML
+            };
+        }
+
+        window.renderSavedWorkoutsList = function() {
+            const container = document.getElementById("archive-workouts-list");
+            if (!container) return;
+
+            const query = (document.getElementById("archive-search")?.value || "").trim().toLowerCase();
+            const dateFilter = (document.getElementById("archive-date-filter")?.value || "").trim();
+
+            const filtered = (Array.isArray(savedWorkoutsData) ? savedWorkoutsData : []).filter(item => {
+                if (dateFilter && item.date !== dateFilter) return false;
+                if (!query) return true;
+                const haystack = `${item.date || ""} ${item.format || ""} ${item.duration || ""} ${item.html || ""}`.toLowerCase();
+                return haystack.includes(query);
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p style="font-size:0.85rem; color:#6c757d; margin:0;">Inga sparade träningspass matchar filtret.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((item) => {
+                const realIdx = savedWorkoutsData.findIndex(x => x.id === item.id);
+                return `
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem; flex-wrap:wrap;">
+                        <div style="font-size:0.85rem;">
+                            <strong>${item.date}</strong> · <span style="color:#1976d2; font-weight:600;">${item.format}</span> · ${item.duration} min · ${item.playerCount} spelare
+                        </div>
+                        <div style="display:flex; gap:0.4rem;">
+                            <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.3rem 0.65rem; font-size:0.78rem; background:#1976d2; color:#fff; border:none;" onclick="loadSavedWorkout(${realIdx})">Öppna &amp; återanvänd</button>
+                            <button type="button" class="btn btn-danger" style="padding:0.3rem 0.55rem; font-size:0.78rem;" onclick="deleteSavedWorkout(${realIdx})">Ta bort</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        };
+
+        window.saveWorkoutWithDate = function() {
+            const snap = getCurrentWorkoutSnapshot();
+            if (!snap) {
+                alert("Skapa eller generera ett träningspass först.");
+                return;
+            }
+
+            const chosenDate = prompt("Ange datum för passet (ÅÅÅÅ-MM-DD):", snap.date);
+            if (!chosenDate || !chosenDate.trim()) return;
+
+            savedWorkoutsData.unshift({
+                ...snap,
+                id: "workout_" + Date.now(),
+                date: chosenDate.trim()
+            });
+
+            localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
+            renderSavedWorkoutsList();
+            alert(`Träningspasset sparat i Träningsarkiv under ${chosenDate.trim()}.`);
+        };
+
+        window.loadSavedWorkout = function(index) {
+            const item = savedWorkoutsData[index];
+            if (!item) return;
+
+            const resultBox = document.getElementById("workout-result");
+            const contentBox = document.getElementById("workout-content");
+            const reasoningEl = document.getElementById("ai-workout-reasoning");
+            const resetBtn = document.getElementById("ai-workout-reset-btn");
+
+            if (contentBox) contentBox.innerHTML = item.html;
+            if (reasoningEl) {
+                if (item.reasoning) {
+                    reasoningEl.innerHTML = item.reasoning;
+                    reasoningEl.style.display = "block";
+                } else {
+                    reasoningEl.style.display = "none";
+                }
+            }
+            if (resetBtn && item.reasoning) resetBtn.style.display = "inline-block";
+            if (resultBox) resultBox.style.display = "block";
+
+            switchTab('generator', null);
+            resultBox?.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+
+        window.deleteSavedWorkout = function(index) {
+            if (!confirm("Ta bort detta sparade träningspass?")) return;
+            savedWorkoutsData.splice(index, 1);
+            localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
+            renderSavedWorkoutsList();
+        };
+
+        window.exportWorkoutSnapshot = function() {
+            const cardElement = document.getElementById("workout-result");
+            if (!cardElement) return;
+
+            const dateStr = new Date().toISOString().slice(0, 10);
+            html2canvas(cardElement, { scale: 2, useCORS: true }).then(canvas => {
+                shareOrDownloadCanvas(
+                    canvas,
+                    `traningspass-if-molndal-${dateStr}.png`,
+                    `Träningspass ${dateStr}`,
+                    `Träningspass för IF Mölndal P-2015 (${dateStr})`
+                );
+            }).catch(() => {
+                alert("Kunde inte skapa bilden av träningspasset.");
+            });
+        };
 
         let currentGeneratedGroups = [];
 
@@ -3041,6 +3165,7 @@ window.addPlayer = function() {
     <div class="top-page-bar no-print">
     <div class="top-page-bar-inner">
         <div class="nav-dropdown-wrapper" id="navDropdownWrapper">
+            
             <button
                 type="button"
                 id="navDropdownBtn"
@@ -3077,6 +3202,15 @@ window.addPlayer = function() {
                     <span class="lock-badge">🔒</span>
                 </button>
             </div>
+                    <button
+            type="button"
+            class="btn"
+            style="width:auto; padding:0.38rem 0.75rem; font-size:0.85rem; background:#f8fafc; color:#1e293b; border:1px solid #cbd5e1;"
+            onclick="switchTab('archive', this)"
+            data-label="🗂️ Träningsarkiv"
+        >
+            🗂️ Träningsarkiv
+        </button>
         </div>
     </div>
 </div>
@@ -3095,6 +3229,7 @@ window.addPlayer = function() {
                 
                 <div style="margin-bottom: 1rem;">
                     <button class="btn btn-secondary" style="margin-top:0; width:100%;" onclick="resetWorkoutAttendance()">Återställ (markera alla)</button>
+                    
                 </div>
 
                 <!-- SAMMANSLAGEN GRUPPINDELNING (SNABB + REGLAGE + AI-BOLLPLANK) -->
@@ -3229,6 +3364,14 @@ window.addPlayer = function() {
                 <h2>Dagens Pass</h2>
                 <div id="workout-content"></div>
             </div>
+                                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid #e2e8f0;">
+                        <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.45rem 0.85rem; background:#0f766e; color:#fff; border:none;" onclick="saveWorkoutWithDate()">
+                            🗓️ Spara pass med datum
+                        </button>
+                        <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.45rem 0.85rem; background:#1e293b; color:#fff; border:none;" onclick="exportWorkoutSnapshot()">
+                            📸 Spara / Dela bild på passet
+                        </button>
+                    </div>
         </div>
 
         <!-- TAB 2: NIVÅMATRIS -->
@@ -3634,6 +3777,37 @@ window.addPlayer = function() {
         </div>
 
     </div>
-
+            <div id="archive" class="tab-content">
+                <div class="card">
+                    <h2>🗂️ Träningsarkiv</h2>
+                    <p style="font-size:0.85rem; color:#6c757d; margin-top:0;">
+                        Här hittar du sparade träningspass sorterade med datum. Filtrera på datum eller sökord och öppna ett pass för att återanvända eller exportera som bild.
+                    </p>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                        <input
+                            type="date"
+                            id="archive-date-filter"
+                            onchange="renderSavedWorkoutsList()"
+                            style="width:auto; margin-bottom:0; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #94a3b8;"
+                        />
+                        <input
+                            type="text"
+                            id="archive-search"
+                            oninput="renderSavedWorkoutsList()"
+                            placeholder="Sök på t.ex. 7v7, 90 min, presspel..."
+                            style="flex:1; min-width:190px; margin-bottom:0; padding:0.45rem 0.7rem; border-radius:6px; border:1px solid #94a3b8;"
+                        />
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            style="width:auto; margin-top:0; padding:0.45rem 0.75rem;"
+                            onclick="document.getElementById('archive-date-filter').value=''; document.getElementById('archive-search').value=''; renderSavedWorkoutsList();"
+                        >
+                            Rensa filter
+                        </button>
+                    </div>
+                    <div id="archive-workouts-list"></div>
+                </div>
+            </div>
 </body>
 </html>
