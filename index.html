@@ -1732,7 +1732,7 @@ window.switchTab = function(tabId, btn) {
             if (resetBtn) resetBtn.style.display = "none";
         };
 
-        function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
+                function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
             const rawList = Array.isArray(proposal?.teams)
                 ? proposal.teams
                 : Array.isArray(proposal?.groups)
@@ -1741,10 +1741,6 @@ window.switchTab = function(tabId, btn) {
                         ? proposal
                         : [];
 
-            const allPlayers = typeof playersData !== "undefined" && Array.isArray(playersData) ? playersData : [];
-            const byName = new Map(allPlayers.map(p => [String(p.name || "").trim().toLowerCase(), p]));
-            const byId = new Map(allPlayers.map(p => [String(p.id), p]));
-
             const resolvedGroups = rawList.map((t, idx) => {
                 const rawMembers = []
                     .concat(Array.isArray(t.starters) ? t.starters : [])
@@ -1752,17 +1748,9 @@ window.switchTab = function(tabId, btn) {
                     .concat(Array.isArray(t.players) ? t.players : [])
                     .concat(Array.isArray(t.members) ? t.members : []);
 
-                const members = rawMembers.map(item => {
-                    if (item && typeof item === "object") {
-                        const foundById = item.playerId != null ? byId.get(String(item.playerId)) : null;
-                        const foundByName = item.name ? byName.get(String(item.name).trim().toLowerCase()) : null;
-                        const match = foundById || foundByName;
-                        return match ? { ...normalizePlayerScores(match), name: item.name || match.name } : { name: item.name || "Okänd spelare", level: normalizeRating(item.level, 2.5) };
-                    }
-                    const nameStr = String(item || "").trim();
-                    const match = byName.get(nameStr.toLowerCase());
-                    return match ? normalizePlayerScores(match) : { name: nameStr, level: 2.5 };
-                }).filter(m => m && m.name);
+                const members = rawMembers
+                    .map(item => resolvePlayerRef(item))
+                    .filter(m => m && m.name);
 
                 const levels = members.map(m => Number(m.level ?? getPlayerLevel(m))).filter(n => !Number.isNaN(n) && n > 0);
                 const computedAvg = levels.length ? (levels.reduce((a, b) => a + b, 0) / levels.length) : 0;
