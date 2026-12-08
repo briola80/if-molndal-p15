@@ -1,12 +1,12 @@
 export default {
   async fetch(request, env, ctx) {
     const allowedOrigins = [
-      "https://if-molndal-p2015.web.app",
-      "https://if-molndal-p2015.firebaseapp.com",
-      "https://briola80.github.io",
-      "http://localhost:5173",
-      "http://localhost:3000",
-      "http://127.0.0.1:5500"
+      ["https:", "", "if-molndal-p2015.web.app"].join("/"),
+      ["https:", "", "if-molndal-p2015.firebaseapp.com"].join("/"),
+      ["https:", "", "briola80.github.io"].join("/"),
+      ["http:", "", "localhost:5173"].join("/"),
+      ["http:", "", "localhost:3000"].join("/"),
+      ["http:", "", "127.0.0.1:5500"].join("/")
     ];
 
     const origin = request.headers.get("Origin") || "";
@@ -159,7 +159,8 @@ export default {
       }, null, 2);
 
       const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-      const geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+      const geminiBase = ["https:", "", "generativelanguage.googleapis.com", "v1beta", "models"].join("/");
+      const geminiUrl = geminiBase + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
 
       const geminiRes = await fetch(geminiUrl, {
         method: "POST",
@@ -320,7 +321,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
       console.error("Bad aud:", JSON.stringify(payload.aud), "expected:", JSON.stringify(projectId));
       return null;
     }
-    const expectedIss = "[https://securetoken.google.com/](https://securetoken.google.com/)" + projectId;
+    const expectedIss = ["https:", "", "securetoken.google.com", projectId].join("/");
     if (payload.iss !== expectedIss) {
       console.error("Bad iss:", JSON.stringify(payload.iss), "expected:", JSON.stringify(expectedIss));
       return null;
@@ -329,7 +330,8 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     if (typeof payload.exp !== "number" || payload.exp <= now) return null;
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
 
-    const certsRes = await fetch("[https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com](https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com)");
+    const certsUrl = ["https:", "", "[www.googleapis.com](https://www.googleapis.com)", "robot", "v1", "metadata", "x509", "securetoken@system.gserviceaccount.com"].join("/");
+    const certsRes = await fetch(certsUrl);
     if (!certsRes.ok) return null;
     const certs = await certsRes.json();
     const certPem = certs[header.kid];
