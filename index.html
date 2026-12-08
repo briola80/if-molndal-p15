@@ -2818,6 +2818,162 @@ window.addPlayer = function() {
             document.getElementById('workout-content').innerHTML = html;
             document.getElementById('workout-result').style.display = 'block';
         };
+        
+                function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
+            const resultBox = document.getElementById("workout-result");
+            const contentBox = document.getElementById("workout-content");
+            const reasoningEl = document.getElementById("ai-workout-reasoning");
+            const resetBtn = document.getElementById("ai-workout-reset-btn");
+
+            if (!plan || !Array.isArray(plan.blocks)) {
+                if (reasoningEl) {
+                    reasoningEl.style.display = "none";
+                    reasoningEl.innerHTML = "";
+                }
+                if (resetBtn) resetBtn.style.display = "none";
+                return;
+            }
+
+            if (resetBtn) resetBtn.style.display = "inline-block";
+
+            if (reasoningEl) {
+                if (plan.reasoning) {
+                    reasoningEl.style.display = "block";
+                    reasoningEl.innerHTML = `<strong>AI:s motivering (${modeLabel}):</strong> ${plan.reasoning}`;
+                } else {
+                    reasoningEl.style.display = "none";
+                }
+            }
+
+            if (!resultBox || !contentBox) return;
+
+            const overview = plan.sessionOverview || {};
+            const totalMin = overview.totalMinutes || parseInt(document.getElementById("gen-duration")?.value || "90", 10);
+            const fmt = overview.format || document.getElementById("gen-format")?.value || "7v7";
+            const pCount = overview.playerCount || document.querySelectorAll(".workout-att-chk:checked").length;
+            const coachingFocus = overview.coachingFocus || "";
+
+            const allEx = getAllExercises();
+            const byName = new Map(allEx.map(ex => [String(ex.name || "").trim().toLowerCase(), ex]));
+
+            let html = `<p><strong>Passets längd:</strong> ${totalMin} min | <strong>Spelform:</strong> ${fmt} | <strong>Närvarande spelare:</strong> ${pCount} st</p>`;
+            if (coachingFocus) {
+                html += `<p style="font-size:0.85rem; color:#1e293b; background:#f1f5f9; padding:0.5rem 0.65rem; border-radius:6px; margin-top:0.35rem;"><strong>Coachfokus:</strong> ${coachingFocus}</p>`;
+            }
+            html += `<hr style="margin:0.5rem 0">`;
+
+            plan.blocks.forEach((blk) => {
+                const matchedEx = blk.exerciseName
+                    ? byName.get(String(blk.exerciseName).trim().toLowerCase())
+                    : null;
+                const url = (blk.sourceUrl && blk.sourceUrl !== "#")
+                    ? blk.sourceUrl
+                    : (matchedEx && matchedEx.sourceUrl && matchedEx.sourceUrl !== "#" ? matchedEx.sourceUrl : "");
+
+                html += `
+                    <div style="margin-bottom:1rem; padding-bottom:0.65rem; border-bottom:1px solid #f1f3f5;">
+                        <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">${blk.title || "Del"} (${blk.minutes || 15} min)${blk.phase ? ` – ${blk.phase}` : ""}</span><br>
+                        <strong>${blk.exerciseName || blk.title || "Träningsmoment"}</strong>
+                        ${blk.category || blk.focus ? `<span style="font-size:0.75rem; color:#6c757d">[${[blk.category, blk.focus].filter(Boolean).join(" · ")}]</span>` : ""}<br>
+                        <span style="font-size:0.85rem; color:#334155;">${blk.description || ""}</span>
+                        ${blk.levelAndGroupTip ? `<div style="font-size:0.8rem; color:#0f766e; margin-top:0.25rem;">💡 <strong>Nivå &amp; grupp:</strong> ${blk.levelAndGroupTip}</div>` : ""}
+                        ${url ? `<div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>` : ""}
+                    </div>
+                `;
+            });
+
+            contentBox.innerHTML = html;
+            resultBox.style.display = "block";
+        }
+
+        window.handleWorkoutAIAsk = async function() {
+            const promptEl = document.getElementById("ai-workout-prompt");
+            const statusEl = document.getElementById("ai-workout-status");
+            const askBtn = document.getElementById("ai-workout-ask-btn");
+
+            const checkedAttendance = document.querySelectorAll(".workout-att-chk:checked");
+            const pCount = checkedAttendance.length;
+            if (pCount === 0) {
+                alert("Inga spelare är markerade som närvarande i listan!");
+                return;
+            }
+
+            const selectedFocuses = Array.from(document.querySelectorAll("#generator .ex-focus-chk:checked")).map(chk => chk.value);
+            if (selectedFocuses.length === 0) {
+                alert("Välj minst ett fokusområde!");
+                return;
+            }
+
+            const duration = parseInt(document.getElementById("gen-duration")?.value || "90", 10);
+            const format = document.getElementById("gen-format")?.value || "7v7";
+            const instruction = promptEl?.value || "";
+            const selectedPlayers = getSelectedTrainingPlayers();
+            const exercises = getAllExercises();
+
+            try {
+                if (askBtn) askBtn.disabled = true;
+                if (statusEl) statusEl.textContent = "Bygger träningspass med AI utifrån spelare, nivåer och övningsbank...";
+
+                const res = await fetch(AI_ENDPOINT, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${await firebase.auth().currentUser.getIdToken()}`
+                    },
+                    body: JSON.stringify({
+                        mode: "workout_plan",
+                        duration,
+                        format,
+                        playerCount: pCount,
+                        count: selectedGroupCount || 3,
+                        focuses: selectedFocuses,
+                        instruction,
+                        currentProposal: aiState.workout_plan?.proposal || null,
+                        players: selectedPlayers.map(rawP => {
+                            const p = normalizePlayerScores(rawP);
+                            return {
+                                id: p.id,
+                                name: p.name,
+                                avgLevel: parseFloat(getPlayerLevel(p)),
+                                weightedIndex: getPlayerWeightedIndex(p),
+                                tact: p.tact,
+                                tech: p.tech,
+                                ment: p.ment,
+                                phys: p.phys
+                            };
+                        }),
+                        exercises
+                    })
+                });
+
+                const rawText = await res.text();
+                const data = rawText ? JSON.parse(rawText) : {};
+                if (!res.ok || data.error) {
+                    throw new Error(data.error || `AI-anropet misslyckades (HTTP ${res.status}).`);
+                }
+
+                aiState.workout_plan = { proposal: data };
+                renderAIWorkoutPlan(data, "AI-upplägg");
+                if (statusEl) statusEl.textContent = "Träningspass klart – skriv en följdfråga för att justera eller bolla vidare.";
+                if (promptEl) promptEl.value = "";
+            } catch (err) {
+                if (statusEl) statusEl.textContent = `Fel: ${err.message}`;
+            } finally {
+                if (askBtn) askBtn.disabled = false;
+            }
+        };
+
+        window.resetWorkoutAI = function() {
+            if (aiState.workout_plan) aiState.workout_plan.proposal = null;
+            const statusEl = document.getElementById("ai-workout-status");
+            const promptEl = document.getElementById("ai-workout-prompt");
+            const reasoningEl = document.getElementById("ai-workout-reasoning");
+            const resetBtn = document.getElementById("ai-workout-reset-btn");
+            if (statusEl) statusEl.textContent = "AI-passet är rensat.";
+            if (promptEl) promptEl.value = "";
+            if (reasoningEl) { reasoningEl.style.display = "none"; reasoningEl.innerHTML = ""; }
+            if (resetBtn) resetBtn.style.display = "none";
+        };
 
         let currentGeneratedGroups = [];
 
@@ -3049,6 +3205,25 @@ window.addPlayer = function() {
 
                 <button class="btn" onclick="generateWorkout()" style="margin-top: 0.5rem;">Generera Träningspass</button>
             </div>
+                            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e1;">
+                    <label for="ai-workout-prompt" style="margin-bottom: 0.3rem;">✨ AI-träningspass (valfri instruktion, t.ex. 3 ledare, högt tempo, halv plan):</label>
+                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <input
+                            type="text"
+                            id="ai-workout-prompt"
+                            placeholder="T.ex. Röd tråd mot 7v7-spel, anpassa efter nivå, inga långa köer..."
+                            style="flex: 1; min-width: 210px; margin-bottom: 0; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #94a3b8;"
+                        />
+                        <button type="button" id="ai-workout-ask-btn" class="btn" onclick="handleWorkoutAIAsk()" style="width: auto; margin-top: 0; padding: 0.55rem 1rem; background: #1e293b; color: #fff; border: none;">
+                            ✨ Skapa pass med AI
+                        </button>
+                        <button type="button" id="ai-workout-reset-btn" class="btn btn-secondary" onclick="resetWorkoutAI()" style="display: none; width: auto; margin-top: 0; padding: 0.55rem 0.85rem;">
+                            Rensa
+                        </button>
+                    </div>
+                    <div id="ai-workout-status" style="margin-top: 0.45rem; font-size: 0.85rem; color: #334155;"></div>
+                    <div id="ai-workout-reasoning" style="display: none; margin-top: 0.5rem; padding: 0.65rem 0.8rem; border-radius: 8px; background: #eef2ff; color: #1e293b; font-size: 0.88rem;"></div>
+                </div>
             
             <div id="workout-result" class="card" style="display:none;">
                 <h2>Dagens Pass</h2>
