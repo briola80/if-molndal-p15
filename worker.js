@@ -69,15 +69,11 @@ export default {
         instruction = "",
         locked = [],
         currentProposal = null,
-        players = []
+        players = [],
+        duration = 90,
+        focuses = [],
+        exercises = []
       } = body || {};
-
-      if (!Array.isArray(players) || players.length < 2) {
-        return new Response(JSON.stringify({ error: "Minst 2 spelare krävs." }), {
-          status: 400,
-          headers: { ...corsHeaders, "Content-Type": "application/json" }
-        });
-      }
 
       const apiKey = env.GEMINI_API_KEY;
       if (!apiKey) {
@@ -87,12 +83,149 @@ export default {
         });
       }
 
+      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+      const googleApiHost = ["generativelanguage", "googleapis", "com"].join(".");
+      const geminiBase = ["https:", "", googleApiHost, "v1beta", "models"].join("/");
+      const geminiUrl = geminiBase + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
+
+      if (mode === "workout_plan") {
+        const safeDuration = Math.max(30, Math.min(180, Number(duration) || 90));
+        const safePlayerCount = Math.max(1, Math.min(60, Number(body?.playerCount) || (Array.isArray(players) ? players.length : 20)));
+        const safeGroupCount = Math.max(1, Math.min(8, Number(count) || 3));
+        const safeFocuses = Array.isArray(focuses) && focuses.length > 0 ? focuses : ["Uppspel & Ytor", "Spelvändningar"];
+
+        const levelSummary = Array.isArray(players) && players.length > 0
+          ? (() => {
+              const avgs = players.map(p => Number(p.avgLevel ?? p.weightedIndex ?? 2.5)).filter(n => Number.isFinite(n));
+              const techs = players.map(p => Number(p.tech ?? 2.5)).filter(n => Number.isFinite(n));
+              const tacts = players.map(p => Number(p.tact ?? 2.5)).filter(n => Number.isFinite(n));
+              const physList = players.map(p => Number(p.phys ?? 2.5)).filter(n => Number.isFinite(n));
+              const mean = arr => arr.length ? (arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2) : "2.50";
+              return {
+                sampleSize: players.length,
+                avgLevel: mean(avgs),
+                avgTech: mean(techs),
+                avgTact: mean(tacts),
+                avgPhys: mean(physList)
+              };
+            })()
+          : { sampleSize: safePlayerCount, avgLevel: "2.50" };
+
+        const compactExercises = Array.isArray(exercises)
+          ? exercises.slice(0, 80).map(ex => ({
+              id: ex.id ?? null,
+              name: ex.name || "",
+              category: ex.category || "",
+              focus: ex.focus || "",
+              time: ex.time || 15,
+              format: ex.format || "",
+              minP: ex.minP || 1,
+              desc: ex.desc || "",
+              sourceUrl: ex.sourceUrl || ""
+            }))
+          : [];
+
+        const workoutSystemPrompt = [
+          "Du är en erfaren ungdomsfotbollstränare och planeringsassistent för IF Mölndal P-2015 (pojkar födda 2015).",
+          "Du bygger genomtänkta, engagerande träningspass på svenska med tydlig röd tråd, stegring i intensitet, bollkontakt och anpassning efter närvarande spelares nivå samt vald spelform (7v7, 9v9 eller 11v11).",
+          "Prioritera i första hand övningar som finns i den skickade övningsbanken (exercises) och matcha namn, kategori, fokus och sourceUrl exakt när en övning därifrån används.",
+          "Summan av blockens minuter (minutes) ska motsvara den begärda passlängden (durationMinutes).",
+          "Svara ENDAST med giltig JSON utan markdown-kodblock."
+        ].join(" ");
+
+        const workoutUserPrompt = JSON.stringify({
+          task: "Skapa ett strukturerat träningspass med röd tråd",
+          durationMinutes: safeDuration,
+          matchFormat: format,
+          playerCount: safePlayerCount,
+          suggestedGroupCount: safeGroupCount,
+          focusAreas: safeFocuses,
+          playerLevelSummary: levelSummary,
+          coachInstruction: instruction || "Ingen extra instruktion.",
+          previousProposalToRefine: currentProposal,
+          availableExercises: compactExercises,
+          outputSchema: {
+            reasoning: "Kort motivering på svenska (2-4 meningar) om röd tråd, tidsfördelning och nivåanpassning.",
+            sessionOverview: {
+              totalMinutes: safeDuration,
+              format,
+              playerCount: safePlayerCount,
+              coachingFocus: "Kort sammanfattning av vad tränarna ska coacha mest på idag."
+            },
+            blocks: [
+              {
+                title: "Del 1: Uppvärmning",
+                phase: "Uppvärmning",
+                minutes: 15,
+                exerciseName: "Namn på övning (från övningsbanken om lämplig)",
+                category: "Uppvärmning",
+                focus: "Fokusområde",
+                sourceUrl: "",
+                description: "Kort och konkret beskrivning av hur övningen genomförs.",
+                levelAndGroupTip: "Hur övningen anpassas efter nivån eller delas upp i grupper/stationer."
+              }
+            ]
+          }
+        }, null, 2);
+
+        const geminiRes = await fetch(geminiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: workoutSystemPrompt }]
+            },
+            contents: [
+              {
+                role: "user",
+                parts: [{ text: workoutUserPrompt }]
+              }
+            ],
+            generationConfig: {
+              temperature: 0.45,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        const geminiJson = await geminiRes.json();
+        if (!geminiRes.ok) {
+          const errMsg = geminiJson?.error?.message || "Fel från Gemini API.";
+          return new Response(JSON.stringify({ error: errMsg }), {
+            status: 502,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        const rawText = geminiJson?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        const parsed = safeParseJson(rawText);
+
+        if (!parsed || !Array.isArray(parsed.blocks)) {
+          return new Response(JSON.stringify({ error: "AI returnerade ogiltigt träningsupplägg.", raw: rawText }), {
+            status: 502,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        return new Response(JSON.stringify(parsed), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
+      if (!Array.isArray(players) || players.length < 2) {
+        return new Response(JSON.stringify({ error: "Minst 2 spelare krävs." }), {
+          status: 400,
+          headers: { ...corsHeaders, "Content-Type": "application/json" }
+        });
+      }
+
       const safeCount = Math.max(1, Math.min(8, Number(count) || 2));
       const safeStrength = Math.max(0, Math.min(100, Number(criterionStrength) || 0));
       const criterionMeta = getCriterionMeta(criterion);
       const strengthGuidance = getStrengthGuidance(safeStrength, balanceType);
 
-            const formatGuidance = format === "9v9"
+      const formatGuidance = format === "9v9"
         ? "Aktuell spelform är 9v9 (8 utespelare + 1 målvakt enligt vald formation i instruktionen, t.ex. 3-3-2 eller 1-3-2-3)."
         : format === "11v11"
           ? "Aktuell spelform är 11v11 (10 utespelare + 1 målvakt enligt vald formation i instruktionen, t.ex. 4-3-3 eller 4-4-2)."
@@ -164,11 +297,6 @@ export default {
           ]
         }
       }, null, 2);
-
-      const model = env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-      const googleApiHost = ["generativelanguage", "googleapis", "com"].join(".");
-      const geminiBase = ["https:", "", googleApiHost, "v1beta", "models"].join("/");
-      const geminiUrl = geminiBase + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
 
       const geminiRes = await fetch(geminiUrl, {
         method: "POST",
