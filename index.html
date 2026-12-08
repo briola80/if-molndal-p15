@@ -3098,15 +3098,15 @@ window.addPlayer = function() {
                 alert("Kunde inte skapa bilden av träningspasset.");
             });
         };
-        window.generateGroupsAndWorkout = async function() {
+                window.generateGroupsAndWorkout = async function() {
             const checkedCount = document.querySelectorAll(".workout-att-chk:checked").length;
             if (checkedCount === 0) {
                 alert("Markera minst en närvarande spelare först.");
                 return;
             }
 
-            if (typeof generateTrainingGroups === "function") {
-                generateTrainingGroups();
+            if (typeof generateGroupsFromWorkout === "function") {
+                generateGroupsFromWorkout();
             }
 
             const aiPrompt = (document.getElementById("ai-workout-prompt")?.value || "").trim();
@@ -3354,7 +3354,6 @@ window.addPlayer = function() {
                 <label>Filtrera efter fokusområden (välj ett eller flera):</label>
                 <div class="focus-options-grid exercise-focus-filter-container"></div>
 
-                <button class="btn" onclick="generateWorkout()" style="margin-top: 0.5rem;">Generera Träningspass</button>
             </div>
                             <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e1;">
                     <label for="ai-workout-prompt" style="margin-bottom: 0.3rem;">✨ AI-träningspass (valfri instruktion, t.ex. 3 ledare, högt tempo, halv plan):</label>
