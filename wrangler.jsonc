@@ -2,6 +2,9 @@
   "name": "if-molndal-p15",
   "main": "worker.js",
   "compatibility_date": "2026-12-03",
+  "vars": {
+    "FIREBASE_PROJECT_ID": "if-molndal-p2015"
+  },
   "observability": {
     "enabled": true
   },
