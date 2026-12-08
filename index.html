@@ -3098,7 +3098,24 @@ window.addPlayer = function() {
                 alert("Kunde inte skapa bilden av träningspasset.");
             });
         };
+        window.generateGroupsAndWorkout = async function() {
+            const checkedCount = document.querySelectorAll(".workout-att-chk:checked").length;
+            if (checkedCount === 0) {
+                alert("Markera minst en närvarande spelare först.");
+                return;
+            }
 
+            if (typeof generateTrainingGroups === "function") {
+                generateTrainingGroups();
+            }
+
+            const aiPrompt = (document.getElementById("ai-workout-prompt")?.value || "").trim();
+            if (aiPrompt && typeof handleWorkoutAIAsk === "function") {
+                await handleWorkoutAIAsk();
+            } else if (typeof generateWorkout === "function") {
+                generateWorkout();
+            }
+        };
         let currentGeneratedGroups = [];
 
         window.sendGroupToMatch = function(groupIndex) {
@@ -3273,10 +3290,9 @@ window.addPlayer = function() {
                         <button type="button" class="btn group-count-btn" data-count="5" onclick="setGroupCount(5)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">5</button>
                     </div>
 
-                    <button type="button" class="btn btn-success" onclick="generateGroupsFromWorkout()" style="margin-top: 0.25rem;">
-                        👥 Skapa grupper baserat på närvarande
-                    </button>
-
+                                            <button type="button" class="btn" style="background:#2e7d32; color:#fff; border:none;" onclick="generateGroupsAndWorkout()">
+                            🚀 Skapa grupper &amp; träningspass
+                        </button>
                     <div style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed #cbd5e1;">
                         <label for="ai-training-prompt" style="margin-bottom: 0.3rem;">✨ AI-bollplank (valfri instruktion för att justera eller bolla vidare):</label>
                         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
