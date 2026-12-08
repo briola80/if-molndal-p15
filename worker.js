@@ -1,12 +1,13 @@
 export default {
   async fetch(request, env, ctx) {
     const allowedOrigins = [
-      "https://if-molndal-p2015.web.app",
-      "https://if-molndal-p2015.firebaseapp.com",
-      "http://localhost:5173",
-      "http://localhost:3000",
-      "http://127.0.0.1:5500"
-    ];
+  "https://if-molndal-p2015.web.app",
+  "https://if-molndal-p2015.firebaseapp.com",
+  "https://briola80.github.io",
+  "http://localhost:5173",
+  "http://localhost:3000",
+  "http://127.0.0.1:5500"
+];
 
     const origin = request.headers.get("Origin") || "";
     const corsOrigin = allowedOrigins.includes(origin) ? origin : allowedOrigins[0];
