@@ -49,7 +49,8 @@ export default {
         });
       }
 
-      const decodedToken = await verifyFirebaseIdToken(token, env.FIREBASE_PROJECT_ID || "if-molndal-p2015");
+      const expectedProjectId = String(env.FIREBASE_PROJECT_ID || "if-molndal-p2015").trim();
+      const decodedToken = await verifyFirebaseIdToken(token, expectedProjectId);
       if (!decodedToken) {
         return new Response(JSON.stringify({ error: "Ogiltig eller utgången inloggning." }), {
           status: 401,
@@ -316,11 +317,11 @@ async function verifyFirebaseIdToken(idToken, projectId) {
       return null;
     }
     if (payload.aud !== projectId) {
-      console.error("Bad aud:", payload.aud, "expected:", projectId);
+      console.error("Bad aud:", JSON.stringify(payload.aud), "expected:", JSON.stringify(projectId));
       return null;
     }
     if (payload.iss !== `[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`) {
-      console.error("Bad iss:", payload.iss);
+      console.error("Bad iss:", JSON.stringify(payload.iss), "expected:", JSON.stringify(`[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`));
       return null;
     }
     if (!payload.sub || typeof payload.sub !== "string") return null;
