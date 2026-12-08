@@ -1,13 +1,13 @@
 export default {
   async fetch(request, env, ctx) {
     const allowedOrigins = [
-  "https://if-molndal-p2015.web.app",
-  "https://if-molndal-p2015.firebaseapp.com",
-  "https://briola80.github.io",
-  "http://localhost:5173",
-  "http://localhost:3000",
-  "http://127.0.0.1:5500"
-];
+      "https://if-molndal-p2015.web.app",
+      "https://if-molndal-p2015.firebaseapp.com",
+      "https://briola80.github.io",
+      "http://localhost:5173",
+      "http://localhost:3000",
+      "http://127.0.0.1:5500"
+    ];
 
     const origin = request.headers.get("Origin") || "";
     const corsOrigin = allowedOrigins.includes(origin) ? origin : allowedOrigins[0];
@@ -84,7 +84,7 @@ export default {
           status: 500,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
         });
-      
+      }
 
       const safeCount = Math.max(1, Math.min(8, Number(count) || 2));
       const safeStrength = Math.max(0, Math.min(100, Number(criterionStrength) || 0));
@@ -311,7 +311,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     const payload = JSON.parse(base64UrlDecode(parts[1]));
 
     const now = Math.floor(Date.now() / 1000);
-        if (!header.kid || header.alg !== "RS256") {
+    if (!header.kid || header.alg !== "RS256") {
       console.error("Bad header:", header);
       return null;
     }
@@ -319,7 +319,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
       console.error("Bad aud:", payload.aud, "expected:", projectId);
       return null;
     }
-    if (payload.iss !== `https://securetoken.google.com/${projectId}`) {
+    if (payload.iss !== `[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`) {
       console.error("Bad iss:", payload.iss);
       return null;
     }
@@ -327,7 +327,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     if (typeof payload.exp !== "number" || payload.exp <= now) return null;
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
 
-    const certsRes = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
+    const certsRes = await fetch("[https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com](https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com)");
     if (!certsRes.ok) return null;
     const certs = await certsRes.json();
     const certPem = certs[header.kid];
@@ -346,6 +346,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
 
     return valid ? payload : null;
   } catch (e) {
+    console.error("Token verify error:", e?.message || e);
     return null;
   }
 }
