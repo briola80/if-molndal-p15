@@ -2676,39 +2676,48 @@ window.addPlayer = function() {
         </div>
     </header>
 
-    <nav class="nav-tabs no-print">
-        <div class="nav-tabs-inner">
-            <button class="tab-btn active" onclick="switchTab('generator', this)">
-                <span class="tab-icon">⏱️</span>
-                <span class="tab-text">Träning</span>
+    <div class="top-page-bar no-print">
+    <div class="top-page-bar-inner">
+        <div class="nav-dropdown-wrapper" id="navDropdownWrapper">
+            <button
+                type="button"
+                id="navDropdownBtn"
+                class="nav-dropdown-btn"
+                aria-expanded="false"
+                aria-haspopup="menu"
+                onclick="toggleNavDropdown(event)"
+            >
+                <span id="navCurrentTitle">⏱️ Träning</span>
+                <span class="nav-chevron">▾</span>
             </button>
-            <button class="tab-btn" onclick="switchTab('exercises', this)">
-                <span class="tab-icon">📚</span>
-                <span class="tab-text">Övningar</span>
-            </button>
-            <div class="nav-divider"></div>
-            <button class="tab-btn locked-tab" onclick="switchTab('match', this)">
-                <span class="tab-icon">⚽</span>
-                <span class="tab-text">Lag/Match</span>
-                <span class="lock-badge">🔒</span>
-            </button>
-            <button class="tab-btn locked-tab" onclick="switchTab('tactics', this)">
-                <span class="tab-icon">📋</span>
-                <span class="tab-text">Taktik</span>
-                <span class="lock-badge">🔒</span>
-            </button>
-            <button class="tab-btn locked-tab" onclick="switchTab('squad', this)">
-                <span class="tab-icon">👥</span>
-                <span class="tab-text">Trupp</span>
-                <span class="lock-badge">🔒</span>
-            </button>
-            <button id="levels-tab-btn" class="tab-btn locked-tab" onclick="switchTab('levels', this)">
-                <span class="tab-icon">📊</span>
-                <span class="tab-text">Nivåer</span>
-                <span class="lock-badge">🔒</span>
-            </button>
+
+            <div id="navDropdownMenu" class="nav-dropdown-menu" role="menu">
+                <button type="button" class="nav-item active" data-tab="generator" data-label="⏱️ Träning" onclick="selectNavTab('generator', '⏱️ Träning', this)">
+                    <span>⏱️ Träning</span>
+                </button>
+                <button type="button" class="nav-item" data-tab="exercises" data-label="📚 Övningar" onclick="selectNavTab('exercises', '📚 Övningar', this)">
+                    <span>📚 Övningar</span>
+                </button>
+                <button type="button" class="nav-item locked-tab" data-tab="match" data-label="⚽ Lag/Match" onclick="selectNavTab('match', '⚽ Lag/Match', this)">
+                    <span>⚽ Lag/Match</span>
+                    <span class="lock-badge">🔒</span>
+                </button>
+                <button type="button" class="nav-item locked-tab" data-tab="tactics" data-label="📋 Taktik" onclick="selectNavTab('tactics', '📋 Taktik', this)">
+                    <span>📋 Taktik</span>
+                    <span class="lock-badge">🔒</span>
+                </button>
+                <button type="button" class="nav-item locked-tab" data-tab="squad" data-label="👥 Trupp" onclick="selectNavTab('squad', '👥 Trupp', this)">
+                    <span>👥 Trupp</span>
+                    <span class="lock-badge">🔒</span>
+                </button>
+                <button id="levels-tab-btn" type="button" class="nav-item locked-tab" data-tab="levels" data-label="📊 Nivåer" onclick="selectNavTab('levels', '📊 Nivåer', this)">
+                    <span>📊 Nivåer</span>
+                    <span class="lock-badge">🔒</span>
+                </button>
+            </div>
         </div>
-    </nav>
+    </div>
+</div>
 
     <div class="container">
 
