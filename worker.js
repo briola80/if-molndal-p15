@@ -159,7 +159,8 @@ export default {
       }, null, 2);
 
       const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-      const geminiBase = ["https:", "", "generativelanguage.googleapis.com", "v1beta", "models"].join("/");
+      const googleApiHost = ["generativelanguage", "googleapis", "com"].join(".");
+      const geminiBase = ["https:", "", googleApiHost, "v1beta", "models"].join("/");
       const geminiUrl = geminiBase + "/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
 
       const geminiRes = await fetch(geminiUrl, {
@@ -330,7 +331,8 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     if (typeof payload.exp !== "number" || payload.exp <= now) return null;
     if (typeof payload.iat !== "number" || payload.iat > now + 60) return null;
 
-    const certsUrl = ["https:", "", "[www.googleapis.com](https://www.googleapis.com)", "robot", "v1", "metadata", "x509", "securetoken@system.gserviceaccount.com"].join("/");
+    const certsHost = ["www", "googleapis", "com"].join(".");
+    const certsUrl = ["https:", "", certsHost, "robot", "v1", "metadata", "x509", "securetoken@system.gserviceaccount.com"].join("/");
     const certsRes = await fetch(certsUrl);
     if (!certsRes.ok) return null;
     const certs = await certsRes.json();
