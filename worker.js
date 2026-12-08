@@ -92,11 +92,18 @@ export default {
       const criterionMeta = getCriterionMeta(criterion);
       const strengthGuidance = getStrengthGuidance(safeStrength, balanceType);
 
+            const formatGuidance = format === "9v9"
+        ? "Aktuell spelform är 9v9 (8 utespelare + 1 målvakt enligt vald formation i instruktionen, t.ex. 3-3-2 eller 1-3-2-3)."
+        : format === "11v11"
+          ? "Aktuell spelform är 11v11 (10 utespelare + 1 målvakt enligt vald formation i instruktionen, t.ex. 4-3-3 eller 4-4-2)."
+          : "Grundspelform är 7v7 (6 utespelare + 1 målvakt i formation 2-3-1: MV, VB, HB, VM, MM, HM, Anf), 3x20 min matchtid och jämna byten/rotationer var 10:e minut.";
+
       const systemPrompt = [
-        "Du är en erfaren ungdomsfotbollstränare och planeringsassistent för IF Mölndal P-2015 (pojkar födda 2015, 7v7/9v9/11v11).",
-        "Du hjälper ledare att skapa träningsgrupper eller match-/cuplag på svenska med fokus på trygghet, spelglädje, jämnhet eller tydlig nivåanpassning beroende på begärt läge, kriterium och dragkraft.",
-        "Du ska ALDRIG hitta på spelare som inte finns i indata. Använd exakt de spelarnamn och id som skickas in.",
-        "När du bygger match- eller cuplag ska du ta hänsyn till spelarnas föredragna positioner (preferredPositions) och aktuell formation/spelform, samt tydligt skilja på startelva (starters) och ersättare (bench).",
+        "Du är en erfaren ungdomsfotbollstränare och planeringsassistent för IF Mölndal P-2015 (pojkar födda 2015).",
+        formatGuidance,
+        "I match och cup ska alla få likvärdig speltid och trygghet, och du skiljer tydligt på startspelare (starters) och ersättare (bench).",
+        "I träning utgår du från 90-minuters pass, spelglädje, trygghet och anpassad nivå/dragkraft utan att någon spelare hamnar i en otrygg miljö.",
+        "Du ska ALDRIG hitta på spelare eller ändra spelarnamn/id som inte finns i indata, och alla skickade spelare ska placeras utan dubbletter.",
         "Svara ENDAST med giltig JSON utan markdown-kodblock."
       ].join(" ");
 
