@@ -159,7 +159,7 @@ export default {
       }, null, 2);
 
       const model = env.GEMINI_MODEL || "gemini-2.5-flash";
-      const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const geminiUrl = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(apiKey);
 
       const geminiRes = await fetch(geminiUrl, {
         method: "POST",
@@ -202,7 +202,7 @@ export default {
 
       if (mode === "match_teams" && Array.isArray(parsed.teams) && !Array.isArray(parsed.groups)) {
         parsed.groups = parsed.teams.map((t, idx) => ({
-          name: t.name || `Lag ${idx + 1}`,
+          name: t.name || "Lag " + (idx + 1),
           avgLevel: t.avgLevel,
           players: [...(t.starters || []), ...(t.bench || [])]
         }));
@@ -210,7 +210,7 @@ export default {
 
       if (mode === "training_groups" && Array.isArray(parsed.groups) && !Array.isArray(parsed.teams)) {
         parsed.teams = parsed.groups.map((g, idx) => ({
-          name: g.name || `Grupp ${idx + 1}`,
+          name: g.name || "Grupp " + (idx + 1),
           avgLevel: g.avgLevel,
           starters: g.players || [],
           bench: []
@@ -268,15 +268,15 @@ function getCriterionMeta(criterion) {
 
 function getStrengthGuidance(strengthPercent, balanceType) {
   if (strengthPercent <= 15) {
-    return `Dragkraften är mycket låg (${strengthPercent}%): låt kriteriet styra minimalt och prioritera variation, social trygghet och ledarens fritextinstruktioner.`;
+    return "Dragkraften är mycket låg (" + strengthPercent + "%): låt kriteriet styra minimalt och prioritera variation, social trygghet och ledarens fritextinstruktioner.";
   }
   if (strengthPercent <= 45) {
-    return `Dragkraften är måttlig (${strengthPercent}%): väg in valt kriterium i rimlig utsträckning (${balanceType === "stratified" ? "liknande nivåer ihop" : "jämn spridning"}) men låt positioner och fritextinstruktioner väga tungt.`;
+    return "Dragkraften är måttlig (" + strengthPercent + "%): väg in valt kriterium i rimlig utsträckning (" + (balanceType === "stratified" ? "liknande nivåer ihop" : "jämn spridning") + ") men låt positioner och fritextinstruktioner väga tungt.";
   }
   if (strengthPercent <= 75) {
-    return `Dragkraften är tydlig (${strengthPercent}%): låt valt kriterium styra fördelningen markant (${balanceType === "stratified" ? "tydligt nivåindelade grupper/lag" : "tydligt utjämnat kriteriesnitt mellan grupper/lag"}) samtidigt som positioner beaktas.`;
+    return "Dragkraften är tydlig (" + strengthPercent + "%): låt valt kriterium styra fördelningen markant (" + (balanceType === "stratified" ? "tydligt nivåindelade grupper/lag" : "tydligt utjämnat kriteriesnitt mellan grupper/lag") + ") samtidigt som positioner beaktas.";
   }
-  return `Dragkraften är mycket hög (${strengthPercent}%): låt valt kriterium styra hårt och prioriterat i fördelningen (${balanceType === "stratified" ? "strikt nivåindelning efter valt kriterium" : "maximal utjämning av valt kriterium mellan lag/grupper"}).`;
+  return "Dragkraften är mycket hög (" + strengthPercent + "%): låt valt kriterium styra hårt och prioriterat i fördelningen (" + (balanceType === "stratified" ? "strikt nivåindelning efter valt kriterium" : "maximal utjämning av valt kriterium mellan lag/grupper") + ").";
 }
 
 function safeParseJson(text) {
@@ -320,8 +320,9 @@ async function verifyFirebaseIdToken(idToken, projectId) {
       console.error("Bad aud:", JSON.stringify(payload.aud), "expected:", JSON.stringify(projectId));
       return null;
     }
-    if (payload.iss !== `[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`) {
-      console.error("Bad iss:", JSON.stringify(payload.iss), "expected:", JSON.stringify(`[https://securetoken.google.com/$](https://securetoken.google.com/$){projectId}`));
+    const expectedIss = "[https://securetoken.google.com/](https://securetoken.google.com/)" + projectId;
+    if (payload.iss !== expectedIss) {
+      console.error("Bad iss:", JSON.stringify(payload.iss), "expected:", JSON.stringify(expectedIss));
       return null;
     }
     if (!payload.sub || typeof payload.sub !== "string") return null;
@@ -335,7 +336,7 @@ async function verifyFirebaseIdToken(idToken, projectId) {
     if (!certPem) return null;
 
     const cryptoKey = await importX509Certificate(certPem);
-    const dataToVerify = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
+    const dataToVerify = new TextEncoder().encode(parts[0] + "." + parts[1]);
     const signature = base64UrlToUint8Array(parts[2]);
 
     const valid = await crypto.subtle.verify(
