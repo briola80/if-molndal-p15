@@ -1082,26 +1082,39 @@
         let cloudUnsubscribe = null;
         let isSavingToCloud = false;
         
-        function getAllExercises() {
-            const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
-            return [...mainExercises, ...customExercisesData].map(ex => ({
-                ...ex,
-                name: ex.name || ex.title || "Övning utan namn",
-                desc: ex.desc || ex.description || "",
-                sourceUrl: ex.sourceUrl || ex.link || "#",
-                focus: ex.focus || ex.category || "",
-                category: ex.category || "Teknik",
-                time: ex.time || 15,
-                format: ex.format || "",
-                imageUrl: ex.imageUrl || ex.image || "",
-                setup: ex.setup || "",
-                coachingPoints: Array.isArray(ex.coachingPoints)
-                    ? ex.coachingPoints
-                    : (typeof ex.coachingPoints === "string" && ex.coachingPoints.trim()
-                        ? ex.coachingPoints.split("|").map(s => s.trim()).filter(Boolean)
-                        : [])
-            }));
-        }
+        function getExerciseCategories(ex) {
+    if (Array.isArray(ex.categories) && ex.categories.length > 0) {
+        return ex.categories.map(c => String(c).trim()).filter(Boolean);
+    }
+    const raw = String(ex.category || '').trim();
+    if (!raw) return ["Teknik"];
+    return raw.split(/[,/]/).map(c => c.trim()).filter(Boolean);
+}
+
+function getAllExercises() {
+    const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
+    return [...mainExercises, ...customExercisesData].map(ex => {
+        const cats = getExerciseCategories(ex);
+        return {
+            ...ex,
+            name: ex.name || ex.title || "Övning utan namn",
+            desc: ex.desc || ex.description || "",
+            sourceUrl: ex.sourceUrl || ex.link || "#",
+            focus: ex.focus || ex.category || "",
+            categories: cats,
+            category: cats.join(", "),
+            time: ex.time || 15,
+            format: ex.format || "",
+            imageUrl: ex.imageUrl || ex.image || "",
+            setup: ex.setup || "",
+            coachingPoints: Array.isArray(ex.coachingPoints)
+                ? ex.coachingPoints
+                : (typeof ex.coachingPoints === "string" && ex.coachingPoints.trim()
+                    ? ex.coachingPoints.split("|").map(s => s.trim()).filter(Boolean)
+                    : [])
+        };
+    });
+}
 
         function renderExercises() {
             const list = document.getElementById('exercise-list');
@@ -1118,7 +1131,8 @@
                 const cat = String(ex.category || '').trim();
                 const focus = String(ex.focus || '').trim();
 
-                const matchCat = selectedCategories.length === 0 || selectedCategories.includes(cat);
+                const exCats = getExerciseCategories(ex);
+                const matchCat = selectedCategories.length === 0 || selectedCategories.some(cat => exCats.includes(cat));
                 const matchFocus = selectedFocuses.length === 0 || selectedFocuses.includes(focus);
 
                 return matchCat && matchFocus;
@@ -1179,8 +1193,8 @@
             const allEx = getAllExercises();
 
             const categories = [...new Set(
-                allEx.map(ex => String(ex.category || '').trim()).filter(Boolean)
-            )].sort((a, b) => a.localeCompare(b, 'sv'));
+                allEx.flatMap(ex => getExerciseCategories(ex))
+                )].sort((a, b) => a.localeCompare(b, 'sv'));
 
             const focuses = [...new Set(
                 allEx.map(ex => String(ex.focus || '').trim()).filter(Boolean)
@@ -2204,32 +2218,43 @@
         };
 
         window.saveCustomExercise = function() {
-            const name = document.getElementById('custom-exercise-name').value.trim();
-            if (!name) { alert("Ange ett namn på övningen."); return; }
-            
-            const newEx = {
-                id: 'custom_' + Date.now(),
-                name: name,
-                category: document.getElementById('custom-ex-cat').value,
-                focus: document.getElementById('custom-ex-focus').value,
-                time: parseInt(document.getElementById('custom-ex-time').value) || 15,
-                format: document.getElementById('custom-ex-format').value,
-                minP: parseInt(document.getElementById('custom-ex-minp').value) || 6,
-                desc: document.getElementById('custom-ex-desc').value.trim() || "Egen tillagd övning.",
-                sourceUrl: document.getElementById('custom-ex-url').value.trim() || "#",
-                isCustom: true
-            };
+    const name = document.getElementById('custom-exercise-name').value.trim();
+    if (!name) { alert("Ange ett namn på övningen."); return; }
 
-            customExercisesData.push(newEx);
-            syncAllToCloud();
-            
-            document.getElementById('custom-exercise-name').value = "";
-            document.getElementById('custom-ex-desc').value = "";
-            document.getElementById('custom-ex-url').value = "";
+    const selectedCats = Array.from(document.querySelectorAll('#custom-ex-cats .custom-ex-cat-chk:checked'))
+        .map(chk => chk.value.trim())
+        .filter(Boolean);
 
-            renderExerciseFilters(); 
-            alert(`Övningen "${name}" har sparats i övningsbanken!`);
-        };
+    const primaryCat = selectedCats[0] || "Teknik";
+    const catsToSave = selectedCats.length > 0 ? selectedCats : [primaryCat];
+
+    const newEx = {
+        id: 'custom_' + Date.now(),
+        name: name,
+        category: primaryCat,
+        categories: catsToSave,
+        focus: document.getElementById('custom-ex-focus').value,
+        time: parseInt(document.getElementById('custom-ex-time').value) || 15,
+        format: document.getElementById('custom-ex-format').value,
+        minP: parseInt(document.getElementById('custom-ex-minp').value) || 6,
+        desc: document.getElementById('custom-ex-desc').value.trim() || "Egen tillagd övning.",
+        sourceUrl: document.getElementById('custom-ex-url').value.trim() || "#",
+        isCustom: true
+    };
+
+    customExercisesData.push(newEx);
+    syncAllToCloud();
+
+    document.getElementById('custom-exercise-name').value = "";
+    document.getElementById('custom-ex-desc').value = "";
+    document.getElementById('custom-ex-url').value = "";
+    document.querySelectorAll('#custom-ex-cats .custom-ex-cat-chk').forEach((chk, i) => {
+        chk.checked = (i === 0);
+    });
+
+    renderExerciseFilters();
+    alert(`Övningen "${name}" har sparats i övningsbanken!`);
+};
 
         window.removeCustomExercise = function(id) {
             if (confirm("Vill du ta bort denna egna övning?")) {
@@ -3060,8 +3085,8 @@
             let selectedExercises = [];
             
             let warmUpTime = Math.min(15, Math.max(10, Math.round(totalDuration * 0.2)));
-            let availableWarmups = allEx.filter(ex => ex.category === "Uppvärmning" && (!ex.minP || ex.minP <= effectiveMinPlayers));
-            if(availableWarmups.length === 0) availableWarmups = allEx.filter(ex => ex.category === "Uppvärmning");
+            let availableWarmups = allEx.filter(ex => getExerciseCategories(ex).includes("Uppvärmning") && (!ex.minP || ex.minP <= effectiveMinPlayers));
+            if (availableWarmups.length === 0) availableWarmups = allEx.filter(ex => getExerciseCategories(ex).includes("Uppvärmning"));
             let warmupEx = availableWarmups[Math.floor(Math.random() * availableWarmups.length)] || allEx[0];
             if(warmupEx) {
                 selectedExercises.push({ ...warmupEx, customTime: warmUpTime, roleTitle: "Uppvärmning" });
