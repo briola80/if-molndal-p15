@@ -4139,7 +4139,14 @@
             }
         }
 
+            <script>
         let activeGroupPlayerSelection = null;
+
+        function getGroupPlayersArray(group) {
+            if (Array.isArray(group)) return group;
+            if (group && Array.isArray(group.players)) return group.players;
+            return null;
+        }
 
         function closeGroupPlayerPopover() {
             const popover = document.getElementById("group-player-popover");
@@ -4152,7 +4159,9 @@
 
         function rerenderGeneratedGroupsFromState() {
             if (!Array.isArray(currentGeneratedGroups)) return;
-            const filteredGroups = currentGeneratedGroups.filter(g => Array.isArray(g) && g.length > 0);
+            const filteredGroups = currentGeneratedGroups
+                .map(g => getGroupPlayersArray(g))
+                .filter(g => Array.isArray(g) && g.length > 0);
             currentGeneratedGroups = filteredGroups;
             const totalPlayers = filteredGroups.reduce((sum, g) => sum + g.length, 0);
             const mode = selectedWorkoutMode;
@@ -4170,9 +4179,9 @@
                 event.stopPropagation();
             }
             if (!Array.isArray(currentGeneratedGroups)) return;
-            const group = currentGeneratedGroups[groupIdx];
-            if (!group || !Array.isArray(group.players)) return;
-            const player = group.players[playerIdx];
+            const playersInGroup = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
+            if (!playersInGroup) return;
+            const player = playersInGroup[playerIdx];
             if (!player) return;
 
             const popover = document.getElementById("group-player-popover");
@@ -4187,6 +4196,8 @@
             movesEl.innerHTML = currentGeneratedGroups
                 .map((targetGroup, targetIdx) => {
                     if (targetIdx === groupIdx) return "";
+                    const targetPlayers = getGroupPlayersArray(targetGroup);
+                    if (!targetPlayers) return "";
                     return `<button type="button" class="group-player-action-btn" onclick="moveGroupPlayerTo(${targetIdx})">Flytta till Grupp ${targetIdx + 1}</button>`;
                 })
                 .join("");
@@ -4214,14 +4225,14 @@
                 closeGroupPlayerPopover();
                 return;
             }
-            const sourceGroup = currentGeneratedGroups[groupIdx];
-            const targetGroup = currentGeneratedGroups[targetGroupIdx];
-            if (!sourceGroup || !targetGroup) return;
+            const sourcePlayers = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
+            const targetPlayers = getGroupPlayersArray(currentGeneratedGroups[targetGroupIdx]);
+            if (!sourcePlayers || !targetPlayers) return;
 
-            const [movedPlayer] = sourceGroup.players.splice(playerIdx, 1);
+            const [movedPlayer] = sourcePlayers.splice(playerIdx, 1);
             if (!movedPlayer) return;
 
-            targetGroup.players.push(movedPlayer);
+            targetPlayers.push(movedPlayer);
             closeGroupPlayerPopover();
             rerenderGeneratedGroupsFromState();
         };
@@ -4229,10 +4240,10 @@
         window.removeGroupPlayer = function() {
             if (!activeGroupPlayerSelection || !Array.isArray(currentGeneratedGroups)) return;
             const { groupIdx, playerIdx } = activeGroupPlayerSelection;
-            const group = currentGeneratedGroups[groupIdx];
-            if (!group || !Array.isArray(group.players)) return;
+            const playersInGroup = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
+            if (!playersInGroup) return;
 
-            group.players.splice(playerIdx, 1);
+            playersInGroup.splice(playerIdx, 1);
             closeGroupPlayerPopover();
             rerenderGeneratedGroupsFromState();
         };
