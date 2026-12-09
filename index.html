@@ -1036,7 +1036,7 @@
             const visible = all.filter(ex => {
                 const cat = String(ex.category || '').trim();
                 const focus = String(ex.focus || '').trim();
-                
+
                 const matchCat = selectedCategories.length === 0 || selectedCategories.includes(cat);
                 const matchFocus = selectedFocuses.length === 0 || selectedFocuses.includes(focus);
 
@@ -1045,15 +1045,40 @@
 
             list.innerHTML = visible.map(ex => {
                 const hasValidUrl = ex.sourceUrl && ex.sourceUrl !== '#' && ex.sourceUrl.trim() !== '';
-                const linkHtml = hasValidUrl 
-                    ? `<a href="${ex.sourceUrl}" target="_blank" rel="noopener noreferrer">Visa övning ↗</a>` 
+                const linkHtml = hasValidUrl
+                    ? `<a href="${ex.sourceUrl}" target="_blank" rel="noopener noreferrer">Visa övning ↗</a>`
                     : `<span style="color:#6c757d; font-style:italic;">Ingen extern länk tillgänglig</span>`;
+
+                const points = Array.isArray(ex.coachingPoints)
+                    ? ex.coachingPoints
+                    : (typeof ex.coachingPoints === 'string' && ex.coachingPoints.trim()
+                        ? ex.coachingPoints.split('|').map(s => s.trim()).filter(Boolean)
+                        : []);
+
+                const imageHtml = ex.imageUrl
+                    ? `<div style="margin:0.5rem 0;">
+                           <img src="${ex.imageUrl}" alt="${ex.name}" loading="lazy" style="max-width:100%; max-height:220px; border-radius:6px; border:1px solid #dee2e6; object-fit:contain; background:#f8f9fa;">
+                       </div>`
+                    : '';
+
+                const setupHtml = ex.setup
+                    ? `<p style="margin-top:0.25rem;"><strong>Upplägg:</strong> ${ex.setup}</p>`
+                    : '';
+
+                const pointsHtml = points.length > 0
+                    ? `<ul style="margin:0.35rem 0 0.45rem 1.15rem; font-size:0.8rem; color:#334155;">
+                           ${points.map(pt => `<li>${pt}</li>`).join('')}
+                       </ul>`
+                    : '';
 
                 return `
                     <div class="exercise-item">
                         <h4>${ex.name}</h4>
                         <p><strong>Kategori:</strong> ${ex.category} | <strong>Fokus:</strong> ${ex.focus}</p>
+                        ${imageHtml}
+                        ${setupHtml}
                         <p>${ex.desc || ''}</p>
+                        ${pointsHtml}
                         <div class="exercise-source">
                             ${linkHtml}
                         </div>
