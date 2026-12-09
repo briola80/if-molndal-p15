@@ -3312,6 +3312,9 @@
                 </div>
             </a>
             <div class="header-right">
+                <a href="README.md" onclick="openReadmeModal(event)" title="Visa README.md" style="font-size: 0.8rem; opacity: 0.72; text-decoration: none; color: inherit; margin-right: 0.75rem; cursor: pointer;">
+                    README
+                </a>
                 <span id="header-user-email" class="header-user-badge"></span>
                 <button class="btn-logout" onclick="handleLogout()">Logga ut</button>
             </div>
@@ -3971,5 +3974,44 @@
         </div>
 
     </div>
+    <!-- DISKRET README-MODAL -->
+    <div id="readme-modal" onclick="if (event.target === this) closeReadmeModal()" style="display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55); z-index: 9999; padding: 1.5rem; align-items: center; justify-content: center;">
+        <div style="background: #ffffff; color: #1f2937; width: 100%; max-width: 760px; max-height: 82vh; border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.85rem 1.1rem; border-bottom: 1px solid #e5e7eb;">
+                <strong style="font-size: 0.95rem;">README.md</strong>
+                <button type="button" onclick="closeReadmeModal()" style="border: none; background: transparent; font-size: 1.25rem; line-height: 1; cursor: pointer; color: inherit;" aria-label="Stäng">✕</button>
+            </div>
+            <pre id="readme-content" style="margin: 0; padding: 1rem 1.1rem; overflow: auto; white-space: pre-wrap; word-break: break-word; font-size: 0.84rem; line-height: 1.45; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;">Laddar README.md...</pre>
+        </div>
+    </div>
+
+    <script>
+        async function openReadmeModal(event) {
+            if (event) event.preventDefault();
+            const modal = document.getElementById("readme-modal");
+            const contentEl = document.getElementById("readme-content");
+            if (!modal || !contentEl) return;
+
+            modal.style.display = "flex";
+            contentEl.textContent = "Laddar README.md...";
+
+            try {
+                const response = await fetch("README.md", { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                contentEl.textContent = await response.text();
+            } catch (error) {
+                contentEl.textContent = `Kunde inte läsa README.md (${error.message}).`;
+            }
+        }
+
+        function closeReadmeModal() {
+            const modal = document.getElementById("readme-modal");
+            if (modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
 </body>
 </html>
