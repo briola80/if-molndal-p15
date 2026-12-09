@@ -3626,6 +3626,7 @@
                         <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Presspel"><span>Press</span></label>
                         <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Spelvändningar"><span>Spelvändning</span></label>
                         <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Uppspel &amp; Ytor"><span>Uppspel</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Försvar"><span>Försvar</span></label>
                     </div>
 
                     <label for="ai-workout-prompt" style="margin-bottom: 0.3rem;">Valfri instruktion (t.ex. 3 ledare, halv plan):</label>
@@ -4002,25 +4003,26 @@
                 <label>Övningens namn:</label>
                 <input type="text" id="custom-exercise-name" placeholder="T.ex. Passningsstafett 3v3">
 
-                <label>Kategori:</label>
-                <select id="custom-ex-cat">
-                    <option value="Teknik">Teknik</option>
-                    <option value="Uppvärmning">Uppvärmning</option>
-                    <option value="Spel">Spel</option>
-                    <option value="Fysik">Fysik</option>
-                    <option value="Taktik">Taktik</option>
-                    <option value="Målvakt">Målvakt</option>
-                </select>
-                            
-                <label>Fokusområde:</label>
-                <select id="custom-ex-focus">
-                    <option value="Uppspel &amp; Ytor">Uppspel &amp; Ytor</option>
-                    <option value="Spelvändningar">Spelvändningar</option>
-                    <option value="Presspel">Presspel</option>
-                    <option value="Avslut">Avslut</option>
-                    <option value="Fasta situationer">Fasta situationer</option>
-                    <option value="Målvakt">Målvakt</option>
-                </select>
+                <label>Kategorier (välj en eller flera):</label>
+<div id="custom-ex-cats" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin-bottom: 0.75rem; background: #f8f9fa; padding: 0.5rem; border: 1px solid var(--border); border-radius: 6px;">
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Teknik" checked style="width:auto; margin:0;"> Teknik</label>
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Uppvärmning" style="width:auto; margin:0;"> Uppvärmning</label>
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Spel" style="width:auto; margin:0;"> Spel</label>
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Fysik" style="width:auto; margin:0;"> Fysik</label>
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Taktik" style="width:auto; margin:0;"> Taktik</label>
+    <label style="display:flex; align-items:center; gap:0.35rem; margin:0; font-weight:500;"><input type="checkbox" class="custom-ex-cat-chk" value="Målvakt" style="width:auto; margin:0;"> Målvakt</label>
+</div>
+
+<label>Fokusområde:</label>
+<select id="custom-ex-focus">
+    <option value="Uppspel &amp; Ytor">Uppspel &amp; Ytor</option>
+    <option value="Spelvändningar">Spelvändningar</option>
+    <option value="Presspel">Presspel</option>
+    <option value="Försvar">Försvar</option>
+    <option value="Avslut">Avslut</option>
+    <option value="Fasta situationer">Fasta situationer</option>
+    <option value="Målvakt">Målvakt</option>
+</select>
 
                 <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-top: 0.5rem;">
                     <div>
