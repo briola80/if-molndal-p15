@@ -3216,10 +3216,6 @@
             alert(`Träningspasset sparat i Träningsarkiv under ${chosenDate.trim()}.`);
         };
 
-            localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
-            renderSavedWorkoutsList();
-            alert(`Träningspasset sparat i Träningsarkiv under ${chosenDate.trim()}.`);
-
         window.loadSavedWorkout = function(index) {
             const item = savedWorkoutsData[index];
             if (!item) return;
