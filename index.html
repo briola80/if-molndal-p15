@@ -4139,18 +4139,19 @@
             }
         }
 
-            <script>
+        <script>
         let activeGroupPlayerSelection = null;
 
-        function getGroupPlayersArray(group) {
+        function normalizeGroupArray(group) {
             if (Array.isArray(group)) return group;
             if (group && Array.isArray(group.players)) return group.players;
-            return null;
+            return [];
         }
 
         function closeGroupPlayerPopover() {
             const popover = document.getElementById("group-player-popover");
             if (popover) {
+                popover.style.display = "none";
                 popover.classList.remove("open");
                 popover.setAttribute("aria-hidden", "true");
             }
@@ -4160,8 +4161,8 @@
         function rerenderGeneratedGroupsFromState() {
             if (!Array.isArray(currentGeneratedGroups)) return;
             const filteredGroups = currentGeneratedGroups
-                .map(g => getGroupPlayersArray(g))
-                .filter(g => Array.isArray(g) && g.length > 0);
+                .map(g => normalizeGroupArray(g))
+                .filter(g => g.length > 0);
             currentGeneratedGroups = filteredGroups;
             const totalPlayers = filteredGroups.reduce((sum, g) => sum + g.length, 0);
             const mode = selectedWorkoutMode;
@@ -4173,14 +4174,14 @@
             setLastTrainingGroupPlan(filteredGroups, lastTrainingGroupPlan?.source || "local", lastTrainingGroupPlan?.reasoning || "");
         }
 
-        window.openGroupPlayerMenu = function(event, groupIdx, playerIdx) {
+        window.handleGroupPlayerClick = function(event, groupIdx, playerIdx) {
             if (event) {
                 event.preventDefault();
                 event.stopPropagation();
             }
+
             if (!Array.isArray(currentGeneratedGroups)) return;
-            const playersInGroup = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
-            if (!playersInGroup) return;
+            const playersInGroup = normalizeGroupArray(currentGeneratedGroups[groupIdx]);
             const player = playersInGroup[playerIdx];
             if (!player) return;
 
@@ -4192,31 +4193,42 @@
 
             activeGroupPlayerSelection = { groupIdx, playerIdx };
             titleEl.textContent = `${player.name} (Grupp ${groupIdx + 1})`;
+            movesEl.innerHTML = "";
 
-            movesEl.innerHTML = currentGeneratedGroups
-                .map((targetGroup, targetIdx) => {
-                    if (targetIdx === groupIdx) return "";
-                    const targetPlayers = getGroupPlayersArray(targetGroup);
-                    if (!targetPlayers) return "";
-                    return `<button type="button" class="group-player-action-btn" onclick="moveGroupPlayerTo(${targetIdx})">Flytta till Grupp ${targetIdx + 1}</button>`;
-                })
-                .join("");
+            currentGeneratedGroups.forEach((targetGroup, targetIdx) => {
+                if (targetIdx === groupIdx) return;
+                const targetPlayers = normalizeGroupArray(targetGroup);
+                if (!targetPlayers) return;
+                const moveBtn = document.createElement("button");
+                moveBtn.type = "button";
+                moveBtn.className = "group-player-action-btn";
+                moveBtn.textContent = `Flytta till Grupp ${targetIdx + 1}`;
+                moveBtn.onclick = function(e) {
+                    e.stopPropagation();
+                    window.moveGroupPlayerTo(targetIdx);
+                };
+                movesEl.appendChild(moveBtn);
+            });
 
-            removeBtn.onclick = function() {
-                removeGroupPlayer();
+            removeBtn.onclick = function(e) {
+                e.stopPropagation();
+                window.removeGroupPlayer();
             };
 
             const rect = event.currentTarget.getBoundingClientRect();
-            const popoverWidth = 210;
-            const popoverHeight = 170;
+            const popoverWidth = 215;
+            const popoverHeight = 180;
             const left = Math.min(window.innerWidth - popoverWidth - 12, Math.max(12, rect.left));
             const top = Math.min(window.innerHeight - popoverHeight - 12, Math.max(12, rect.bottom + 6));
 
             popover.style.left = `${left}px`;
             popover.style.top = `${top}px`;
+            popover.style.display = "flex";
             popover.classList.add("open");
             popover.setAttribute("aria-hidden", "false");
         };
+
+        window.openGroupPlayerMenu = window.handleGroupPlayerClick;
 
         window.moveGroupPlayerTo = function(targetGroupIdx) {
             if (!activeGroupPlayerSelection || !Array.isArray(currentGeneratedGroups)) return;
@@ -4225,10 +4237,8 @@
                 closeGroupPlayerPopover();
                 return;
             }
-            const sourcePlayers = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
-            const targetPlayers = getGroupPlayersArray(currentGeneratedGroups[targetGroupIdx]);
-            if (!sourcePlayers || !targetPlayers) return;
-
+            const sourcePlayers = normalizeGroupArray(currentGeneratedGroups[groupIdx]);
+            const targetPlayers = normalizeGroupArray(currentGeneratedGroups[targetGroupIdx]);
             const [movedPlayer] = sourcePlayers.splice(playerIdx, 1);
             if (!movedPlayer) return;
 
@@ -4240,9 +4250,7 @@
         window.removeGroupPlayer = function() {
             if (!activeGroupPlayerSelection || !Array.isArray(currentGeneratedGroups)) return;
             const { groupIdx, playerIdx } = activeGroupPlayerSelection;
-            const playersInGroup = getGroupPlayersArray(currentGeneratedGroups[groupIdx]);
-            if (!playersInGroup) return;
-
+            const playersInGroup = normalizeGroupArray(currentGeneratedGroups[groupIdx]);
             playersInGroup.splice(playerIdx, 1);
             closeGroupPlayerPopover();
             rerenderGeneratedGroupsFromState();
@@ -4250,13 +4258,13 @@
 
         document.addEventListener("click", function(event) {
             const popover = document.getElementById("group-player-popover");
-            if (!popover || !popover.classList.contains("open")) return;
+            if (!popover || popover.style.display !== "flex") return;
             if (!popover.contains(event.target) && !event.target.closest(".group-player-btn")) {
                 closeGroupPlayerPopover();
             }
         });
     </script>
-    <div id="group-player-popover" class="group-player-popover" role="menu" aria-hidden="true">
+    <div id="group-player-popover" class="group-player-popover" role="menu" aria-hidden="true" style="display: none;">
         <div id="group-player-popover-title" class="group-player-popover-title">Spelare</div>
         <div id="group-player-popover-moves"></div>
         <button type="button" id="group-player-remove-btn" class="group-player-action-btn danger">
