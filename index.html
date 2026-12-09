@@ -59,6 +59,7 @@
         let selectedMatchCriterion = 'weighted'; // 'weighted' | 'tech' | 'tact' | 'phys' | 'ment'
         let selectedMatchStrength = 70; // 0–100 %
         let currentMatchProposals = [];
+        let lastTrainingGroupPlan = null;
 
         const levelWeights = {
             tech: 0.35,
@@ -195,6 +196,57 @@
 
             return buckets;
         }
+
+        function setLastTrainingGroupPlan(groups, source = "local", reasoning = "") {
+            const nonEmptyGroups = (groups || []).filter(g => Array.isArray(g) && g.length > 0);
+            const sizes = nonEmptyGroups.map(g => g.length);
+            lastTrainingGroupPlan = {
+                groupCount: nonEmptyGroups.length,
+                totalPlayers: sizes.reduce((a, b) => a + b, 0),
+                minGroupSize: sizes.length ? Math.min(...sizes) : 0,
+                maxGroupSize: sizes.length ? Math.max(...sizes) : 0,
+                groupSizes: sizes,
+                mode: selectedWorkoutMode,
+                criterion: selectedWorkoutCriterion,
+                strength: selectedWorkoutStrength,
+                source,
+                reasoning,
+                groups: nonEmptyGroups
+            };
+        }
+
+        function getSessionSizingContext() {
+            const checkedAttendance = document.querySelectorAll('.workout-att-chk:checked');
+            const totalPresent = checkedAttendance.length;
+            const hasGroups = lastTrainingGroupPlan && Array.isArray(lastTrainingGroupPlan.groups) && lastTrainingGroupPlan.groups.length > 0;
+
+            if (hasGroups) {
+                return {
+                    hasGroups: true,
+                    groupCount: lastTrainingGroupPlan.groupCount,
+                    minGroupSize: lastTrainingGroupPlan.minGroupSize || totalPresent,
+                    totalPlayers: lastTrainingGroupPlan.totalPlayers || totalPresent,
+                    summaryText: `${lastTrainingGroupPlan.groupCount} grupper (${lastTrainingGroupPlan.groupSizes.join("/")} spelare)`
+                };
+            }
+
+            return {
+                hasGroups: false,
+                groupCount: selectedGroupCount || 3,
+                minGroupSize: totalPresent,
+                totalPlayers: totalPresent,
+                summaryText: `${totalPresent} närvarande spelare`
+            };
+        }
+
+        window.createGroupsOnly = function() {
+            if (typeof generateGroupsFromWorkout === "function") {
+                generateGroupsFromWorkout();
+            }
+            if (Array.isArray(currentGeneratedGroups) && currentGeneratedGroups.length > 0) {
+                setLastTrainingGroupPlan(currentGeneratedGroups, "local", "");
+            }
+        };
 
         window.setWorkoutCriterion = function(criterion) {
             selectedWorkoutCriterion = criterion || 'weighted';
@@ -337,6 +389,7 @@
 
             const groups = distributeWithCriterionAndRoles(presentPlayers, paramVal, mode, criterion, strength);
             currentGeneratedGroups = groups;
+            setLastTrainingGroupPlan(groups, "local", "");
 
             const showStats = document.getElementById('include-group-stats') ? document.getElementById('include-group-stats').checked : true;
             const critName = criterionLabels[criterion] || 'Viktat helhetsindex';
@@ -559,53 +612,54 @@
     select, input, textarea { width: 100%; padding: 0.6rem; margin-bottom: 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 1rem; background: white; }
     input[type="range"] { padding: 0.25rem 0; margin-bottom: 0.5rem; cursor: pointer; accent-color: var(--primary); }
     input[type="range"] {
-    -webkit-appearance: none;
-    appearance: none;
-    background: transparent;
-}
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+    }
 
-input[type="range"]::-webkit-slider-runnable-track {
-    height: 8px;
-    border-radius: 999px;
-    background: #e2e8f0;
-    border: 1px solid #cbd5e1;
-}
+    input[type="range"]::-webkit-slider-runnable-track {
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        border: 1px solid #cbd5e1;
+    }
 
-input[type="range"]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--primary);
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    margin-top: -9px;
-    cursor: grab;
-}
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--primary);
+        border: 3px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        margin-top: -9px;
+        cursor: grab;
+    }
 
-input[type="range"]::-webkit-slider-thumb:active {
-    cursor: grabbing;
-    transform: scale(1.08);
-    background: var(--primary-dark);
-}
+    input[type="range"]::-webkit-slider-thumb:active {
+        cursor: grabbing;
+        transform: scale(1.08);
+        background: var(--primary-dark);
+    }
 
-input[type="range"]::-moz-range-track {
-    height: 8px;
-    border-radius: 999px;
-    background: #e2e8f0;
-    border: 1px solid #cbd5e1;
-}
+    input[type="range"]::-moz-range-track {
+        height: 8px;
+        border-radius: 999px;
+        background: #e2e8f0;
+        border: 1px solid #cbd5e1;
+    }
 
-input[type="range"]::-moz-range-thumb {
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: var(--primary);
-    border: 3px solid #ffffff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
-    cursor: grab;
-}
+    input[type="range"]::-moz-range-thumb {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--primary);
+        border: 3px solid #ffffff;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+        cursor: grab;
+    }
+
     button.btn { background-color: #e9ecef; color: #495057; border: 1px solid var(--border); width: 100%; padding: 0.75rem; border-radius: 6px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.2s; }
     button.btn:hover { background-color: #dee2e6; }
     button.btn-secondary { background-color: #6c757d; color: #fff; border: none; margin-top: 0.5rem; }
@@ -629,6 +683,50 @@ input[type="range"]::-moz-range-thumb {
         border-radius: 8px;
         padding: 0.65rem 0.75rem;
         margin-bottom: 0.75rem;
+    }
+
+    .focus-chip-grid-2col {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        margin-bottom: 0.85rem;
+    }
+
+    .focus-chip-2col {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.65rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: #f8f9fa;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #495057;
+        cursor: pointer;
+        transition: all 0.15s;
+        margin-bottom: 0;
+    }
+
+    .focus-chip-2col input {
+        width: auto;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .focus-chip-2col span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .session-actions-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+        margin-top: 0.85rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid #e2e8f0;
     }
 
     .focus-options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.5rem; margin-bottom: 0.75rem; }
@@ -778,103 +876,103 @@ input[type="range"]::-moz-range-thumb {
         .exercise-card, .card { padding: 0.75rem; margin-bottom: 0.75rem; }
     }
     .top-page-bar {
-    background: white;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 120;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
+        background: white;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 120;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
 
-.top-page-bar-inner {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0.55rem 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
+    .top-page-bar-inner {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 0.55rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 
-.nav-dropdown-wrapper {
-    position: relative;
-    display: inline-block;
-}
+    .nav-dropdown-wrapper {
+        position: relative;
+        display: inline-block;
+    }
 
-.nav-dropdown-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: #fff5f5;
-    color: var(--primary-dark);
-    border: 1px solid #f3c2c2;
-    border-radius: 8px;
-    padding: 0.45rem 0.85rem;
-    font-size: 1.05rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
+    .nav-dropdown-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: #fff5f5;
+        color: var(--primary-dark);
+        border: 1px solid #f3c2c2;
+        border-radius: 8px;
+        padding: 0.45rem 0.85rem;
+        font-size: 1.05rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
 
-.nav-dropdown-btn:hover {
-    background: #fde8e8;
-    border-color: var(--primary);
-}
+    .nav-dropdown-btn:hover {
+        background: #fde8e8;
+        border-color: var(--primary);
+    }
 
-.nav-chevron {
-    font-size: 0.85rem;
-    opacity: 0.8;
-}
+    .nav-chevron {
+        font-size: 0.85rem;
+        opacity: 0.8;
+    }
 
-.nav-dropdown-menu {
-    display: none;
-    position: absolute;
-    top: calc(100% + 6px);
-    left: 0;
-    min-width: 220px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 0.35rem;
-    z-index: 1000;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
-}
+    .nav-dropdown-menu {
+        display: none;
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        min-width: 220px;
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 0.35rem;
+        z-index: 1000;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.14);
+    }
 
-.nav-dropdown-menu.open {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
+    .nav-dropdown-menu.open {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
 
-.nav-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    border-radius: 7px;
-    padding: 0.55rem 0.75rem;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text);
-    cursor: pointer;
-    transition: background 0.15s ease;
-}
+    .nav-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        text-align: left;
+        background: transparent;
+        border: none;
+        border-radius: 7px;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        transition: background 0.15s ease;
+    }
 
-.nav-item:hover {
-    background: #f8f9fa;
-    color: var(--primary);
-}
+    .nav-item:hover {
+        background: #f8f9fa;
+        color: var(--primary);
+    }
 
-.nav-item.active {
-    background: #fff5f5;
-    color: var(--primary);
-}
+    .nav-item.active {
+        background: #fff5f5;
+        color: var(--primary);
+    }
 
-.nav-item.locked-tab {
-    color: #868e96;
-}
+    .nav-item.locked-tab {
+        color: #868e96;
+    }
     </style>
 
     <script>
@@ -954,8 +1052,8 @@ input[type="range"]::-moz-range-thumb {
         }
 
         function renderExerciseFilters() {
-            const catContainers = document.querySelectorAll('.exercise-category-filter-container');
-            const focusContainers = document.querySelectorAll('.exercise-focus-filter-container');
+            const catContainers = document.querySelectorAll('#exercises .exercise-category-filter-container');
+            const focusContainers = document.querySelectorAll('#exercises .exercise-focus-filter-container');
 
             const allEx = getAllExercises();
 
@@ -1185,7 +1283,6 @@ input[type="range"]::-moz-range-thumb {
             setMatchCriterion(selectedMatchCriterion);
             setMatchStrength(selectedMatchStrength);
             renderSavedWorkoutsList();
-
         }
 
         function writeLocalCache() {
@@ -1258,64 +1355,65 @@ input[type="range"]::-moz-range-thumb {
         }
 
         window.toggleNavDropdown = function(event) {
-    if (event) event.stopPropagation();
-    const menu = document.getElementById('navDropdownMenu');
-    const btn = document.getElementById('navDropdownBtn');
-    if (!menu || !btn) return;
-    const isOpen = menu.classList.toggle('open');
-    btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-};
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('navDropdownMenu');
+            const btn = document.getElementById('navDropdownBtn');
+            if (!menu || !btn) return;
+            const isOpen = menu.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        };
 
-window.closeNavDropdown = function() {
-    const menu = document.getElementById('navDropdownMenu');
-    const btn = document.getElementById('navDropdownBtn');
-    if (menu) menu.classList.remove('open');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-};
+        window.closeNavDropdown = function() {
+            const menu = document.getElementById('navDropdownMenu');
+            const btn = document.getElementById('navDropdownBtn');
+            if (menu) menu.classList.remove('open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        };
 
-document.addEventListener('click', function(event) {
-    const wrapper = document.getElementById('navDropdownWrapper');
-    if (wrapper && !wrapper.contains(event.target)) {
-        closeNavDropdown();
-    }
-});
+        document.addEventListener('click', function(event) {
+            const wrapper = document.getElementById('navDropdownWrapper');
+            if (wrapper && !wrapper.contains(event.target)) {
+                closeNavDropdown();
+            }
+        });
 
-window.selectNavTab = function(tabId, label, itemEl) {
-    switchTab(tabId, itemEl);
-    closeNavDropdown();
-};
+        window.selectNavTab = function(tabId, label, itemEl) {
+            switchTab(tabId, itemEl);
+            closeNavDropdown();
+        };
 
-window.switchTab = function(tabId, btn) {
-    const restrictedTabs = ['levels', 'match', 'tactics', 'squad'];
-    if (restrictedTabs.includes(tabId)) {
-        const currentUser = firebase.auth().currentUser;
-        if (!checkIfAdmin(currentUser)) {
-            alert("Denna flik är låst och endast tillgänglig för behöriga tränare/ledare.");
-            return;
-        }
-    }
+        window.switchTab = function(tabId, btn) {
+            const restrictedTabs = ['levels', 'match', 'tactics', 'squad'];
+            if (restrictedTabs.includes(tabId)) {
+                const currentUser = firebase.auth().currentUser;
+                if (!checkIfAdmin(currentUser)) {
+                    alert("Denna flik är låst och endast tillgänglig för behöriga tränare/ledare.");
+                    return;
+                }
+            }
 
-    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 
-    const target = document.getElementById(tabId);
-    if (target) target.classList.add('active');
+            const target = document.getElementById(tabId);
+            if (target) target.classList.add('active');
 
-    const activeItem = btn || document.querySelector(`.nav-item[data-tab="${tabId}"]`);
-    if (activeItem) activeItem.classList.add('active');
+            const activeItem = btn || document.querySelector(`.nav-item[data-tab="${tabId}"]`);
+            if (activeItem) activeItem.classList.add('active');
 
-    const titleEl = document.getElementById('navCurrentTitle');
-    const labelText = (activeItem && activeItem.getAttribute('data-label')) ||
-        (tabId === 'generator' ? '⏱️ Träning' :
-         tabId === 'exercises' ? '📚 Övningar' :
-         tabId === 'match' ? '⚽ Lag/Match' :
-         tabId === 'tactics' ? '📋 Taktik' :
-         tabId === 'squad' ? '👥 Trupp' :
-         tabId === 'levels' ? '📊 Nivåer' : '⏱️ Träning');
+            const titleEl = document.getElementById('navCurrentTitle');
+            const labelText = (activeItem && activeItem.getAttribute('data-label')) ||
+                (tabId === 'generator' ? '⏱️ Träning' :
+                 tabId === 'exercises' ? '📚 Övningar' :
+                 tabId === 'match' ? '⚽ Lag/Match' :
+                 tabId === 'tactics' ? '📋 Taktik' :
+                 tabId === 'squad' ? '👥 Trupp' :
+                 tabId === 'levels' ? '📊 Nivåer' :
+                 tabId === 'archive' ? '🗂️ Träningsarkiv' : '⏱️ Träning');
 
-    if (titleEl) titleEl.textContent = labelText;
-    window.scrollTo(0, 0);
-};
+            if (titleEl) titleEl.textContent = labelText;
+            window.scrollTo(0, 0);
+        };
 
         function savePlayersToStorage() {
             syncAllToCloud();
@@ -1342,7 +1440,8 @@ window.switchTab = function(tabId, btn) {
 
         const aiState = {
             training_groups: { proposal: null, loading: false },
-            match_teams: { proposal: null, loading: false }
+            match_teams: { proposal: null, loading: false },
+            workout_plan: { proposal: null, loading: false }
         };
 
         async function askTeamAI({ mode, players, format = "7v7", count = 2, balanceType = "balanced", criterion = "weighted", criterionStrength = 65, instruction = "", locked = [] }) {
@@ -1734,7 +1833,7 @@ window.switchTab = function(tabId, btn) {
             if (resetBtn) resetBtn.style.display = "none";
         };
 
-                function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
+        function normalizeAIProposalToWorkoutGroups(proposal, groupCount, mode) {
             const rawList = Array.isArray(proposal?.teams)
                 ? proposal.teams
                 : Array.isArray(proposal?.groups)
@@ -1776,7 +1875,7 @@ window.switchTab = function(tabId, btn) {
             };
         }
 
-                function renderAIProposalIntoWorkoutGroups(proposal) {
+        function renderAIProposalIntoWorkoutGroups(proposal) {
             const reasoningEl = document.getElementById("ai-training-reasoning");
             const resetBtn = document.getElementById("ai-training-reset-btn");
             const resultBox = document.getElementById("workout-groups-result");
@@ -1840,6 +1939,7 @@ window.switchTab = function(tabId, btn) {
             if (typeof currentGeneratedGroups !== "undefined") {
                 currentGeneratedGroups = finalGroups.map(g => g.players);
             }
+            setLastTrainingGroupPlan(currentGeneratedGroups, "ai", proposal.reasoning || "");
 
             if (!resultBox || !contentBox) return;
 
@@ -1910,10 +2010,11 @@ window.switchTab = function(tabId, btn) {
             }
         };
 
-                function clearGeneratedGroupsAndWorkoutUI() {
+        function clearGeneratedGroupsAndWorkoutUI() {
             if (typeof currentGeneratedGroups !== "undefined") {
                 currentGeneratedGroups = [];
             }
+            lastTrainingGroupPlan = null;
 
             const groupsResult = document.getElementById("workout-groups-result");
             const groupsContent = document.getElementById("workout-groups-content");
@@ -1951,14 +2052,17 @@ window.switchTab = function(tabId, btn) {
             const promptEl = document.getElementById("ai-workout-prompt");
             const reasoningEl = document.getElementById("ai-workout-reasoning");
             const resetBtn = document.getElementById("ai-workout-reset-btn");
-            if (statusEl) statusEl.textContent = "Träningspass, grupper och AI-förslag är rensade.";
+            if (statusEl) statusEl.textContent = "Träningspass och AI-förslag är rensade.";
             if (promptEl) promptEl.value = "";
             if (reasoningEl) {
                 reasoningEl.style.display = "none";
                 reasoningEl.innerHTML = "";
             }
             if (resetBtn) resetBtn.style.display = "none";
-            clearGeneratedGroupsAndWorkoutUI();
+            const workoutResult = document.getElementById("workout-result");
+            const workoutContent = document.getElementById("workout-content");
+            if (workoutContent) workoutContent.innerHTML = "";
+            if (workoutResult) workoutResult.style.display = "none";
         };
 
         window.saveCustomExercise = function() {
@@ -1997,7 +2101,6 @@ window.switchTab = function(tabId, btn) {
             }
         };
         
-        // Truppfliken: visar speglad nivå/index men låter inte redigera nivåerna här
         function renderPlayerRows() {
             const container = document.getElementById('player-rows');
             if (!container) return;
@@ -2103,46 +2206,45 @@ window.switchTab = function(tabId, btn) {
             renderMatchUI();
         };
 
-        // Enda platsen där nivåpoäng redigeras (1.0–5.0 med 0.5-steg)
         function renderMatrixTable() {
-    const tbody = document.getElementById('matrix-tbody');
-    if (!tbody) return;
+            const tbody = document.getElementById('matrix-tbody');
+            if (!tbody) return;
 
-    const ratingOptions = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+            const ratingOptions = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
 
-    tbody.innerHTML = playersData.map((rawP) => {
-        const p = normalizePlayerScores(rawP);
-        const realIndex = playersData.findIndex(item => item.id === rawP.id);
-        const avgNum = parseFloat(getPlayerLevel(p));
-        const weightedNum = getPlayerWeightedIndex(p);
-        const roundedAvg = getRoundedLevelInt(avgNum);
-        const roundedWeighted = getRoundedLevelInt(weightedNum);
+            tbody.innerHTML = playersData.map((rawP) => {
+                const p = normalizePlayerScores(rawP);
+                const realIndex = playersData.findIndex(item => item.id === rawP.id);
+                const avgNum = parseFloat(getPlayerLevel(p));
+                const weightedNum = getPlayerWeightedIndex(p);
+                const roundedAvg = getRoundedLevelInt(avgNum);
+                const roundedWeighted = getRoundedLevelInt(weightedNum);
 
-        const renderRatingSelect = (field) => {
-            const currentVal = normalizeRating(p[field], 2.5);
-            const tier = getRatingTier(currentVal);
-            const optionsHtml = ratingOptions.map((val) => {
-                const formatted = val.toFixed(1);
-                const selected = Math.abs(currentVal - val) < 0.01 ? 'selected' : '';
-                return `<option value="${formatted}" ${selected}>${formatted}</option>`;
+                const renderRatingSelect = (field) => {
+                    const currentVal = normalizeRating(p[field], 2.5);
+                    const tier = getRatingTier(currentVal);
+                    const optionsHtml = ratingOptions.map((val) => {
+                        const formatted = val.toFixed(1);
+                        const selected = Math.abs(currentVal - val) < 0.01 ? 'selected' : '';
+                        return `<option value="${formatted}" ${selected}>${formatted}</option>`;
+                    }).join('');
+
+                    return `<select class="level-${tier}" style="width:68px; padding:0.2rem 0.25rem; margin:0; font-size:0.82rem; font-weight:700; border-radius:4px;" onchange="updateScore(${realIndex}, '${field}', this.value)">${optionsHtml}</select>`;
+                };
+
+                return `
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">${p.name}</td>
+                        <td>${renderRatingSelect('tact')}</td>
+                        <td>${renderRatingSelect('tech')}</td>
+                        <td>${renderRatingSelect('ment')}</td>
+                        <td>${renderRatingSelect('phys')}</td>
+                        <td><span id="avg-${realIndex}" class="badge-level-${roundedAvg}"><strong>${avgNum.toFixed(1)}</strong></span></td>
+                        <td><span class="badge-level-${roundedWeighted}" style="font-size:0.75rem;">${weightedNum.toFixed(2)}</span></td>
+                    </tr>
+                `;
             }).join('');
-
-            return `<select class="level-${tier}" style="width:68px; padding:0.2rem 0.25rem; margin:0; font-size:0.82rem; font-weight:700; border-radius:4px;" onchange="updateScore(${realIndex}, '${field}', this.value)">${optionsHtml}</select>`;
-        };
-
-        return `
-            <tr>
-                <td style="text-align:left; font-weight:600;">${p.name}</td>
-                <td>${renderRatingSelect('tact')}</td>
-                <td>${renderRatingSelect('tech')}</td>
-                <td>${renderRatingSelect('ment')}</td>
-                <td>${renderRatingSelect('phys')}</td>
-                <td><span id="avg-${realIndex}" class="badge-level-${roundedAvg}"><strong>${avgNum.toFixed(1)}</strong></span></td>
-                <td><span class="badge-level-${roundedWeighted}" style="font-size:0.75rem;">${weightedNum.toFixed(2)}</span></td>
-            </tr>
-        `;
-    }).join('');
-}
+        }
 
         window.updateScore = function(index, field, val) {
             if (!playersData[index]) return;
@@ -2183,64 +2285,64 @@ window.switchTab = function(tabId, btn) {
         }
 
         window.toggleAddPlayerForm = function() {
-    const container = document.getElementById('add-player-form-container');
-    const toggleBtn = document.getElementById('toggle-add-player-btn');
-    if (!container) return;
+            const container = document.getElementById('add-player-form-container');
+            const toggleBtn = document.getElementById('toggle-add-player-btn');
+            if (!container) return;
 
-    const isHidden = container.style.display === 'none' || getComputedStyle(container).display === 'none';
-    container.style.display = isHidden ? 'block' : 'none';
-    if (toggleBtn) {
-        toggleBtn.style.display = isHidden ? 'none' : 'inline-block';
-    }
-    if (isHidden) {
-        const nameInput = document.getElementById('new-player-name');
-        if (nameInput) nameInput.focus();
-    }
-};
+            const isHidden = container.style.display === 'none' || getComputedStyle(container).display === 'none';
+            container.style.display = isHidden ? 'block' : 'none';
+            if (toggleBtn) {
+                toggleBtn.style.display = isHidden ? 'none' : 'inline-block';
+            }
+            if (isHidden) {
+                const nameInput = document.getElementById('new-player-name');
+                if (nameInput) nameInput.focus();
+            }
+        };
 
-window.addPlayer = function() {
-    const nameInput = document.getElementById('new-player-name');
-    const posSelect = document.getElementById('new-player-position');
-    const levelSelect = document.getElementById('new-player-level');
+        window.addPlayer = function() {
+            const nameInput = document.getElementById('new-player-name');
+            const posSelect = document.getElementById('new-player-position');
+            const levelSelect = document.getElementById('new-player-level');
 
-    const name = nameInput ? nameInput.value.trim() : "";
-    if (!name) {
-        alert("Skriv in ett namn.");
-        return;
-    }
+            const name = nameInput ? nameInput.value.trim() : "";
+            if (!name) {
+                alert("Skriv in ett namn.");
+                return;
+            }
 
-    const selectedPos = posSelect && posSelect.value ? posSelect.value : "MM";
-    const initialScore = normalizeRating(levelSelect ? levelSelect.value : 2.0, 2.0);
+            const selectedPos = posSelect && posSelect.value ? posSelect.value : "MM";
+            const initialScore = normalizeRating(levelSelect ? levelSelect.value : 2.0, 2.0);
 
-    playersData.push({
-        id: Date.now(),
-        name: name,
-        tact: initialScore,
-        tech: initialScore,
-        ment: initialScore,
-        phys: initialScore,
-        position: selectedPos,
-        preferredPositions: [selectedPos]
-    });
+            playersData.push({
+                id: Date.now(),
+                name: name,
+                tact: initialScore,
+                tech: initialScore,
+                ment: initialScore,
+                phys: initialScore,
+                position: selectedPos,
+                preferredPositions: [selectedPos]
+            });
 
-    sortPlayersList();
-    savePlayersToStorage();
+            sortPlayersList();
+            savePlayersToStorage();
 
-    if (nameInput) nameInput.value = "";
-    if (posSelect) posSelect.value = "MM";
-    if (levelSelect) levelSelect.value = "2.0";
+            if (nameInput) nameInput.value = "";
+            if (posSelect) posSelect.value = "MM";
+            if (levelSelect) levelSelect.value = "2.0";
 
-    const container = document.getElementById('add-player-form-container');
-    const toggleBtn = document.getElementById('toggle-add-player-btn');
-    if (container) container.style.display = 'none';
-    if (toggleBtn) toggleBtn.style.display = 'inline-block';
+            const container = document.getElementById('add-player-form-container');
+            const toggleBtn = document.getElementById('toggle-add-player-btn');
+            if (container) container.style.display = 'none';
+            if (toggleBtn) toggleBtn.style.display = 'inline-block';
 
-    renderPlayerRows();
-    renderMatrixTable();
-    renderTacticsUI();
-    renderMatchUI();
-    renderWorkoutAttendance();
-};
+            renderPlayerRows();
+            renderMatrixTable();
+            renderTacticsUI();
+            renderMatchUI();
+            renderWorkoutAttendance();
+        };
 
         window.removePlayer = function(id) {
             const pToRemove = playersData.find(p => p.id === id);
@@ -2794,16 +2896,14 @@ window.addPlayer = function() {
         };
 
         window.generateWorkout = function() {
-            const checkedAttendance = document.querySelectorAll('.workout-att-chk:checked');
-            const pCount = checkedAttendance.length;
-            
-            if (pCount === 0) {
+            const ctx = getSessionSizingContext();
+            if (ctx.totalPlayers === 0) {
                 alert("Inga spelare är markerade som närvarande i listan!");
                 return;
             }
             
             const hiddenPlayersInput = document.getElementById('gen-players');
-            if (hiddenPlayersInput) hiddenPlayersInput.value = pCount;
+            if (hiddenPlayersInput) hiddenPlayersInput.value = ctx.totalPlayers;
 
             const allEx = getAllExercises();
             if (allEx.length === 0) {
@@ -2811,34 +2911,30 @@ window.addPlayer = function() {
                 return;
             }
 
-            const totalDuration = parseInt(document.getElementById('gen-duration').value);
-            const format = document.getElementById('gen-format').value;
+            const totalDuration = parseInt(document.getElementById('gen-duration').value, 10) || 90;
+            const format = document.getElementById('gen-format').value || '7v7';
+            const effectiveMinPlayers = ctx.hasGroups ? ctx.minGroupSize : ctx.totalPlayers;
 
-            const selectedFocuses = [];
-            document.querySelectorAll('#generator .ex-focus-chk:checked').forEach(chk => {
-                selectedFocuses.push(chk.value);
-            });
-
-            if (selectedFocuses.length === 0) {
-                alert("Välj minst ett fokusområde!");
-                return;
-            }
+            const selectedFocuses = Array.from(
+                document.querySelectorAll('#generator .session-focus-chk:checked, #generator .ex-focus-chk:checked')
+            ).map(chk => chk.value);
 
             let selectedExercises = [];
             
             let warmUpTime = Math.min(15, Math.max(10, Math.round(totalDuration * 0.2)));
-            let availableWarmups = allEx.filter(ex => ex.category === "Uppvärmning" && ex.minP <= pCount);
+            let availableWarmups = allEx.filter(ex => ex.category === "Uppvärmning" && (!ex.minP || ex.minP <= effectiveMinPlayers));
             if(availableWarmups.length === 0) availableWarmups = allEx.filter(ex => ex.category === "Uppvärmning");
             let warmupEx = availableWarmups[Math.floor(Math.random() * availableWarmups.length)] || allEx[0];
             if(warmupEx) {
                 selectedExercises.push({ ...warmupEx, customTime: warmUpTime, roleTitle: "Uppvärmning" });
             }
 
-            let remainingTime = totalDuration - warmUpTime;
-            let timePerFocus = Math.floor(remainingTime / selectedFocuses.length);
+            const focusList = selectedFocuses.length > 0 ? selectedFocuses : ["Uppspel & Ytor", "Avslut"];
+            let remainingTime = Math.max(15, totalDuration - warmUpTime);
+            let timePerFocus = Math.max(10, Math.floor(remainingTime / focusList.length));
             
-            selectedFocuses.forEach(focus => {
-                let matches = allEx.filter(ex => ex.focus === focus && ex.minP <= pCount);
+            focusList.forEach(focus => {
+                let matches = allEx.filter(ex => ex.focus === focus && (!ex.minP || ex.minP <= effectiveMinPlayers));
                 if(matches.length === 0) matches = allEx.filter(ex => ex.focus === focus);
                 if(matches.length > 0) {
                     let chosen = matches[Math.floor(Math.random() * matches.length)];
@@ -2846,13 +2942,13 @@ window.addPlayer = function() {
                 }
             });
 
-            let html = `<p><strong>Passets längd:</strong> ${totalDuration} min | <strong>Spelform:</strong> ${format} | <strong>Närvarande spelare:</strong> ${pCount} st</p><hr style="margin:0.5rem 0">`;
+            let html = `<p><strong>Passets längd:</strong> ${totalDuration} min | <strong>Spelform:</strong> ${format} | <strong>Underlag:</strong> ${ctx.summaryText}</p><hr style="margin:0.5rem 0">`;
             
             selectedExercises.forEach((ex, index) => {
                 html += `
                     <div style="margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid #f1f3f5;">
                         <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">Del ${index + 1} (${ex.customTime} min) – ${ex.roleTitle}</span><br>
-                        <strong>${ex.name}</strong> <span style="font-size:0.75rem; color:#6c757d">[${ex.format}]</span><br>
+                        <strong>${ex.name}</strong> <span style="font-size:0.75rem; color:#6c757d">[${ex.format || format}]</span><br>
                         <span style="font-size:0.85rem;color:#6c757d">${ex.desc}</span>
                         <div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${ex.sourceUrl}" target="_blank" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>
                     </div>
@@ -2863,7 +2959,7 @@ window.addPlayer = function() {
             document.getElementById('workout-result').style.display = 'block';
         };
         
-                function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
+        function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
             const resultBox = document.getElementById("workout-result");
             const contentBox = document.getElementById("workout-content");
             const reasoningEl = document.getElementById("ai-workout-reasoning");
@@ -2892,15 +2988,16 @@ window.addPlayer = function() {
             if (!resultBox || !contentBox) return;
 
             const overview = plan.sessionOverview || {};
+            const ctx = getSessionSizingContext();
             const totalMin = overview.totalMinutes || parseInt(document.getElementById("gen-duration")?.value || "90", 10);
             const fmt = overview.format || document.getElementById("gen-format")?.value || "7v7";
-            const pCount = overview.playerCount || document.querySelectorAll(".workout-att-chk:checked").length;
+            const pCount = overview.playerCount || ctx.totalPlayers;
             const coachingFocus = overview.coachingFocus || "";
 
             const allEx = getAllExercises();
             const byName = new Map(allEx.map(ex => [String(ex.name || "").trim().toLowerCase(), ex]));
 
-            let html = `<p><strong>Passets längd:</strong> ${totalMin} min | <strong>Spelform:</strong> ${fmt} | <strong>Närvarande spelare:</strong> ${pCount} st</p>`;
+            let html = `<p><strong>Passets längd:</strong> ${totalMin} min | <strong>Spelform:</strong> ${fmt} | <strong>Underlag:</strong> ${ctx.summaryText} (${pCount} st)</p>`;
             if (coachingFocus) {
                 html += `<p style="font-size:0.85rem; color:#1e293b; background:#f1f5f9; padding:0.5rem 0.65rem; border-radius:6px; margin-top:0.35rem;"><strong>Coachfokus:</strong> ${coachingFocus}</p>`;
             }
@@ -2935,22 +3032,24 @@ window.addPlayer = function() {
             const statusEl = document.getElementById("ai-workout-status");
             const askBtn = document.getElementById("ai-workout-ask-btn");
 
-            const checkedAttendance = document.querySelectorAll(".workout-att-chk:checked");
-            const pCount = checkedAttendance.length;
-            if (pCount === 0) {
+            const ctx = getSessionSizingContext();
+            if (ctx.totalPlayers === 0) {
                 alert("Inga spelare är markerade som närvarande i listan!");
                 return;
             }
 
-            const selectedFocuses = Array.from(document.querySelectorAll("#generator .ex-focus-chk:checked")).map(chk => chk.value);
-            if (selectedFocuses.length === 0) {
-                alert("Välj minst ett fokusområde!");
-                return;
-            }
+            const selectedFocuses = Array.from(
+                document.querySelectorAll("#generator .session-focus-chk:checked, #generator .ex-focus-chk:checked")
+            ).map(chk => chk.value);
 
             const duration = parseInt(document.getElementById("gen-duration")?.value || "90", 10);
             const format = document.getElementById("gen-format")?.value || "7v7";
-            const instruction = promptEl?.value || "";
+            const baseInstruction = (promptEl?.value || "").trim();
+            const groupNote = ctx.hasGroups
+                ? `Kopplat till ${ctx.summaryText} (minsta gruppstorlek: ${ctx.minGroupSize} spelare).`
+                : `Utgår från ${ctx.totalPlayers} närvarande spelare.`;
+            const instruction = `${baseInstruction} ${groupNote}`.trim();
+
             const selectedPlayers = getSelectedTrainingPlayers();
             const exercises = getAllExercises();
 
@@ -2968,8 +3067,9 @@ window.addPlayer = function() {
                         mode: "workout_plan",
                         duration,
                         format,
-                        playerCount: pCount,
-                        count: selectedGroupCount || 3,
+                        playerCount: ctx.totalPlayers,
+                        count: ctx.groupCount,
+                        groupPlan: lastTrainingGroupPlan,
                         focuses: selectedFocuses,
                         instruction,
                         currentProposal: aiState.workout_plan?.proposal || null,
@@ -3007,57 +3107,17 @@ window.addPlayer = function() {
             }
         };
 
-                function clearGeneratedGroupsAndWorkoutUI() {
-            if (typeof currentGeneratedGroups !== "undefined") {
-                currentGeneratedGroups = [];
+        window.createLinkedWorkoutSession = async function() {
+            const instruction = (document.getElementById("ai-workout-prompt")?.value || "").trim();
+            const user = firebase.auth()?.currentUser;
+            if (instruction && user && typeof handleWorkoutAIAsk === "function") {
+                await handleWorkoutAIAsk();
+            } else if (typeof generateWorkout === "function") {
+                generateWorkout();
             }
-
-            const groupsResult = document.getElementById("workout-groups-result");
-            const groupsContent = document.getElementById("workout-groups-content");
-            if (groupsContent) {
-                groupsContent.innerHTML = "";
-                groupsContent.classList.remove("hide-stats");
-            }
-            if (groupsResult) {
-                groupsResult.style.display = "none";
-            }
-
-            const workoutResult = document.getElementById("workout-result");
-            const workoutContent = document.getElementById("workout-content");
-            if (workoutContent) {
-                workoutContent.innerHTML = "";
-            }
-            if (workoutResult) {
-                workoutResult.style.display = "none";
-            }
-        }
-
-        window.resetTrainingAI = function() {
-            aiState.training_groups.proposal = null;
-            const statusEl = document.getElementById("ai-training-status");
-            const promptEl = document.getElementById("ai-training-prompt");
-            if (statusEl) statusEl.textContent = "Grupper, pass och AI-bollplank är rensade.";
-            if (promptEl) promptEl.value = "";
-            renderAIProposalIntoWorkoutGroups(null);
-            clearGeneratedGroupsAndWorkoutUI();
         };
 
-        window.resetWorkoutAI = function() {
-            if (aiState.workout_plan) aiState.workout_plan.proposal = null;
-            const statusEl = document.getElementById("ai-workout-status");
-            const promptEl = document.getElementById("ai-workout-prompt");
-            const reasoningEl = document.getElementById("ai-workout-reasoning");
-            const resetBtn = document.getElementById("ai-workout-reset-btn");
-            if (statusEl) statusEl.textContent = "Träningspass, grupper och AI-förslag är rensade.";
-            if (promptEl) promptEl.value = "";
-            if (reasoningEl) {
-                reasoningEl.style.display = "none";
-                reasoningEl.innerHTML = "";
-            }
-            if (resetBtn) resetBtn.style.display = "none";
-            clearGeneratedGroupsAndWorkoutUI();
-        };
-            let savedWorkoutsData = loadLocalJson('if_molndal_saved_workouts_v1', []);
+        let savedWorkoutsData = loadLocalJson('if_molndal_saved_workouts_v1', []);
 
         function getCurrentWorkoutSnapshot() {
             const contentEl = document.getElementById("workout-content");
@@ -3165,7 +3225,10 @@ window.addPlayer = function() {
 
         window.exportWorkoutSnapshot = function() {
             const cardElement = document.getElementById("workout-result");
-            if (!cardElement) return;
+            if (!cardElement || cardElement.style.display === "none") {
+                alert("Skapa ett träningspass först.");
+                return;
+            }
 
             const dateStr = new Date().toISOString().slice(0, 10);
             html2canvas(cardElement, { scale: 2, useCORS: true }).then(canvas => {
@@ -3179,24 +3242,7 @@ window.addPlayer = function() {
                 alert("Kunde inte skapa bilden av träningspasset.");
             });
         };
-                window.generateGroupsAndWorkout = async function() {
-            const checkedCount = document.querySelectorAll(".workout-att-chk:checked").length;
-            if (checkedCount === 0) {
-                alert("Markera minst en närvarande spelare först.");
-                return;
-            }
 
-            if (typeof generateGroupsFromWorkout === "function") {
-                generateGroupsFromWorkout();
-            }
-
-            const aiPrompt = (document.getElementById("ai-workout-prompt")?.value || "").trim();
-            if (aiPrompt && typeof handleWorkoutAIAsk === "function") {
-                await handleWorkoutAIAsk();
-            } else if (typeof generateWorkout === "function") {
-                generateWorkout();
-            }
-        };
         let currentGeneratedGroups = [];
 
         window.sendGroupToMatch = function(groupIndex) {
@@ -3224,7 +3270,7 @@ window.addPlayer = function() {
             saveMatchPlacedSlotsToStorage();
             renderMatchUI();
 
-                        const matchItem = document.querySelector('.nav-item[data-tab="match"]');
+            const matchItem = document.querySelector('.nav-item[data-tab="match"]');
             if (matchItem) switchTab('match', matchItem);
             alert(`Grupp ${groupIndex + 1} har skickats till Lag/Match-fliken (${group.length} spelare utplacerade efter profil/position)!`);
         };
@@ -3261,57 +3307,57 @@ window.addPlayer = function() {
     </header>
 
     <div class="top-page-bar no-print">
-    <div class="top-page-bar-inner">
-        <div class="nav-dropdown-wrapper" id="navDropdownWrapper">
-            
+        <div class="top-page-bar-inner">
+            <div class="nav-dropdown-wrapper" id="navDropdownWrapper">
+                <button
+                    type="button"
+                    id="navDropdownBtn"
+                    class="nav-dropdown-btn"
+                    aria-expanded="false"
+                    aria-haspopup="menu"
+                    onclick="toggleNavDropdown(event)"
+                >
+                    <span id="navCurrentTitle">⏱️ Träning</span>
+                    <span class="nav-chevron">▾</span>
+                </button>
+
+                <div id="navDropdownMenu" class="nav-dropdown-menu" role="menu">
+                    <button type="button" class="nav-item active" data-tab="generator" data-label="⏱️ Träning" onclick="selectNavTab('generator', '⏱️ Träning', this)">
+                        <span>⏱️ Träning</span>
+                    </button>
+                    <button type="button" class="nav-item" data-tab="exercises" data-label="📚 Övningar" onclick="selectNavTab('exercises', '📚 Övningar', this)">
+                        <span>📚 Övningar</span>
+                    </button>
+                    <button type="button" class="nav-item locked-tab" data-tab="match" data-label="⚽ Lag/Match" onclick="selectNavTab('match', '⚽ Lag/Match', this)">
+                        <span>⚽ Lag/Match</span>
+                        <span class="lock-badge">🔒</span>
+                    </button>
+                    <button type="button" class="nav-item locked-tab" data-tab="tactics" data-label="📋 Taktik" onclick="selectNavTab('tactics', '📋 Taktik', this)">
+                        <span>📋 Taktik</span>
+                        <span class="lock-badge">🔒</span>
+                    </button>
+                    <button type="button" class="nav-item locked-tab" data-tab="squad" data-label="👥 Trupp" onclick="selectNavTab('squad', '👥 Trupp', this)">
+                        <span>👥 Trupp</span>
+                        <span class="lock-badge">🔒</span>
+                    </button>
+                    <button id="levels-tab-btn" type="button" class="nav-item locked-tab" data-tab="levels" data-label="📊 Nivåer" onclick="selectNavTab('levels', '📊 Nivåer', this)">
+                        <span>📊 Nivåer</span>
+                        <span class="lock-badge">🔒</span>
+                    </button>
+                </div>
+            </div>
+
             <button
                 type="button"
-                id="navDropdownBtn"
-                class="nav-dropdown-btn"
-                aria-expanded="false"
-                aria-haspopup="menu"
-                onclick="toggleNavDropdown(event)"
+                class="btn"
+                style="width:auto; padding:0.38rem 0.75rem; font-size:0.85rem; background:#f8fafc; color:#1e293b; border:1px solid #cbd5e1;"
+                onclick="switchTab('archive', this)"
+                data-label="🗂️ Träningsarkiv"
             >
-                <span id="navCurrentTitle">⏱️ Träning</span>
-                <span class="nav-chevron">▾</span>
+                🗂️ Träningsarkiv
             </button>
-
-            <div id="navDropdownMenu" class="nav-dropdown-menu" role="menu">
-                <button type="button" class="nav-item active" data-tab="generator" data-label="⏱️ Träning" onclick="selectNavTab('generator', '⏱️ Träning', this)">
-                    <span>⏱️ Träning</span>
-                </button>
-                <button type="button" class="nav-item" data-tab="exercises" data-label="📚 Övningar" onclick="selectNavTab('exercises', '📚 Övningar', this)">
-                    <span>📚 Övningar</span>
-                </button>
-                <button type="button" class="nav-item locked-tab" data-tab="match" data-label="⚽ Lag/Match" onclick="selectNavTab('match', '⚽ Lag/Match', this)">
-                    <span>⚽ Lag/Match</span>
-                    <span class="lock-badge">🔒</span>
-                </button>
-                <button type="button" class="nav-item locked-tab" data-tab="tactics" data-label="📋 Taktik" onclick="selectNavTab('tactics', '📋 Taktik', this)">
-                    <span>📋 Taktik</span>
-                    <span class="lock-badge">🔒</span>
-                </button>
-                <button type="button" class="nav-item locked-tab" data-tab="squad" data-label="👥 Trupp" onclick="selectNavTab('squad', '👥 Trupp', this)">
-                    <span>👥 Trupp</span>
-                    <span class="lock-badge">🔒</span>
-                </button>
-                <button id="levels-tab-btn" type="button" class="nav-item locked-tab" data-tab="levels" data-label="📊 Nivåer" onclick="selectNavTab('levels', '📊 Nivåer', this)">
-                    <span>📊 Nivåer</span>
-                    <span class="lock-badge">🔒</span>
-                </button>
-            </div>
-                    <button
-            type="button"
-            class="btn"
-            style="width:auto; padding:0.38rem 0.75rem; font-size:0.85rem; background:#f8fafc; color:#1e293b; border:1px solid #cbd5e1;"
-            onclick="switchTab('archive', this)"
-            data-label="🗂️ Träningsarkiv"
-        >
-            🗂️ Träningsarkiv
-        </button>
         </div>
     </div>
-</div>
 
     <div class="container">
 
@@ -3327,10 +3373,9 @@ window.addPlayer = function() {
                 
                 <div style="margin-bottom: 1rem;">
                     <button class="btn btn-secondary" style="margin-top:0; width:100%;" onclick="resetWorkoutAttendance()">Återställ (markera alla)</button>
-                    
                 </div>
 
-                <!-- SAMMANSLAGEN GRUPPINDELNING (SNABB + REGLAGE + AI-BOLLPLANK) -->
+                <!-- SAMMANSLAGEN GRUPPINDELNING (EN HUVUDKNAPP + AI-BOLLPLANK) -->
                 <div style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; margin-bottom: 1rem; border: 1px solid #cbd5e1;">
                     <h3 style="margin-bottom: 0.5rem;">👥 Skapa träningsgrupper</h3>
 
@@ -3371,9 +3416,10 @@ window.addPlayer = function() {
                         <button type="button" class="btn group-count-btn" data-count="5" onclick="setGroupCount(5)" style="flex:1; padding: 0.4rem; font-size: 0.8rem;">5</button>
                     </div>
 
-                                            <button type="button" class="btn" style="background:#2e7d32; color:#fff; border:none;" onclick="generateGroupsAndWorkout()">
-                            🚀 Skapa grupper &amp; träningspass
-                        </button>
+                    <button type="button" class="btn" style="background:#2e7d32; color:#fff; border:none;" onclick="createGroupsOnly()">
+                        👥 Skapa grupper
+                    </button>
+
                     <div style="margin-top: 0.9rem; padding-top: 0.85rem; border-top: 1px dashed #cbd5e1;">
                         <label for="ai-training-prompt" style="margin-bottom: 0.3rem;">✨ AI-bollplank (valfri instruktion för att justera eller bolla vidare):</label>
                         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
@@ -3403,71 +3449,78 @@ window.addPlayer = function() {
                         </label>
                     </div>
 
-                    <div id="workout-groups-content" style="background: white; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);">
-                        <!-- Här hamnar de skapade grupperna -->
-                    </div>
+                    <div id="workout-groups-content" style="background: white; padding: 1rem; border-radius: 8px; border: 1px solid var(--border);"></div>
                     <button class="btn btn-success" onclick="exportWorkoutGroupsSnapshot()" style="margin-top: 0.75rem;">📸 Spara / Dela bild på grupper</button>
                 </div>
 
                 <hr style="margin: 1rem 0; border: none; border-top: 1px solid var(--border);">
 
-                <input type="hidden" id="gen-players" value="30">
+                <!-- FÖRENKLAT TRÄNINGSPASS (KOPPLAD TILL GRUPPER & LAG) -->
+                <div style="background: #f8fafc; padding: 0.9rem; border-radius: 10px; border: 1px solid #cbd5e1;">
+                    <h3 style="margin-bottom: 0.5rem;">⚽ Skapa träningspass</h3>
 
-                <label>Passets längd (intervaller om 5 min):</label>
-                <select id="gen-duration">
-                    <option value="60">60 min</option>
-                    <option value="75">75 min</option>
-                    <option value="90" selected>90 min</option>
-                    <option value="105">105 min</option>
-                    <option value="120">120 min</option>
-                </select>
+                    <input type="hidden" id="gen-players" value="30">
 
-                <label>Spelform:</label>
-                <select id="gen-format">
-                    <option value="7v7" selected>7 mot 7</option>
-                    <option value="9v9">9 mot 9</option>
-                    <option value="11v11">11 mot 11</option>
-                </select>
+                    <label for="gen-duration">Passets längd:</label>
+                    <select id="gen-duration">
+                        <option value="60">60 min</option>
+                        <option value="75">75 min</option>
+                        <option value="90" selected>90 min</option>
+                        <option value="105">105 min</option>
+                        <option value="120">120 min</option>
+                    </select>
 
-                <label>Filtrera efter kategori:</label>
-                <div class="focus-options-grid exercise-category-filter-container"></div>
+                    <label for="gen-format">Spelform:</label>
+                    <select id="gen-format">
+                        <option value="7v7" selected>7 mot 7</option>
+                        <option value="9v9">9 mot 9</option>
+                        <option value="11v11">11 mot 11</option>
+                    </select>
 
-                <label>Filtrera efter fokusområden (välj ett eller flera):</label>
-                <div class="focus-options-grid exercise-focus-filter-container"></div>
-
-            </div>
-                            <div style="margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px dashed #cbd5e1;">
-                    <label for="ai-workout-prompt" style="margin-bottom: 0.3rem;">✨ AI-träningspass (valfri instruktion, t.ex. 3 ledare, högt tempo, halv plan):</label>
-                    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-                        <input
-                            type="text"
-                            id="ai-workout-prompt"
-                            placeholder="T.ex. Röd tråd mot 7v7-spel, anpassa efter nivå, inga långa köer..."
-                            style="flex: 1; min-width: 210px; margin-bottom: 0; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #94a3b8;"
-                        />
-                        <button type="button" id="ai-workout-ask-btn" class="btn" onclick="handleWorkoutAIAsk()" style="width: auto; margin-top: 0; padding: 0.55rem 1rem; background: #1e293b; color: #fff; border: none;">
-                            ✨ Skapa pass med AI
-                        </button>
-                        <button type="button" id="ai-workout-reset-btn" class="btn btn-secondary" onclick="resetWorkoutAI()" style="display: none; width: auto; margin-top: 0; padding: 0.55rem 0.85rem;">
-                            Rensa
-                        </button>
+                    <label>Fokusområden (valfritt):</label>
+                    <div class="focus-chip-grid-2col" id="linked-session-focus-grid">
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Avslut"><span>Avslut</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Fasta situationer"><span>Fasta</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Målvakt"><span>Målvakt</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Presspel"><span>Press</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Spelvändningar"><span>Spelvändning</span></label>
+                        <label class="focus-chip-2col"><input type="checkbox" class="session-focus-chk" value="Uppspel &amp; Ytor"><span>Uppspel</span></label>
                     </div>
+
+                    <label for="ai-workout-prompt" style="margin-bottom: 0.3rem;">Valfri instruktion (t.ex. 3 ledare, halv plan):</label>
+                    <input
+                        type="text"
+                        id="ai-workout-prompt"
+                        placeholder="T.ex. Röd tråd mot 7v7, högt tempo, anpassa efter grupper..."
+                        style="margin-bottom: 0.75rem; padding: 0.55rem 0.75rem; border-radius: 6px; border: 1px solid #94a3b8;"
+                    />
+
+                    <button type="button" id="ai-workout-ask-btn" class="btn" onclick="createLinkedWorkoutSession()" style="background:#1e293b; color:#fff; border:none;">
+                        ⚽ Skapa träningspass
+                    </button>
+
+                    <button type="button" id="ai-workout-reset-btn" class="btn btn-secondary" onclick="resetWorkoutAI()" style="display: none;">
+                        Rensa pass
+                    </button>
+
                     <div id="ai-workout-status" style="margin-top: 0.45rem; font-size: 0.85rem; color: #334155;"></div>
                     <div id="ai-workout-reasoning" style="display: none; margin-top: 0.5rem; padding: 0.65rem 0.8rem; border-radius: 8px; background: #eef2ff; color: #1e293b; font-size: 0.88rem;"></div>
+
+                    <div class="session-actions-row">
+                        <button type="button" class="btn" style="margin-top:0; padding:0.5rem 0.7rem; font-size:0.85rem; background:#0f766e; color:#fff; border:none;" onclick="saveWorkoutWithDate()">
+                            🗓️ Spara pass
+                        </button>
+                        <button type="button" class="btn" style="margin-top:0; padding:0.5rem 0.7rem; font-size:0.85rem; background:#2e7d32; color:#fff; border:none;" onclick="exportWorkoutSnapshot()">
+                            📸 Dela bild
+                        </button>
+                    </div>
                 </div>
+            </div>
             
             <div id="workout-result" class="card" style="display:none;">
                 <h2>Dagens Pass</h2>
                 <div id="workout-content"></div>
             </div>
-                                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.85rem; padding-top:0.75rem; border-top:1px solid #e2e8f0;">
-                        <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.45rem 0.85rem; background:#0f766e; color:#fff; border:none;" onclick="saveWorkoutWithDate()">
-                            🗓️ Spara pass med datum
-                        </button>
-                        <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.45rem 0.85rem; background:#1e293b; color:#fff; border:none;" onclick="exportWorkoutSnapshot()">
-                            📸 Spara / Dela bild på passet
-                        </button>
-                    </div>
         </div>
 
         <!-- TAB 2: NIVÅMATRIS -->
@@ -3526,31 +3579,30 @@ window.addPlayer = function() {
                 </div>
 
                 <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; padding:0.65rem 0.8rem; margin-bottom:0.85rem; font-size:0.82rem; color:#334155;">
-    <strong>Vad betyder Viktat betyg?</strong> Det är ett sammanvägt index på skalan <strong>1.0–5.0</strong> som prioriterar det som väger tyngst i 7-mannafotboll:
-    <strong>Teknik (35 %)</strong> + <strong>Taktik / spelförståelse (35 %)</strong> + <strong>Fysik / speltempo (20 %)</strong> + <strong>Mentalitet (10 %)</strong>.
-    Det gör att lag- och gruppfördelningen kan styras efter spelbarhet och balans utan att enskilda topp- eller bottenpoäng i en enskild egenskap slår igenom för hårt. Borttagning av spelare görs under fliken <strong>Trupp</strong>.
-</div>
+                    <strong>Vad betyder Viktat betyg?</strong> Det är ett sammanvägt index på skalan <strong>1.0–5.0</strong> som prioriterar det som väger tyngst i 7-mannafotboll:
+                    <strong>Teknik (35 %)</strong> + <strong>Taktik / spelförståelse (35 %)</strong> + <strong>Fysik / speltempo (20 %)</strong> + <strong>Mentalitet (10 %)</strong>.
+                    Det gör att lag- och gruppfördelningen kan styras efter spelbarhet och balans utan att enskilda topp- eller bottenpoäng i en enskild egenskap slår igenom för hårt. Borttagning av spelare görs under fliken <strong>Trupp</strong>.
+                </div>
 
-<div class="matrix-container">
-    <table class="matrix-table">
-        <thead>
-            <tr>
-                <th style="text-align:left;" onclick="sortMatrix('name')">Namn ↕</th>
-                <th onclick="sortMatrix('tact')">Taktik ↕</th>
-                <th onclick="sortMatrix('tech')">Teknik ↕</th>
-                <th onclick="sortMatrix('ment')">Mentalitet ↕</th>
-                <th onclick="sortMatrix('phys')">Fysik ↕</th>
-                <th onclick="sortMatrix('avg')">Snitt ↕</th>
-                <th onclick="sortMatrix('weighted')">Viktat ↕</th>
-            </tr>
-        </thead>
-        <tbody id="matrix-tbody"></tbody>
-    </table>
-</div>
+                <div class="matrix-container">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left;" onclick="sortMatrix('name')">Namn ↕</th>
+                                <th onclick="sortMatrix('tact')">Taktik ↕</th>
+                                <th onclick="sortMatrix('tech')">Teknik ↕</th>
+                                <th onclick="sortMatrix('ment')">Mentalitet ↕</th>
+                                <th onclick="sortMatrix('phys')">Fysik ↕</th>
+                                <th onclick="sortMatrix('avg')">Snitt ↕</th>
+                                <th onclick="sortMatrix('weighted')">Viktat ↕</th>
+                            </tr>
+                        </thead>
+                        <tbody id="matrix-tbody"></tbody>
+                    </table>
+                </div>
             </div>
         </div>
 
-        
         <!-- TAB 3: TAKTIKTAVLA -->
         <div id="tactics" class="tab-content">
             <div class="card">
@@ -3739,7 +3791,7 @@ window.addPlayer = function() {
             <button class="btn btn-success no-print" onclick="exportMatchSnapshot()" style="margin-top: 0.5rem;">📸 Spara / Dela bild på matchlag</button>
         </div>
 
-                <!-- TAB 5: TRUPP -->
+        <!-- TAB 5: TRUPP -->
         <div id="squad" class="tab-content">
             <div class="card">
                 <h2>Trupphantering <span id="squad-player-count" style="font-size: 0.8rem; font-weight: normal; color: #6c757d; margin-left: 0.5rem;"></span></h2>
@@ -3872,38 +3924,40 @@ window.addPlayer = function() {
             </div>
         </div>
 
-    </div>
-            <div id="archive" class="tab-content">
-                <div class="card">
-                    <h2>🗂️ Träningsarkiv</h2>
-                    <p style="font-size:0.85rem; color:#6c757d; margin-top:0;">
-                        Här hittar du sparade träningspass sorterade med datum. Filtrera på datum eller sökord och öppna ett pass för att återanvända eller exportera som bild.
-                    </p>
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
-                        <input
-                            type="date"
-                            id="archive-date-filter"
-                            onchange="renderSavedWorkoutsList()"
-                            style="width:auto; margin-bottom:0; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #94a3b8;"
-                        />
-                        <input
-                            type="text"
-                            id="archive-search"
-                            oninput="renderSavedWorkoutsList()"
-                            placeholder="Sök på t.ex. 7v7, 90 min, presspel..."
-                            style="flex:1; min-width:190px; margin-bottom:0; padding:0.45rem 0.7rem; border-radius:6px; border:1px solid #94a3b8;"
-                        />
-                        <button
-                            type="button"
-                            class="btn btn-secondary"
-                            style="width:auto; margin-top:0; padding:0.45rem 0.75rem;"
-                            onclick="document.getElementById('archive-date-filter').value=''; document.getElementById('archive-search').value=''; renderSavedWorkoutsList();"
-                        >
-                            Rensa filter
-                        </button>
-                    </div>
-                    <div id="archive-workouts-list"></div>
+        <!-- TAB 7: TRÄNINGSARKIV -->
+        <div id="archive" class="tab-content">
+            <div class="card">
+                <h2>🗂️ Träningsarkiv</h2>
+                <p style="font-size:0.85rem; color:#6c757d; margin-top:0;">
+                    Här hittar du sparade träningspass sorterade med datum. Filtrera på datum eller sökord och öppna ett pass för att återanvända eller exportera som bild.
+                </p>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+                    <input
+                        type="date"
+                        id="archive-date-filter"
+                        onchange="renderSavedWorkoutsList()"
+                        style="width:auto; margin-bottom:0; padding:0.45rem 0.65rem; border-radius:6px; border:1px solid #94a3b8;"
+                    />
+                    <input
+                        type="text"
+                        id="archive-search"
+                        oninput="renderSavedWorkoutsList()"
+                        placeholder="Sök på t.ex. 7v7, 90 min, presspel..."
+                        style="flex:1; min-width:190px; margin-bottom:0; padding:0.45rem 0.7rem; border-radius:6px; border:1px solid #94a3b8;"
+                    />
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        style="width:auto; margin-top:0; padding:0.45rem 0.75rem;"
+                        onclick="document.getElementById('archive-date-filter').value=''; document.getElementById('archive-search').value=''; renderSavedWorkoutsList();"
+                    >
+                        Rensa filter
+                    </button>
                 </div>
+                <div id="archive-workouts-list"></div>
             </div>
+        </div>
+
+    </div>
 </body>
 </html>
