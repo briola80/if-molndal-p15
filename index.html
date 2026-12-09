@@ -1001,7 +1001,7 @@
         let cloudUnsubscribe = null;
         let isSavingToCloud = false;
         
-        function getAllExercises() {
+                function getAllExercises() {
             const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
             return [...mainExercises, ...customExercisesData].map(ex => ({
                 ...ex,
@@ -1011,7 +1011,14 @@
                 focus: ex.focus || ex.category || "",
                 category: ex.category || "Teknik",
                 time: ex.time || 15,
-                format: ex.format || ""
+                format: ex.format || "",
+                imageUrl: ex.imageUrl || ex.image || "",
+                setup: ex.setup || "",
+                coachingPoints: Array.isArray(ex.coachingPoints)
+                    ? ex.coachingPoints
+                    : (typeof ex.coachingPoints === "string" && ex.coachingPoints.trim()
+                        ? ex.coachingPoints.split("|").map(s => s.trim()).filter(Boolean)
+                        : [])
             }));
         }
 
