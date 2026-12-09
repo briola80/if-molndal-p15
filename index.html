@@ -1349,7 +1349,20 @@
                 if (data.savedTeamsData && typeof data.savedTeamsData === 'object') savedTeamsData = data.savedTeamsData;
                 if (data.savedMatchTeamsData && typeof data.savedMatchTeamsData === 'object') savedMatchTeamsData = data.savedMatchTeamsData;
                 if (Array.isArray(data.customExercisesData)) customExercisesData = data.customExercisesData;
-                if (Array.isArray(data.savedWorkoutsData)) savedWorkoutsData = data.savedWorkoutsData;
+
+                const cloudWorkouts = Array.isArray(data.savedWorkoutsData) ? data.savedWorkoutsData : [];
+                const localWorkouts = Array.isArray(savedWorkoutsData) ? savedWorkoutsData : [];
+                const mergedMap = new Map();
+                [...cloudWorkouts, ...localWorkouts].forEach(w => {
+                    if (w && w.id) mergedMap.set(w.id, w);
+                });
+                savedWorkoutsData = Array.from(mergedMap.values()).sort((a, b) =>
+                    String(b.date || "").localeCompare(String(a.date || ""))
+                );
+
+                if (localWorkouts.length > cloudWorkouts.length) {
+                    syncAllToCloud();
+                }
 
                 writeLocalCache();
                 renderPlayerRows();
@@ -3182,7 +3195,7 @@
             }).join("");
         };
 
-        window.saveWorkoutWithDate = function() {
+       window.saveWorkoutWithDate = function() {
             const snap = getCurrentWorkoutSnapshot();
             if (!snap) {
                 alert("Skapa eller generera ett träningspass först.");
@@ -3197,6 +3210,11 @@
                 id: "workout_" + Date.now(),
                 date: chosenDate.trim()
             });
+
+            syncAllToCloud();
+            renderSavedWorkoutsList();
+            alert(`Träningspasset sparat i Träningsarkiv under ${chosenDate.trim()}.`);
+        };
 
             localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
             renderSavedWorkoutsList();
@@ -3231,7 +3249,7 @@
         window.deleteSavedWorkout = function(index) {
             if (!confirm("Ta bort detta sparade träningspass?")) return;
             savedWorkoutsData.splice(index, 1);
-            localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
+            syncAllToCloud();
             renderSavedWorkoutsList();
         };
 
