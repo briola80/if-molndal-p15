@@ -4128,6 +4128,131 @@
                 modal.style.display = "none";
             }
         }
+        let activeGroupPlayerSelection = null;
+
+        function closeGroupPlayerPopover() {
+            const popover = document.getElementById("group-player-popover");
+            if (popover) {
+                popover.classList.remove("open");
+                popover.setAttribute("aria-hidden", "true");
+            }
+            activeGroupPlayerSelection = null;
+        }
+
+        function recalcGroupMetrics(group) {
+            if (!group || !Array.isArray(group.players)) return;
+            group.count = group.players.length;
+            if (group.count === 0) {
+                group.avgSkill = 0;
+                group.avgScore = 0;
+                return;
+            }
+            const totalSkill = group.players.reduce((sum, p) => sum + (Number(p.skill) || 0), 0);
+            const totalScore = group.players.reduce((sum, p) => sum + (Number(p.score) || 0), 0);
+            group.avgSkill = Number((totalSkill / group.count).toFixed(2));
+            group.avgScore = Number((totalScore / group.count).toFixed(2));
+        }
+
+        function rerenderGeneratedGroupsFromState() {
+            if (!Array.isArray(currentGeneratedGroups) || typeof renderTrainingGroups !== "function") return;
+            currentGeneratedGroups.forEach(recalcGroupMetrics);
+            const totalPlayers = currentGeneratedGroups.reduce((sum, g) => sum + (g.players ? g.players.length : 0), 0);
+            const avgWeighted = totalPlayers > 0
+                ? Math.round(
+                    currentGeneratedGroups.reduce((sum, g) => sum + ((g.avgScore || 0) / 5) * 100 * (g.players ? g.players.length : 0), 0) / totalPlayers
+                )
+                : 0;
+            renderTrainingGroups(currentGeneratedGroups, "Skapade grupper", totalPlayers, avgWeighted);
+        }
+
+        window.openGroupPlayerMenu = function(event, groupIdx, playerIdx) {
+            if (event) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            if (!Array.isArray(currentGeneratedGroups)) return;
+            const group = currentGeneratedGroups[groupIdx];
+            if (!group || !Array.isArray(group.players)) return;
+            const player = group.players[playerIdx];
+            if (!player) return;
+
+            const popover = document.getElementById("group-player-popover");
+            const titleEl = document.getElementById("group-player-popover-title");
+            const movesEl = document.getElementById("group-player-popover-moves");
+            const removeBtn = document.getElementById("group-player-remove-btn");
+            if (!popover || !titleEl || !movesEl || !removeBtn) return;
+
+            activeGroupPlayerSelection = { groupIdx, playerIdx };
+            titleEl.textContent = `${player.name} (${group.name || "Grupp " + (groupIdx + 1)})`;
+
+            movesEl.innerHTML = currentGeneratedGroups
+                .map((targetGroup, targetIdx) => {
+                    if (targetIdx === groupIdx) return "";
+                    const targetName = targetGroup.name || `Grupp ${targetIdx + 1}`;
+                    return `<button type="button" class="group-player-action-btn" onclick="moveGroupPlayerTo(${targetIdx})">Flytta till ${targetName}</button>`;
+                })
+                .join("");
+
+            removeBtn.onclick = function() {
+                removeGroupPlayer();
+            };
+
+            const rect = event.currentTarget.getBoundingClientRect();
+            const popoverWidth = 210;
+            const popoverHeight = 170;
+            const left = Math.min(window.innerWidth - popoverWidth - 12, Math.max(12, rect.left));
+            const top = Math.min(window.innerHeight - popoverHeight - 12, Math.max(12, rect.bottom + 6));
+
+            popover.style.left = `${left}px`;
+            popover.style.top = `${top}px`;
+            popover.classList.add("open");
+            popover.setAttribute("aria-hidden", "false");
+        };
+
+        window.moveGroupPlayerTo = function(targetGroupIdx) {
+            if (!activeGroupPlayerSelection || !Array.isArray(currentGeneratedGroups)) return;
+            const { groupIdx, playerIdx } = activeGroupPlayerSelection;
+            if (groupIdx === targetGroupIdx) {
+                closeGroupPlayerPopover();
+                return;
+            }
+            const sourceGroup = currentGeneratedGroups[groupIdx];
+            const targetGroup = currentGeneratedGroups[targetGroupIdx];
+            if (!sourceGroup || !targetGroup) return;
+
+            const [movedPlayer] = sourceGroup.players.splice(playerIdx, 1);
+            if (!movedPlayer) return;
+
+            targetGroup.players.push(movedPlayer);
+            closeGroupPlayerPopover();
+            rerenderGeneratedGroupsFromState();
+        };
+
+        window.removeGroupPlayer = function() {
+            if (!activeGroupPlayerSelection || !Array.isArray(currentGeneratedGroups)) return;
+            const { groupIdx, playerIdx } = activeGroupPlayerSelection;
+            const group = currentGeneratedGroups[groupIdx];
+            if (!group || !Array.isArray(group.players)) return;
+
+            group.players.splice(playerIdx, 1);
+            closeGroupPlayerPopover();
+            rerenderGeneratedGroupsFromState();
+        };
+
+        document.addEventListener("click", function(event) {
+            const popover = document.getElementById("group-player-popover");
+            if (!popover || !popover.classList.contains("open")) return;
+            if (!popover.contains(event.target) && !event.target.closest(".group-player-btn")) {
+                closeGroupPlayerPopover();
+            }
+        });
     </script>
+    <div id="group-player-popover" class="group-player-popover" role="menu" aria-hidden="true">
+        <div id="group-player-popover-title" class="group-player-popover-title">Spelare</div>
+        <div id="group-player-popover-moves"></div>
+        <button type="button" id="group-player-remove-btn" class="group-player-action-btn danger">
+            Ta bort från grupp
+        </button>
+    </div>
 </body>
 </html>
