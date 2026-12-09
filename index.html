@@ -1910,13 +1910,55 @@ window.switchTab = function(tabId, btn) {
             }
         };
 
+                function clearGeneratedGroupsAndWorkoutUI() {
+            if (typeof currentGeneratedGroups !== "undefined") {
+                currentGeneratedGroups = [];
+            }
+
+            const groupsResult = document.getElementById("workout-groups-result");
+            const groupsContent = document.getElementById("workout-groups-content");
+            if (groupsContent) {
+                groupsContent.innerHTML = "";
+                groupsContent.classList.remove("hide-stats");
+            }
+            if (groupsResult) {
+                groupsResult.style.display = "none";
+            }
+
+            const workoutResult = document.getElementById("workout-result");
+            const workoutContent = document.getElementById("workout-content");
+            if (workoutContent) {
+                workoutContent.innerHTML = "";
+            }
+            if (workoutResult) {
+                workoutResult.style.display = "none";
+            }
+        }
+
         window.resetTrainingAI = function() {
             aiState.training_groups.proposal = null;
-            const statusEl = document.getElementById('ai-training-status');
-            const promptEl = document.getElementById('ai-training-prompt');
-            if (statusEl) statusEl.textContent = "Bollplanket är rensat. Nästa fråga startar från ett nytt förslag.";
+            const statusEl = document.getElementById("ai-training-status");
+            const promptEl = document.getElementById("ai-training-prompt");
+            if (statusEl) statusEl.textContent = "Grupper, pass och AI-bollplank är rensade.";
             if (promptEl) promptEl.value = "";
             renderAIProposalIntoWorkoutGroups(null);
+            clearGeneratedGroupsAndWorkoutUI();
+        };
+
+        window.resetWorkoutAI = function() {
+            if (aiState.workout_plan) aiState.workout_plan.proposal = null;
+            const statusEl = document.getElementById("ai-workout-status");
+            const promptEl = document.getElementById("ai-workout-prompt");
+            const reasoningEl = document.getElementById("ai-workout-reasoning");
+            const resetBtn = document.getElementById("ai-workout-reset-btn");
+            if (statusEl) statusEl.textContent = "Träningspass, grupper och AI-förslag är rensade.";
+            if (promptEl) promptEl.value = "";
+            if (reasoningEl) {
+                reasoningEl.style.display = "none";
+                reasoningEl.innerHTML = "";
+            }
+            if (resetBtn) resetBtn.style.display = "none";
+            clearGeneratedGroupsAndWorkoutUI();
         };
 
         window.saveCustomExercise = function() {
@@ -2965,16 +3007,55 @@ window.addPlayer = function() {
             }
         };
 
+                function clearGeneratedGroupsAndWorkoutUI() {
+            if (typeof currentGeneratedGroups !== "undefined") {
+                currentGeneratedGroups = [];
+            }
+
+            const groupsResult = document.getElementById("workout-groups-result");
+            const groupsContent = document.getElementById("workout-groups-content");
+            if (groupsContent) {
+                groupsContent.innerHTML = "";
+                groupsContent.classList.remove("hide-stats");
+            }
+            if (groupsResult) {
+                groupsResult.style.display = "none";
+            }
+
+            const workoutResult = document.getElementById("workout-result");
+            const workoutContent = document.getElementById("workout-content");
+            if (workoutContent) {
+                workoutContent.innerHTML = "";
+            }
+            if (workoutResult) {
+                workoutResult.style.display = "none";
+            }
+        }
+
+        window.resetTrainingAI = function() {
+            aiState.training_groups.proposal = null;
+            const statusEl = document.getElementById("ai-training-status");
+            const promptEl = document.getElementById("ai-training-prompt");
+            if (statusEl) statusEl.textContent = "Grupper, pass och AI-bollplank är rensade.";
+            if (promptEl) promptEl.value = "";
+            renderAIProposalIntoWorkoutGroups(null);
+            clearGeneratedGroupsAndWorkoutUI();
+        };
+
         window.resetWorkoutAI = function() {
             if (aiState.workout_plan) aiState.workout_plan.proposal = null;
             const statusEl = document.getElementById("ai-workout-status");
             const promptEl = document.getElementById("ai-workout-prompt");
             const reasoningEl = document.getElementById("ai-workout-reasoning");
             const resetBtn = document.getElementById("ai-workout-reset-btn");
-            if (statusEl) statusEl.textContent = "AI-passet är rensat.";
+            if (statusEl) statusEl.textContent = "Träningspass, grupper och AI-förslag är rensade.";
             if (promptEl) promptEl.value = "";
-            if (reasoningEl) { reasoningEl.style.display = "none"; reasoningEl.innerHTML = ""; }
+            if (reasoningEl) {
+                reasoningEl.style.display = "none";
+                reasoningEl.innerHTML = "";
+            }
             if (resetBtn) resetBtn.style.display = "none";
+            clearGeneratedGroupsAndWorkoutUI();
         };
             let savedWorkoutsData = loadLocalJson('if_molndal_saved_workouts_v1', []);
 
