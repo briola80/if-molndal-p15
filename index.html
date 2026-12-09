@@ -369,6 +369,44 @@
             }
         };
 
+        function renderGeneratedGroupsList(groups, headerText) {
+            const contentDiv = document.getElementById('workout-groups-content');
+            const resultDiv = document.getElementById('workout-groups-result');
+            if (!contentDiv || !resultDiv) return;
+
+            const showStats = document.getElementById('include-group-stats') ? document.getElementById('include-group-stats').checked : true;
+            const criterion = selectedWorkoutCriterion;
+            const totalPlayers = (groups || []).reduce((sum, g) => sum + (Array.isArray(g) ? g.length : 0), 0);
+
+            let html = `<h4>${headerText || `Skapade grupper (${totalPlayers} spelare)`}:</h4><hr style="margin:0.3rem 0">`;
+            html += `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">`;
+
+            (groups || []).forEach((g, idx) => {
+                if (!Array.isArray(g) || g.length === 0) return;
+                const avg = (g.reduce((s, p) => s + parseFloat(getPlayerLevel(p)), 0) / g.length).toFixed(1);
+                const critAvg = (g.reduce((s, p) => s + getCriterionValue(p, criterion), 0) / g.length).toFixed(1);
+                html += `
+                    <div class="group-card" style="margin-top: 0; margin-bottom: 0;">
+                        <h5 style="margin-bottom: 0.2rem; display: flex; justify-content: space-between; align-items: center;">
+                            <span>Grupp ${idx + 1} <span class="stats-span">(${g.length} st, Snitt: ${avg} · ${criterion === 'weighted' ? 'Vikt' : criterion.slice(0,4)}: ${critAvg})</span></span>
+                            <button class="btn btn-secondary no-print" style="margin-top:0; width:auto; padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="sendGroupToMatch(${idx})">Skicka ➔</button>
+                        </h5>
+                        <ol style="padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 0;">
+                            ${g.map((p, pIdx) => `<li><button type="button" class="group-player-btn" onclick="openGroupPlayerMenu(event, ${idx}, ${pIdx})">${p.name}</button></li>`).join('')}
+                        </ol>
+                    </div>`;
+            });
+
+            html += `</div>`;
+            contentDiv.innerHTML = html;
+            if (!showStats) {
+                contentDiv.classList.add('hide-stats');
+            } else {
+                contentDiv.classList.remove('hide-stats');
+            }
+            resultDiv.style.display = 'block';
+        }
+
         window.generateGroupsFromWorkout = function() {
             const checkedBoxes = document.querySelectorAll('.workout-att-chk:checked');
             const presentPlayerIds = Array.from(checkedBoxes).map(chk => parseInt(chk.getAttribute('data-player-id')));
@@ -399,39 +437,9 @@
             currentGeneratedGroups = groups;
             setLastTrainingGroupPlan(groups, "local", "");
 
-            const showStats = document.getElementById('include-group-stats') ? document.getElementById('include-group-stats').checked : true;
             const critName = criterionLabels[criterion] || 'Viktat helhetsindex';
-
-            let html = `<h4>Skapade grupper (${presentPlayers.length} spelare · ${mode === 'balanced' ? 'Blandade' : 'Samma nivå'} · ${critName} ${strength}%):</h4><hr style="margin:0.3rem 0">`;
-            
-            html += `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">`;
-
-            groups.forEach((g, idx) => {
-                if(g.length === 0) return;
-                let avg = (g.reduce((s, p) => s + p.level, 0) / g.length).toFixed(1);
-                let critAvg = (g.reduce((s, p) => s + getCriterionValue(p, criterion), 0) / g.length).toFixed(1);
-                html += `
-                    <div class="group-card" style="margin-top: 0; margin-bottom: 0;">
-                        <h5 style="margin-bottom: 0.2rem; display: flex; justify-content: space-between; align-items: center;">
-                            <span>Grupp ${idx + 1} <span class="stats-span">(${g.length} st, Snitt: ${avg} · ${criterion === 'weighted' ? 'Vikt' : criterion.slice(0,4)}: ${critAvg})</span></span>
-                            <button class="btn btn-secondary no-print" style="margin-top:0; width:auto; padding:0.2rem 0.5rem; font-size:0.75rem;" onclick="sendGroupToMatch(${idx})">Skicka ➔</button>
-                        </h5>
-                        <ol style="padding-left: 1.2rem; font-size: 0.85rem; margin-bottom: 0;">
-                            ${g.map(p => `<li>${p.name}</li>`).join('')}
-                        </ol>
-                    </div>`;
-            });
-
-            html += `</div>`;
-
-            const contentDiv = document.getElementById('workout-groups-content');
-            contentDiv.innerHTML = html;
-            if (!showStats) {
-                contentDiv.classList.add('hide-stats');
-            } else {
-                contentDiv.classList.remove('hide-stats');
-            }
-            document.getElementById('workout-groups-result').style.display = 'block';
+            const headerText = `Skapade grupper (${presentPlayers.length} spelare · ${mode === 'balanced' ? 'Blandade' : 'Samma nivå'} · ${critName} ${strength}%)`;
+            renderGeneratedGroupsList(groups, headerText);
         };
     </script>
     
@@ -798,6 +806,7 @@
     .group-card ul { padding-left: 1.2rem; font-size: 0.9rem; }
     .group-card li { margin-bottom: 0.2rem; }
     .group-player-btn {
+        display: inline-block;
         background: none;
         border: none;
         padding: 0.12rem 0.28rem;
@@ -1073,7 +1082,7 @@
         let cloudUnsubscribe = null;
         let isSavingToCloud = false;
         
-                function getAllExercises() {
+        function getAllExercises() {
             const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
             return [...mainExercises, ...customExercisesData].map(ex => ({
                 ...ex,
@@ -1093,6 +1102,7 @@
                         : [])
             }));
         }
+
         function renderExercises() {
             const list = document.getElementById('exercise-list');
             const counter = document.getElementById('exercise-counter');
@@ -2079,7 +2089,7 @@
             const cardsHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.5rem; margin-top: 0.5rem;">` + finalGroups.map((grp, gIdx) => {
                 if (!grp.players || grp.players.length === 0) return "";
                 const avgText = grp.avgLevel ? ` (Snitt: ${Number(grp.avgLevel).toFixed(1)})` : "";
-                const listHtml = grp.players.map((p, pIdx) => `<li>${pIdx + 1}. ${p.name}</li>`).join("");
+                const listHtml = grp.players.map((p, pIdx) => `<li><button type="button" class="group-player-btn" onclick="openGroupPlayerMenu(event, ${gIdx}, ${pIdx})">${p.name}</button></li>`).join("");
 
                 return `
                     <div class="group-card" style="margin-top: 0; margin-bottom: 0;">
@@ -4128,6 +4138,7 @@
                 modal.style.display = "none";
             }
         }
+
         let activeGroupPlayerSelection = null;
 
         function closeGroupPlayerPopover() {
@@ -4139,30 +4150,18 @@
             activeGroupPlayerSelection = null;
         }
 
-        function recalcGroupMetrics(group) {
-            if (!group || !Array.isArray(group.players)) return;
-            group.count = group.players.length;
-            if (group.count === 0) {
-                group.avgSkill = 0;
-                group.avgScore = 0;
-                return;
-            }
-            const totalSkill = group.players.reduce((sum, p) => sum + (Number(p.skill) || 0), 0);
-            const totalScore = group.players.reduce((sum, p) => sum + (Number(p.score) || 0), 0);
-            group.avgSkill = Number((totalSkill / group.count).toFixed(2));
-            group.avgScore = Number((totalScore / group.count).toFixed(2));
-        }
-
         function rerenderGeneratedGroupsFromState() {
-            if (!Array.isArray(currentGeneratedGroups) || typeof renderTrainingGroups !== "function") return;
-            currentGeneratedGroups.forEach(recalcGroupMetrics);
-            const totalPlayers = currentGeneratedGroups.reduce((sum, g) => sum + (g.players ? g.players.length : 0), 0);
-            const avgWeighted = totalPlayers > 0
-                ? Math.round(
-                    currentGeneratedGroups.reduce((sum, g) => sum + ((g.avgScore || 0) / 5) * 100 * (g.players ? g.players.length : 0), 0) / totalPlayers
-                )
-                : 0;
-            renderTrainingGroups(currentGeneratedGroups, "Skapade grupper", totalPlayers, avgWeighted);
+            if (!Array.isArray(currentGeneratedGroups)) return;
+            const filteredGroups = currentGeneratedGroups.filter(g => Array.isArray(g) && g.length > 0);
+            currentGeneratedGroups = filteredGroups;
+            const totalPlayers = filteredGroups.reduce((sum, g) => sum + g.length, 0);
+            const mode = selectedWorkoutMode;
+            const criterion = selectedWorkoutCriterion;
+            const strength = selectedWorkoutStrength;
+            const critName = criterionLabels[criterion] || 'Viktat helhetsindex';
+            const headerText = `Skapade grupper (${totalPlayers} spelare · ${mode === 'balanced' ? 'Blandade' : 'Samma nivå'} · ${critName} ${strength}%)`;
+            renderGeneratedGroupsList(filteredGroups, headerText);
+            setLastTrainingGroupPlan(filteredGroups, lastTrainingGroupPlan?.source || "local", lastTrainingGroupPlan?.reasoning || "");
         }
 
         window.openGroupPlayerMenu = function(event, groupIdx, playerIdx) {
@@ -4183,13 +4182,12 @@
             if (!popover || !titleEl || !movesEl || !removeBtn) return;
 
             activeGroupPlayerSelection = { groupIdx, playerIdx };
-            titleEl.textContent = `${player.name} (${group.name || "Grupp " + (groupIdx + 1)})`;
+            titleEl.textContent = `${player.name} (Grupp ${groupIdx + 1})`;
 
             movesEl.innerHTML = currentGeneratedGroups
                 .map((targetGroup, targetIdx) => {
                     if (targetIdx === groupIdx) return "";
-                    const targetName = targetGroup.name || `Grupp ${targetIdx + 1}`;
-                    return `<button type="button" class="group-player-action-btn" onclick="moveGroupPlayerTo(${targetIdx})">Flytta till ${targetName}</button>`;
+                    return `<button type="button" class="group-player-action-btn" onclick="moveGroupPlayerTo(${targetIdx})">Flytta till Grupp ${targetIdx + 1}</button>`;
                 })
                 .join("");
 
