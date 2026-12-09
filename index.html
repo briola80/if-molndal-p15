@@ -1293,7 +1293,7 @@
             renderSavedWorkoutsList();
         }
 
-        function writeLocalCache() {
+       function writeLocalCache() {
             localStorage.setItem('if_molndal_players_v7', JSON.stringify(playersData));
             localStorage.setItem('if_molndal_placed_slots_v1', JSON.stringify(placedSlots));
             localStorage.setItem('if_molndal_match_placed_slots_v1', JSON.stringify(matchPlacedSlots));
@@ -1301,6 +1301,7 @@
             localStorage.setItem('if_molndal_saved_teams', JSON.stringify(savedTeamsData));
             localStorage.setItem('if_molndal_saved_match_teams', JSON.stringify(savedMatchTeamsData));
             localStorage.setItem('if_molndal_custom_exercises_v1', JSON.stringify(customExercisesData));
+            localStorage.setItem('if_molndal_saved_workouts_v1', JSON.stringify(savedWorkoutsData));
         }
 
         function syncAllToCloud() {
@@ -1317,6 +1318,7 @@
                 savedTeamsData: savedTeamsData,
                 savedMatchTeamsData: savedMatchTeamsData,
                 customExercisesData: customExercisesData,
+                savedWorkoutsData: savedWorkoutsData,
                 updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
                 updatedBy: user.email || 'okänd'
             }, { merge: true })
@@ -1347,6 +1349,7 @@
                 if (data.savedTeamsData && typeof data.savedTeamsData === 'object') savedTeamsData = data.savedTeamsData;
                 if (data.savedMatchTeamsData && typeof data.savedMatchTeamsData === 'object') savedMatchTeamsData = data.savedMatchTeamsData;
                 if (Array.isArray(data.customExercisesData)) customExercisesData = data.customExercisesData;
+                if (Array.isArray(data.savedWorkoutsData)) savedWorkoutsData = data.savedWorkoutsData;
 
                 writeLocalCache();
                 renderPlayerRows();
@@ -1357,6 +1360,7 @@
                 updateMatchSavedTeamsDropdown();
                 renderWorkoutAttendance();
                 renderExerciseFilters();
+                renderSavedWorkoutsList();
             }, (err) => {
                 console.warn("Realtidssynk pausad/fel:", err);
             });
