@@ -21,21 +21,7 @@
 <link rel="stylesheet" href="styles.css">
 <script src="auth-admin.js"></script>
 
-    <!-- Öppnar formulär ny övning (toggle) -->
-    <script>
-        function toggleAddExerciseForm() {
-            const formContainer = document.getElementById('add-exercise-form-container');
-            const icon = document.getElementById('toggle-icon');
-    
-            if (formContainer.style.display === 'none') {
-                formContainer.style.display = 'block';
-                icon.textContent = '▲';
-            } else {
-                formContainer.style.display = 'none';
-                icon.textContent = '▼';
-            }
-        }
-    </script>
+    <script src="exercise-form.js"></script>
 
     <!-- Körs för närvaro, kriteriereglage och gruppgenerering -->
     <script>
