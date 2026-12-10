@@ -16,21 +16,10 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 
-    <!-- 1. Ladda externa övningar först -->
     <!-- 1. Ladda externa övningar -->
 <script src="exercises.js"></script>
 <link rel="stylesheet" href="styles.css">
-    <script>
-    const adminEmails = [
-        "briola1980@gmail.com",
-        "Christoffer.soderlundy@gmail.com"
-    ];
-
-    function checkIfAdmin(user) {
-        if (!user || !user.email) return false;
-        return adminEmails.includes(user.email.toLowerCase().trim());
-    }
-    </script>
+<script src="auth-admin.js"></script>
 
     <!-- Öppnar formulär ny övning (toggle) -->
     <script>
