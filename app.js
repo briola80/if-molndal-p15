@@ -2244,6 +2244,31 @@ function getCurrentWorkoutSnapshot() {
     };
 }
 
+window.saveWorkoutWithDate = function() {
+    const snapshot = getCurrentWorkoutSnapshot();
+    if (!snapshot) {
+        alert("Skapa eller öppna ett träningspass först innan du sparar.");
+        return;
+    }
+
+    const chosenDate = prompt("Ange datum för träningspasset (ÅÅÅÅ-MM-DD):", snapshot.date);
+    if (chosenDate === null) return;
+
+    const trimmedDate = chosenDate.trim();
+    if (trimmedDate) {
+        snapshot.date = trimmedDate;
+    }
+
+    if (!Array.isArray(savedWorkoutsData)) {
+        savedWorkoutsData = [];
+    }
+
+    savedWorkoutsData.unshift(snapshot);
+    syncAllToCloud();
+    renderSavedWorkoutsList();
+    alert(`Träningspasset (${snapshot.date}) sparades med ${snapshot.playerCount} spelare.`);
+};
+
 window.renderSavedWorkoutsList = function() {
     const container = document.getElementById("archive-workouts-list");
     if (!container) return;
