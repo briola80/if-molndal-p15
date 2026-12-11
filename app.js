@@ -2222,12 +2222,23 @@ function getCurrentWorkoutSnapshot() {
     const reasoningEl = document.getElementById("ai-workout-reasoning");
     if (!contentEl || !contentEl.innerHTML.trim()) return null;
 
+    const checkedBoxes = Array.from(document.querySelectorAll(".workout-att-chk:checked"));
+    const checkedIds = checkedBoxes
+        .map(cb => parseInt(cb.getAttribute("data-player-id"), 10))
+        .filter(id => !Number.isNaN(id));
+
+    const allPlayers = Array.isArray(playersData) ? playersData : [];
+    const attendees = allPlayers
+        .filter(p => checkedIds.includes(p.id))
+        .map(p => ({ id: p.id, name: p.name }));
+
     return {
         id: "workout_" + Date.now(),
         date: new Date().toISOString().slice(0, 10),
         format: document.getElementById("gen-format")?.value || "7v7",
         duration: parseInt(document.getElementById("gen-duration")?.value || "90", 10),
-        playerCount: document.querySelectorAll(".workout-att-chk:checked").length,
+        playerCount: attendees.length || checkedBoxes.length,
+        players: attendees,
         reasoning: reasoningEl ? reasoningEl.innerHTML : "",
         html: contentEl.innerHTML
     };
@@ -2243,7 +2254,8 @@ window.renderSavedWorkoutsList = function() {
     const filtered = (Array.isArray(savedWorkoutsData) ? savedWorkoutsData : []).filter(item => {
         if (dateFilter && item.date !== dateFilter) return false;
         if (!query) return true;
-        const haystack = `${item.date || ""} ${item.format || ""} ${item.duration || ""} ${item.html || ""}`.toLowerCase();
+        const playerNames = Array.isArray(item.players) ? item.players.map(p => p.name).join(" ") : "";
+        const haystack = `${item.date || ""} ${item.format || ""} ${item.duration || ""} ${playerNames} ${item.html || ""}`.toLowerCase();
         return haystack.includes(query);
     });
 
@@ -2254,10 +2266,16 @@ window.renderSavedWorkoutsList = function() {
 
     container.innerHTML = filtered.map((item) => {
         const realIdx = savedWorkoutsData.findIndex(x => x.id === item.id);
+        const playerList = Array.isArray(item.players) ? item.players.filter(p => p && p.name) : [];
+        const playersHtml = playerList.length > 0
+            ? `<div style="font-size:0.78rem; color:#475569; margin-top:0.25rem;"><strong>Spelare (${playerList.length}):</strong> ${playerList.map(p => p.name).join(", ")}</div>`
+            : "";
+
         return `
             <div style="display:flex; justify-content:space-between; align-items:center; gap:0.6rem; padding:0.6rem 0.75rem; background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:0.5rem; flex-wrap:wrap;">
-                <div style="font-size:0.85rem;">
-                    <strong>${item.date}</strong> · <span style="color:#1976d2; font-weight:600;">${item.format}</span> · ${item.duration} min · ${item.playerCount} spelare
+                <div style="font-size:0.85rem; flex:1; min-width:200px;">
+                    <div><strong>${item.date}</strong> · <span style="color:#1976d2; font-weight:600;">${item.format}</span> · ${item.duration} min · ${item.playerCount} spelare</div>
+                    ${playersHtml}
                 </div>
                 <div style="display:flex; gap:0.4rem;">
                     <button type="button" class="btn" style="width:auto; margin-top:0; padding:0.3rem 0.65rem; font-size:0.78rem; background:#1976d2; color:#fff; border:none;" onclick="loadSavedWorkout(${realIdx})">Öppna &amp; återanvänd</button>
@@ -2268,27 +2286,6 @@ window.renderSavedWorkoutsList = function() {
     }).join("");
 };
 
-window.saveWorkoutWithDate = function() {
-    const snap = getCurrentWorkoutSnapshot();
-    if (!snap) {
-        alert("Skapa eller generera ett träningspass först.");
-        return;
-    }
-
-    const chosenDate = prompt("Ange datum för passet (ÅÅÅÅ-MM-DD):", snap.date);
-    if (!chosenDate || !chosenDate.trim()) return;
-
-    savedWorkoutsData.unshift({
-        ...snap,
-        id: "workout_" + Date.now(),
-        date: chosenDate.trim()
-    });
-
-    syncAllToCloud();
-    renderSavedWorkoutsList();
-    alert(`Träningspasset sparat i Träningsarkiv under ${chosenDate.trim()}.`);
-};
-
 window.loadSavedWorkout = function(index) {
     const item = savedWorkoutsData[index];
     if (!item) return;
@@ -2297,6 +2294,22 @@ window.loadSavedWorkout = function(index) {
     const contentBox = document.getElementById("workout-content");
     const reasoningEl = document.getElementById("ai-workout-reasoning");
     const resetBtn = document.getElementById("ai-workout-reset-btn");
+
+    if (Array.isArray(item.players) && item.players.length > 0) {
+        const savedIds = new Set(item.players.map(p => p.id).filter(id => id != null));
+        const savedNames = new Set(item.players.map(p => String(p.name || "").trim().toLowerCase()).filter(Boolean));
+        const byId = new Map((Array.isArray(playersData) ? playersData : []).map(p => [p.id, p]));
+
+        document.querySelectorAll(".workout-att-chk").forEach(chk => {
+            const pid = parseInt(chk.getAttribute("data-player-id"), 10);
+            const playerObj = byId.get(pid);
+            const nameMatch = playerObj && savedNames.has(String(playerObj.name || "").trim().toLowerCase());
+            chk.checked = savedIds.has(pid) || Boolean(nameMatch);
+            if (typeof updateAttendanceRowStyle === "function" && !Number.isNaN(pid)) {
+                updateAttendanceRowStyle(pid);
+            }
+        });
+    }
 
     if (contentBox) contentBox.innerHTML = item.html;
     if (reasoningEl) {
