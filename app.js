@@ -15,31 +15,112 @@ let customExercisesData = JSON.parse(localStorage.getItem('if_molndal_custom_exe
 let cloudUnsubscribe = null;
 let isSavingToCloud = false;
 
+function normalizeMatchText(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/&amp;/g, "&")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function inferCoachTrulyCategoriesAndFocus(ex) {
+    const rawCats = Array.isArray(ex.categories)
+        ? ex.categories
+        : String(ex.category || "").split(/[,/|]/);
+
+    const text = normalizeMatchText(
+        `${rawCats.join(" ")} ${ex.focus || ""} ${ex.theme || ""} ${ex.tags || ""} ${ex.name || ""} ${ex.title || ""} ${ex.desc || ""} ${ex.description || ""} ${ex.setup || ""}`
+    );
+
+    const cats = new Set(
+        rawCats.map(c => String(c || "").trim()).filter(Boolean)
+    );
+
+    if (text.includes("warm") || text.includes("uppvärm") || text.includes("mobility") || text.includes("snabbhet") || text.includes("rörlighet")) {
+        cats.add("Uppvärmning");
+    }
+    if (text.includes("goalkeep") || text.includes("målvakt") || text.includes("mv")) {
+        cats.add("Målvakt");
+    }
+    if (text.includes("passing") || text.includes("passning") || text.includes("tillslag") || text.includes("väggpass")) {
+        cats.add("Teknik");
+    }
+    if (text.includes("scoring") || text.includes("shooting") || text.includes("målskytte") || text.includes("avslut") || text.includes("skott")) {
+        cats.add(text.includes("bana") || text.includes("course") || text.includes("circuit") ? "Teknik" : "Spel");
+    }
+    if (text.includes("defense") || text.includes("defence") || text.includes("försvar") || text.includes("press") || text.includes("erövra")) {
+        cats.add(text.includes("spel") || text.includes("game") || text.includes("v2") || text.includes("mot") ? "Spel" : "Taktik");
+    }
+    if (text.includes("game") || text.includes("spel") || text.includes("match") || text.includes("1v1") || text.includes("2v2") || text.includes("3v3") || text.includes("4v2") || text.includes("5v3")) {
+        cats.add("Spel");
+    }
+    if (text.includes("fysik") || text.includes("kondition") || text.includes("uthållighet") || text.includes("spurt")) {
+        cats.add("Fysik");
+    }
+
+    if (cats.size === 0) {
+        cats.add("Teknik");
+    }
+
+    let focus = String(ex.focus || ex.theme || "").trim();
+    const focusNorm = normalizeMatchText(focus);
+
+    if (!focus || focusNorm === "passing" || focusNorm === "passning") {
+        if (text.includes("pass") || text.includes("tillslag")) {
+            focus = "Pass/Tillslag";
+        }
+    } else if (focusNorm === "scoring" || focusNorm === "shooting" || focusNorm === "målskytte") {
+        focus = "Avslut";
+    } else if (focusNorm === "defense" || focusNorm === "defence") {
+        focus = text.includes("press") ? "Presspel" : "Försvar";
+    } else if (focusNorm === "goalkeeping") {
+        focus = "Målvakt";
+    } else if (!focus && (text.includes("pass") || text.includes("tillslag"))) {
+        focus = "Pass/Tillslag";
+    }
+
+    return {
+        categories: Array.from(cats),
+        focus: focus || Array.from(cats)[0]
+    };
+}
+
 function getExerciseCategories(ex) {
+    if (!ex) return ["Teknik"];
     if (Array.isArray(ex.categories) && ex.categories.length > 0) {
         return ex.categories.map(c => String(c).trim()).filter(Boolean);
     }
     const raw = String(ex.category || '').trim();
     if (!raw) return ["Teknik"];
-    return raw.split(/[,/]/).map(c => c.trim()).filter(Boolean);
+    return raw.split(/[,/|]/).map(c => c.trim()).filter(Boolean);
 }
 
 function getAllExercises() {
     const mainExercises = (typeof exercises !== 'undefined') ? exercises : [];
     return [...mainExercises, ...customExercisesData].map(ex => {
-        const cats = getExerciseCategories(ex);
+        const inferred = inferCoachTrulyCategoriesAndFocus(ex);
+        const cats = inferred.categories;
+        const fullDesc = [ex.desc, ex.description, ex.fullDesc, ex.text]
+            .map(v => String(v || "").trim())
+            .filter(Boolean)
+            .sort((a, b) => b.length - a.length)[0] || "";
+
+        const resolvedImage = String(
+            ex.imageUrl || ex.image || ex.img || ex.diagramUrl || ex.diagram || ""
+        ).trim();
+
         return {
             ...ex,
             name: ex.name || ex.title || "Övning utan namn",
-            desc: ex.desc || ex.description || "",
-            sourceUrl: ex.sourceUrl || ex.link || "#",
-            focus: ex.focus || ex.category || "",
+            desc: fullDesc,
+            sourceUrl: ex.sourceUrl || ex.link || ex.url || "#",
+            focus: inferred.focus,
             categories: cats,
             category: cats.join(", "),
             time: ex.time || 15,
             format: ex.format || "",
-            imageUrl: ex.imageUrl || ex.image || "",
-            setup: ex.setup || "",
+            imageUrl: resolvedImage,
+            setup: String(ex.setup || "").trim(),
             coachingPoints: Array.isArray(ex.coachingPoints)
                 ? ex.coachingPoints
                 : (typeof ex.coachingPoints === "string" && ex.coachingPoints.trim()
@@ -70,8 +151,10 @@ function renderExercises() {
 
     list.innerHTML = visible.map(ex => {
         const hasValidUrl = ex.sourceUrl && ex.sourceUrl !== '#' && ex.sourceUrl.trim() !== '';
+        const isCoachTruly = hasValidUrl && ex.sourceUrl.toLowerCase().includes('coachtruly');
+        const linkText = isCoachTruly ? 'Öppna i CoachTruly ↗' : 'Visa övning ↗';
         const linkHtml = hasValidUrl
-            ? `<a href="${ex.sourceUrl}" target="_blank" rel="noopener noreferrer">Visa övning ↗</a>`
+            ? `<a href="${ex.sourceUrl}" target="_blank" rel="noopener noreferrer">${linkText}</a>`
             : `<span style="color:#6c757d; font-style:italic;">Ingen extern länk tillgänglig</span>`;
 
         const points = Array.isArray(ex.coachingPoints)
@@ -82,18 +165,28 @@ function renderExercises() {
 
         const imageHtml = ex.imageUrl
             ? `<div style="margin:0.5rem 0;">
-                   <img src="${ex.imageUrl}" alt="${ex.name}" loading="lazy" style="max-width:100%; max-height:220px; border-radius:6px; border:1px solid #dee2e6; object-fit:contain; background:#f8f9fa;">
+                   <img src="${ex.imageUrl}" alt="${ex.name}" loading="lazy" onerror="this.parentElement.style.display='none'" style="max-width:100%; max-height:260px; border-radius:6px; border:1px solid #dee2e6; object-fit:contain; background:#f8f9fa;">
                </div>`
             : '';
 
         const setupHtml = ex.setup
-            ? `<p style="margin-top:0.25rem;"><strong>Upplägg:</strong> ${ex.setup}</p>`
+            ? `<p style="margin-top:0.25rem; white-space:pre-line;"><strong>Upplägg:</strong> ${ex.setup}</p>`
             : '';
 
         const pointsHtml = points.length > 0
             ? `<ul style="margin:0.35rem 0 0.45rem 1.15rem; font-size:0.8rem; color:#334155;">
                    ${points.map(pt => `<li>${pt}</li>`).join('')}
                </ul>`
+            : '';
+
+        const metaParts = [
+            ex.time ? `${ex.time} min` : '',
+            ex.format ? `Format: ${ex.format}` : '',
+            ex.minP ? `Min ${ex.minP} spelare` : ''
+        ].filter(Boolean);
+
+        const metaHtml = metaParts.length > 0
+            ? `<p style="font-size:0.78rem; color:#475569; margin:0.2rem 0 0.35rem;">${metaParts.join(' · ')}</p>`
             : '';
 
         const customActionsHtml = ex.isCustom
@@ -107,9 +200,10 @@ function renderExercises() {
             <div class="exercise-item">
                 <h4>${ex.name} ${ex.isCustom ? '<span style="font-size:0.7rem; background:#e0f2fe; color:#0369a1; padding:0.1rem 0.35rem; border-radius:4px;">Egen</span>' : ''}</h4>
                 <p><strong>Kategori:</strong> ${ex.category} | <strong>Fokus:</strong> ${ex.focus}</p>
+                ${metaHtml}
                 ${imageHtml}
                 ${setupHtml}
-                <p>${ex.desc || ''}</p>
+                <p style="white-space:pre-line;">${ex.desc || ''}</p>
                 ${pointsHtml}
                 <div class="exercise-source">
                     ${linkHtml}
@@ -2039,14 +2133,6 @@ window.loadSelectedTeam = function() {
     }
 };
 
-function normalizeMatchText(value) {
-    return String(value || "")
-        .toLowerCase()
-        .replace(/&amp;/g, "&")
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
 function workoutMatchesFocus(ex, focusLabel) {
     const target = normalizeMatchText(focusLabel);
     if (!target) return false;
@@ -2225,74 +2311,6 @@ function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
                 <strong>${displayTitle}</strong>
                 ${blk.category || blk.focus ? `<span style="font-size:0.75rem; color:#6c757d">[${[blk.category, blk.focus].filter(Boolean).join(" · ")}]</span>` : ""}<br>
                 <span style="font-size:0.85rem; color:#334155;">${displayDesc}</span>
-                ${blk.levelAndGroupTip ? `<div style="font-size:0.8rem; color:#0f766e; margin-top:0.25rem;">💡 <strong>Nivå &amp; grupp:</strong> ${blk.levelAndGroupTip}</div>` : ""}
-                ${url ? `<div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>` : ""}
-            </div>
-        `;
-    });
-
-    contentBox.innerHTML = html;
-    resultBox.style.display = "block";
-}
-
-function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
-    const resultBox = document.getElementById("workout-result");
-    const contentBox = document.getElementById("workout-content");
-    const reasoningEl = document.getElementById("ai-workout-reasoning");
-    const resetBtn = document.getElementById("ai-workout-reset-btn");
-
-    if (!plan || !Array.isArray(plan.blocks)) {
-        if (reasoningEl) {
-            reasoningEl.style.display = "none";
-            reasoningEl.innerHTML = "";
-        }
-        if (resetBtn) resetBtn.style.display = "none";
-        return;
-    }
-
-    if (resetBtn) resetBtn.style.display = "inline-block";
-
-    if (reasoningEl) {
-        if (plan.reasoning) {
-            reasoningEl.style.display = "block";
-            reasoningEl.innerHTML = `<strong>AI:s motivering (${modeLabel}):</strong> ${plan.reasoning}`;
-        } else {
-            reasoningEl.style.display = "none";
-        }
-    }
-
-    if (!resultBox || !contentBox) return;
-
-    const overview = plan.sessionOverview || {};
-    const ctx = getSessionSizingContext();
-    const totalMin = overview.totalMinutes || parseInt(document.getElementById("gen-duration")?.value || "90", 10);
-    const fmt = overview.format || document.getElementById("gen-format")?.value || "7v7";
-    const pCount = overview.playerCount || ctx.totalPlayers;
-    const coachingFocus = overview.coachingFocus || "";
-
-    const allEx = getAllExercises();
-    const byName = new Map(allEx.map(ex => [String(ex.name || "").trim().toLowerCase(), ex]));
-
-    let html = `<p><strong>Passets längd:</strong> ${totalMin} min | <strong>Spelform:</strong> ${fmt} | <strong>Underlag:</strong> ${ctx.summaryText} (${pCount} st)</p>`;
-    if (coachingFocus) {
-        html += `<p style="font-size:0.85rem; color:#1e293b; background:#f1f5f9; padding:0.5rem 0.65rem; border-radius:6px; margin-top:0.35rem;"><strong>Coachfokus:</strong> ${coachingFocus}</p>`;
-    }
-    html += `<hr style="margin:0.5rem 0">`;
-
-    plan.blocks.forEach((blk) => {
-        const matchedEx = blk.exerciseName
-            ? byName.get(String(blk.exerciseName).trim().toLowerCase())
-            : null;
-        const url = (blk.sourceUrl && blk.sourceUrl !== "#")
-            ? blk.sourceUrl
-            : (matchedEx && matchedEx.sourceUrl && matchedEx.sourceUrl !== "#" ? matchedEx.sourceUrl : "");
-
-        html += `
-            <div style="margin-bottom:1rem; padding-bottom:0.65rem; border-bottom:1px solid #f1f3f5;">
-                <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">${blk.title || "Del"} (${blk.minutes || 15} min)${blk.phase ? ` – ${blk.phase}` : ""}</span><br>
-                <strong>${blk.exerciseName || blk.title || "Träningsmoment"}</strong>
-                ${blk.category || blk.focus ? `<span style="font-size:0.75rem; color:#6c757d">[${[blk.category, blk.focus].filter(Boolean).join(" · ")}]</span>` : ""}<br>
-                <span style="font-size:0.85rem; color:#334155;">${blk.description || ""}</span>
                 ${blk.levelAndGroupTip ? `<div style="font-size:0.8rem; color:#0f766e; margin-top:0.25rem;">💡 <strong>Nivå &amp; grupp:</strong> ${blk.levelAndGroupTip}</div>` : ""}
                 ${url ? `<div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>` : ""}
             </div>
