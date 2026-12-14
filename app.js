@@ -1993,6 +1993,51 @@ window.loadSelectedTeam = function() {
     }
 };
 
+function normalizeMatchText(value) {
+    return String(value || "")
+        .toLowerCase()
+        .replace(/&amp;/g, "&")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+function workoutMatchesFocus(ex, focusLabel) {
+    const target = normalizeMatchText(focusLabel);
+    if (!target) return false;
+
+    const exFocus = normalizeMatchText(ex.focus);
+    const exCats = getExerciseCategories(ex).map(c => normalizeMatchText(c));
+    const combinedText = normalizeMatchText(
+        `${ex.focus || ""} ${ex.category || ""} ${exCats.join(" ")} ${ex.name || ""} ${ex.desc || ""}`
+    );
+
+    if (exFocus === target || exCats.includes(target)) {
+        return true;
+    }
+
+    if (target.includes("pass") || target.includes("tillslag")) {
+        return combinedText.includes("pass") || combinedText.includes("tillslag");
+    }
+
+    if (target.includes("press")) {
+        return exFocus.includes("press") || combinedText.includes("presspel");
+    }
+
+    if (target.includes("vänd")) {
+        return exFocus.includes("vänd") || combinedText.includes("spelvänd");
+    }
+
+    if (target.includes("uppspel")) {
+        return exFocus.includes("uppspel") || combinedText.includes("uppspel");
+    }
+
+    if (target.includes("fast")) {
+        return exFocus.includes("fast") || combinedText.includes("fasta");
+    }
+
+    return exFocus.includes(target) || combinedText.includes(target);
+}
+
 window.generateWorkout = function() {
     const ctx = getSessionSizingContext();
     if (ctx.totalPlayers === 0) {
@@ -2018,34 +2063,32 @@ window.generateWorkout = function() {
     ).map(chk => chk.value);
 
     let selectedExercises = [];
+    const usedIds = new Set();
 
-    let warmUpTime = Math.min(15, Math.max(10, Math.round(totalDuration * 0.2)));
+    const warmUpTime = Math.min(15, Math.max(10, Math.round(totalDuration * 0.2)));
     let availableWarmups = allEx.filter(ex => getExerciseCategories(ex).includes("Uppvärmning") && (!ex.minP || ex.minP <= effectiveMinPlayers));
     if (availableWarmups.length === 0) availableWarmups = allEx.filter(ex => getExerciseCategories(ex).includes("Uppvärmning"));
-    let warmupEx = availableWarmups[Math.floor(Math.random() * availableWarmups.length)] || allEx[0];
+    const warmupEx = availableWarmups[Math.floor(Math.random() * availableWarmups.length)] || allEx[0];
     if (warmupEx) {
         selectedExercises.push({ ...warmupEx, customTime: warmUpTime, roleTitle: "Uppvärmning" });
+        if (warmupEx.id != null) usedIds.add(warmupEx.id);
     }
 
     const focusList = selectedFocuses.length > 0 ? selectedFocuses : ["Pass/Tillslag", "Uppspel & Ytor", "Avslut"];
-    let remainingTime = Math.max(15, totalDuration - warmUpTime);
-    let timePerFocus = Math.max(10, Math.floor(remainingTime / focusList.length));
-
-    const matchesFocus = (ex, focus) => {
-        if (ex.focus === focus) return true;
-        if (focus === "Pass/Tillslag") {
-            const text = `${ex.focus || ""} ${ex.category || ""} ${ex.name || ""} ${ex.desc || ""}`.toLowerCase();
-            return text.includes("pass") || text.includes("tillslag");
-        }
-        return false;
-    };
+    const remainingTime = Math.max(15, totalDuration - warmUpTime);
+    const timePerFocus = Math.max(10, Math.floor(remainingTime / focusList.length));
 
     focusList.forEach(focus => {
-        let matches = allEx.filter(ex => matchesFocus(ex, focus) && (!ex.minP || ex.minP <= effectiveMinPlayers));
-        if (matches.length === 0) matches = allEx.filter(ex => matchesFocus(ex, focus));
-        if (matches.length > 0) {
-            let chosen = matches[Math.floor(Math.random() * matches.length)];
+        let matches = allEx.filter(ex => workoutMatchesFocus(ex, focus) && (!ex.minP || ex.minP <= effectiveMinPlayers));
+        if (matches.length === 0) matches = allEx.filter(ex => workoutMatchesFocus(ex, focus));
+
+        const unusedMatches = matches.filter(ex => ex.id == null || !usedIds.has(ex.id));
+        const pool = unusedMatches.length > 0 ? unusedMatches : matches;
+
+        if (pool.length > 0) {
+            const chosen = pool[Math.floor(Math.random() * pool.length)];
             selectedExercises.push({ ...chosen, customTime: timePerFocus, roleTitle: `Fokus: ${focus}` });
+            if (chosen.id != null) usedIds.add(chosen.id);
         }
     });
 
@@ -2065,6 +2108,86 @@ window.generateWorkout = function() {
     document.getElementById('workout-content').innerHTML = html;
     document.getElementById('workout-result').style.display = 'block';
 };
+
+function findMatchingExercise(allEx, rawName) {
+    const query = normalizeMatchText(rawName);
+    if (!query) return null;
+
+    const exact = allEx.find(ex => normalizeMatchText(ex.name) === query);
+    if (exact) return exact;
+
+    return allEx.find(ex => {
+        const exName = normalizeMatchText(ex.name);
+        return exName.length >= 4 && (exName.includes(query) || query.includes(exName));
+    }) || null;
+}
+
+function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
+    const resultBox = document.getElementById("workout-result");
+    const contentBox = document.getElementById("workout-content");
+    const reasoningEl = document.getElementById("ai-workout-reasoning");
+    const resetBtn = document.getElementById("ai-workout-reset-btn");
+
+    if (!plan || !Array.isArray(plan.blocks)) {
+        if (reasoningEl) {
+            reasoningEl.style.display = "none";
+            reasoningEl.innerHTML = "";
+        }
+        if (resetBtn) resetBtn.style.display = "none";
+        return;
+    }
+
+    if (resetBtn) resetBtn.style.display = "inline-block";
+
+    if (reasoningEl) {
+        if (plan.reasoning) {
+            reasoningEl.style.display = "block";
+            reasoningEl.innerHTML = `<strong>AI:s motivering (${modeLabel}):</strong> ${plan.reasoning}`;
+        } else {
+            reasoningEl.style.display = "none";
+        }
+    }
+
+    if (!resultBox || !contentBox) return;
+
+    const overview = plan.sessionOverview || {};
+    const ctx = getSessionSizingContext();
+    const totalMin = overview.totalMinutes || parseInt(document.getElementById("gen-duration")?.value || "90", 10);
+    const fmt = overview.format || document.getElementById("gen-format")?.value || "7v7";
+    const pCount = overview.playerCount || ctx.totalPlayers;
+    const coachingFocus = overview.coachingFocus || "";
+
+    const allEx = getAllExercises();
+
+    let html = `<p><strong>Passets längd:</strong> ${totalMin} min | <strong>Spelform:</strong> ${fmt} | <strong>Underlag:</strong> ${ctx.summaryText} (${pCount} st)</p>`;
+    if (coachingFocus) {
+        html += `<p style="font-size:0.85rem; color:#1e293b; background:#f1f5f9; padding:0.5rem 0.65rem; border-radius:6px; margin-top:0.35rem;"><strong>Coachfokus:</strong> ${coachingFocus}</p>`;
+    }
+    html += `<hr style="margin:0.5rem 0">`;
+
+    plan.blocks.forEach((blk) => {
+        const matchedEx = findMatchingExercise(allEx, blk.exerciseName || blk.title);
+        const displayTitle = matchedEx ? matchedEx.name : (blk.exerciseName || blk.title || "Träningsmoment");
+        const displayDesc = blk.description || (matchedEx ? matchedEx.desc : "");
+        const url = (matchedEx && matchedEx.sourceUrl && matchedEx.sourceUrl !== "#")
+            ? matchedEx.sourceUrl
+            : (blk.sourceUrl && blk.sourceUrl !== "#" ? blk.sourceUrl : "");
+
+        html += `
+            <div style="margin-bottom:1rem; padding-bottom:0.65rem; border-bottom:1px solid #f1f3f5;">
+                <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">${blk.title || "Del"} (${blk.minutes || 15} min)${blk.phase ? ` – ${blk.phase}` : ""}</span><br>
+                <strong>${displayTitle}</strong>
+                ${blk.category || blk.focus ? `<span style="font-size:0.75rem; color:#6c757d">[${[blk.category, blk.focus].filter(Boolean).join(" · ")}]</span>` : ""}<br>
+                <span style="font-size:0.85rem; color:#334155;">${displayDesc}</span>
+                ${blk.levelAndGroupTip ? `<div style="font-size:0.8rem; color:#0f766e; margin-top:0.25rem;">💡 <strong>Nivå &amp; grupp:</strong> ${blk.levelAndGroupTip}</div>` : ""}
+                ${url ? `<div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>` : ""}
+            </div>
+        `;
+    });
+
+    contentBox.innerHTML = html;
+    resultBox.style.display = "block";
+}
 
 function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
     const resultBox = document.getElementById("workout-result");
