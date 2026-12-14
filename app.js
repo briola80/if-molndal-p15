@@ -2065,22 +2065,6 @@ window.generateWorkout = function() {
     document.getElementById('workout-content').innerHTML = html;
     document.getElementById('workout-result').style.display = 'block';
 };
-    let html = `<p><strong>Passets längd:</strong> ${totalDuration} min | <strong>Spelform:</strong> ${format} | <strong>Underlag:</strong> ${ctx.summaryText}</p><hr style="margin:0.5rem 0">`;
-
-    selectedExercises.forEach((ex, index) => {
-        html += `
-            <div style="margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid #f1f3f5;">
-                <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">Del ${index + 1} (${ex.customTime} min) – ${ex.roleTitle}</span><br>
-                <strong>${ex.name}</strong> <span style="font-size:0.75rem; color:#6c757d">[${ex.format || format}]</span><br>
-                <span style="font-size:0.85rem;color:#6c757d">${ex.desc}</span>
-                <div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${ex.sourceUrl}" target="_blank" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>
-            </div>
-        `;
-    });
-
-    document.getElementById('workout-content').innerHTML = html;
-    document.getElementById('workout-result').style.display = 'block';
-};
 
 function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
     const resultBox = document.getElementById("workout-result");
