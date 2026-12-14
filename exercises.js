@@ -1,6 +1,6 @@
 const exercises = [
     {
-        "id": "1-beroring-med-riktningssändringar",
+        "id": "1-beroring-med-riktningss-ndringar",
         "name": "1 beroring med riktningssändringar",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -11,7 +11,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1-beroring-med-riktningssandringar"
     },
     {
-        "id": "1v1-i-straffområdet",
+        "id": "1v1-i-straffomr-det",
         "name": "1v1 i straffområdet",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -44,7 +44,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-lag-och-portar"
     },
     {
-        "id": "1v1-med-observation-av-motståndaren",
+        "id": "1v1-med-observation-av-motst-ndaren",
         "name": "1v1 med observation av motståndaren",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -55,7 +55,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-observation-av-motstandaren"
     },
     {
-        "id": "1v1-med-situationsförändringar",
+        "id": "1v1-med-situationsf-r-ndringar",
         "name": "1v1 med situationsförändringar",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -88,7 +88,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-stodspelare"
     },
     {
-        "id": "1v1-med-två-mål",
+        "id": "1v1-med-tv-m-l",
         "name": "1v1 med två mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -99,7 +99,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-tva-mal"
     },
     {
-        "id": "1v1-med-två-par",
+        "id": "1v1-med-tv-par",
         "name": "1v1 med två par",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -110,7 +110,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-tva-par"
     },
     {
-        "id": "1v1-med-vända-mål",
+        "id": "1v1-med-v-nda-m-l",
         "name": "1v1 med vända mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -121,7 +121,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-vanda-mal"
     },
     {
-        "id": "1v1-med-vändning",
+        "id": "1v1-med-v-ndning",
         "name": "1v1 med vändning",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -143,7 +143,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2"
     },
     {
-        "id": "1v1-minusminus-2v2-med-målvakter",
+        "id": "1v1-minusminus-2v2-med-m-lvakter",
         "name": "1v1 minusminus 2v2 med målvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -154,7 +154,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2-med-malvakter"
     },
     {
-        "id": "1v1-minusminus-2v2-med-målvakter-2",
+        "id": "1v1-minusminus-2v2-med-m-lvakter-2",
         "name": "1v1 minusminus 2v2 med målvakter 2",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -165,7 +165,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2-med-malvakter-2"
     },
     {
-        "id": "1v1-minusminus-3v3plusmålvakter",
+        "id": "1v1-minusminus-3v3plusm-lvakter",
         "name": "1v1 minusminus 3v3plusmålvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -176,7 +176,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-3v3plusmalvakter"
     },
     {
-        "id": "1v1-mot-grindmål-oavbrutet",
+        "id": "1v1-mot-grindm-l-oavbrutet",
         "name": "1v1 mot grindmål oavbrutet",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -187,7 +187,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-mot-grindmal-oavbrutet"
     },
     {
-        "id": "1v1-målgörningsövning",
+        "id": "1v1-m-lg-rnings-vning",
         "name": "1v1 målgörningsövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -209,7 +209,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-passningsport"
     },
     {
-        "id": "1v1-plus-joker-plus-målvakter",
+        "id": "1v1-plus-joker-plus-m-lvakter",
         "name": "1v1 plus joker plus målvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -220,7 +220,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-plus-joker-plus-malvakter"
     },
     {
-        "id": "1v1plusjokrarplusmålvakter",
+        "id": "1v1plusjokrarplusm-lvakter",
         "name": "1v1plusjokrarplusmålvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -231,7 +231,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1plusjokrarplusmalvakter"
     },
     {
-        "id": "1v1-plus-målvakt-med-stegstege",
+        "id": "1v1-plus-m-lvakt-med-stegstege",
         "name": "1v1 plus målvakt med stegstege",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -253,7 +253,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-plus-stodspelare"
     },
     {
-        "id": "1v1-på-ändlinjerna",
+        "id": "1v1-p-ndlinjerna",
         "name": "1v1 på ändlinjerna",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -286,7 +286,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-reaktionsduell"
     },
     {
-        "id": "1v1-reaktionstävling",
+        "id": "1v1-reaktionst-vling",
         "name": "1v1 reaktionstävling",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -297,7 +297,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-reaktionstavling"
     },
     {
-        "id": "1v1-rygg-mot-mål",
+        "id": "1v1-rygg-mot-m-l",
         "name": "1v1 rygg mot mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -308,7 +308,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-rygg-mot-mal"
     },
     {
-        "id": "1v1-sida-vid-sida-och-mot-mål",
+        "id": "1v1-sida-vid-sida-och-mot-m-l",
         "name": "1v1 sida vid sida och mot mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -319,7 +319,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-sida-vid-sida-och-mot-mal"
     },
     {
-        "id": "1v1-till-fyra-mål",
+        "id": "1v1-till-fyra-m-l",
         "name": "1v1 till fyra mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -330,7 +330,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-mal"
     },
     {
-        "id": "1v1-till-fyra-mål-lagvis-med-utslagning",
+        "id": "1v1-till-fyra-m-l-lagvis-med-utslagning",
         "name": "1v1 till fyra mål lagvis med utslagning",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -341,7 +341,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-mal-lagvis-med-utslagning"
     },
     {
-        "id": "1v1-till-fyra-portmål",
+        "id": "1v1-till-fyra-portm-l",
         "name": "1v1 till fyra portmål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -352,7 +352,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-portmal"
     },
     {
-        "id": "1v1-till-portmål-på-sidorna",
+        "id": "1v1-till-portm-l-p-sidorna",
         "name": "1v1 till portmål på sidorna",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -363,7 +363,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-portmal-pa-sidorna"
     },
     {
-        "id": "1v1-till-två-mål",
+        "id": "1v1-till-tv-m-l",
         "name": "1v1 till två mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -374,7 +374,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-tva-mal"
     },
     {
-        "id": "1v1-till-två-mål-2",
+        "id": "1v1-till-tv-m-l-2",
         "name": "1v1 till två mål 2",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -418,7 +418,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1"
     },
     {
-        "id": "2v1-mot-fyra-mål",
+        "id": "2v1-mot-fyra-m-l",
         "name": "2v1 mot fyra mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -429,7 +429,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1-mot-fyra-mal"
     },
     {
-        "id": "2v1plusmålvakt",
+        "id": "2v1plusm-lvakt",
         "name": "2v1plusmålvakt",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -440,7 +440,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1plusmalvakt"
     },
     {
-        "id": "2v1plusmålvakt-med-bakåtrörelse",
+        "id": "2v1plusm-lvakt-med-bak-tr-relse",
         "name": "2v1plusmålvakt med bakåtrörelse",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -484,7 +484,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-med-tre-lag"
     },
     {
-        "id": "2v2-och-målspelare",
+        "id": "2v2-och-m-lspelare",
         "name": "2v2 och målspelare",
         "category": "Spel",
         "focus": "Avslut",
@@ -495,7 +495,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-och-malspelare"
     },
     {
-        "id": "2v2-plus-målvakter",
+        "id": "2v2-plus-m-lvakter",
         "name": "2v2 plus målvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -506,7 +506,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-plus-malvakter"
     },
     {
-        "id": "2v2plusmålvakter-med-slutspelare",
+        "id": "2v2plusm-lvakter-med-slutspelare",
         "name": "2v2plusmålvakter med slutspelare",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -528,7 +528,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-turnering"
     },
     {
-        "id": "2x-1v1-på-en-plan",
+        "id": "2x-1v1-p-en-plan",
         "name": "2x 1v1 på en plan",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -583,7 +583,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-anfall"
     },
     {
-        "id": "3v2-anfall-med-inlägg",
+        "id": "3v2-anfall-med-inl-gg",
         "name": "3v2 anfall med inlägg",
         "category": "Spel",
         "focus": "Avslut",
@@ -605,7 +605,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-med-stodspelare"
     },
     {
-        "id": "3v2-numerart-overlage-med-målvaktens-uppspel",
+        "id": "3v2-numerart-overlage-med-m-lvaktens-uppspel",
         "name": "3v2 numerart overlage med målvaktens uppspel",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -616,7 +616,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-numerart-overlage-med-malvaktens-uppspel"
     },
     {
-        "id": "3v2-overtalsspel-med-målvaktens-uppspel",
+        "id": "3v2-overtalsspel-med-m-lvaktens-uppspel",
         "name": "3v2 overtalsspel med målvaktens uppspel",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -627,7 +627,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-overtalsspel-med-malvaktens-uppspel"
     },
     {
-        "id": "3v3-med-rörliga-hörnspelare",
+        "id": "3v3-med-r-rliga-h-rnspelare",
         "name": "3v3 med rörliga hörnspelare",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -638,7 +638,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-med-rorliga-hornspelare"
     },
     {
-        "id": "3v3-mot-mål-i-olika-färger",
+        "id": "3v3-mot-m-l-i-olika-f-rger",
         "name": "3v3 mot mål i olika färger",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -649,7 +649,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-mot-mal-i-olika-farger"
     },
     {
-        "id": "3v3plus2-i-straffområdet",
+        "id": "3v3plus2-i-straffomr-det",
         "name": "3v3plus2 i straffområdet",
         "category": "Spel",
         "focus": "Avslut",
@@ -660,7 +660,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3plus2-i-straffomradet"
     },
     {
-        "id": "3v3-plus-anfallande-ytterbackar-på-båda-sidor",
+        "id": "3v3-plus-anfallande-ytterbackar-p-b-da-sidor",
         "name": "3v3 plus anfallande ytterbackar på båda sidor",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -693,7 +693,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3plusjoker-slutspel"
     },
     {
-        "id": "3v3-plus-jokers-på-sidorna",
+        "id": "3v3-plus-jokers-p-sidorna",
         "name": "3v3 plus jokers på sidorna",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -726,7 +726,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-kantspelare-overlage-via-kanten"
     },
     {
-        "id": "3v3-plus-målspelare-i-andzonerna",
+        "id": "3v3-plus-m-lspelare-i-andzonerna",
         "name": "3v3 plus målspelare i andzonerna",
         "category": "Spel",
         "focus": "Avslut",
@@ -737,7 +737,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-malspelare-i-andzonerna"
     },
     {
-        "id": "3v3-på-målområden",
+        "id": "3v3-p-m-lomr-den",
         "name": "3v3 på målområden",
         "category": "Spel",
         "focus": "Avslut",
@@ -748,7 +748,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-pa-malomraden"
     },
     {
-        "id": "3v3-till-fyra-mål",
+        "id": "3v3-till-fyra-m-l",
         "name": "3v3 till fyra mål",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -759,7 +759,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-till-fyra-mal"
     },
     {
-        "id": "3v3-till-sex-mål",
+        "id": "3v3-till-sex-m-l",
         "name": "3v3 till sex mål",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -770,7 +770,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-till-sex-mal"
     },
     {
-        "id": "3-vs-3-plus-två-jokrar",
+        "id": "3-vs-3-plus-tv-jokrar",
         "name": "3 vs 3 plus två jokrar",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -781,7 +781,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3-vs-3-plus-tva-jokrar"
     },
     {
-        "id": "4v1-på-två-zoner",
+        "id": "4v1-p-tv-zoner",
         "name": "4v1 på två zoner",
         "category": "Taktik",
         "focus": "Uppspel & Ytor",
@@ -792,7 +792,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v1-pa-tva-zoner"
     },
     {
-        "id": "4v1-rondo-på-två-zoner",
+        "id": "4v1-rondo-p-tv-zoner",
         "name": "4v1 rondo på två zoner",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -814,7 +814,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v2-flytta-och-skjut"
     },
     {
-        "id": "4v2-med-målgörande",
+        "id": "4v2-med-m-lg-rande",
         "name": "4v2 med målgörande",
         "category": "Teknik",
         "focus": "Avslut",
@@ -869,7 +869,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v2minusrondo"
     },
     {
-        "id": "5v3-försvar",
+        "id": "5v3-f-rsvar",
         "name": "5v3 försvar",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -913,7 +913,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v5-med-skyddszon"
     },
     {
-        "id": "5v5-slutspel-med-målspelare",
+        "id": "5v5-slutspel-med-m-lspelare",
         "name": "5v5 slutspel med målspelare",
         "category": "Spel",
         "focus": "Avslut",
@@ -979,7 +979,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/andzonsspel"
     },
     {
-        "id": "avslut-från-väggpassning",
+        "id": "avslut-fr-n-v-ggpassning",
         "name": "Avslut från väggpassning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -990,7 +990,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-fran-vaggpassning"
     },
     {
-        "id": "avslut-med-ryggen-mot-mål",
+        "id": "avslut-med-ryggen-mot-m-l",
         "name": "Avslut med ryggen mot mål",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1001,7 +1001,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-med-ryggen-mot-mal"
     },
     {
-        "id": "avslut-med-väggpassningar",
+        "id": "avslut-med-v-ggpassningar",
         "name": "Avslut med väggpassningar",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1012,7 +1012,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-med-vaggpassningar"
     },
     {
-        "id": "avslutning-efter-väggpassning",
+        "id": "avslutning-efter-v-ggpassning",
         "name": "Avslutning efter väggpassning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1023,7 +1023,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-efter-vaggpassning"
     },
     {
-        "id": "avslutning-från-genomskäring",
+        "id": "avslutning-fr-n-genomsk-ring",
         "name": "Avslutning från genomskäring",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1034,7 +1034,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-fran-genomskaring"
     },
     {
-        "id": "avslutning-från-genomskäring-2",
+        "id": "avslutning-fr-n-genomsk-ring-2",
         "name": "Avslutning från genomskäring 2",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1056,7 +1056,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-i-par"
     },
     {
-        "id": "avslutningsövning",
+        "id": "avslutnings-vning",
         "name": "Avslutningsövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1078,7 +1078,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bankranet"
     },
     {
-        "id": "bikupenkurragömma",
+        "id": "bikupenkurrag-mma",
         "name": "Bikupenkurragömma",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1122,7 +1122,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollen-snabbt-i-spel"
     },
     {
-        "id": "bollhallaren-ar-saker-kurragömma",
+        "id": "bollhallaren-ar-saker-kurrag-mma",
         "name": "Bollhallaren ar saker kurragömma",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1155,7 +1155,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollskydd-utan-dribbling"
     },
     {
-        "id": "bollstöld-till-eget-bo",
+        "id": "bollst-ld-till-eget-bo",
         "name": "Bollstöld till eget bo",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -1177,7 +1177,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bostadsbyte"
     },
     {
-        "id": "bowlingtävling",
+        "id": "bowlingt-vling",
         "name": "Bowlingtävling",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1188,7 +1188,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bowlingtavling"
     },
     {
-        "id": "brannboll-med-fötterna",
+        "id": "brannboll-med-f-tterna",
         "name": "Brannboll med fötterna",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1243,7 +1243,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/den-dolde-anfallaren"
     },
     {
-        "id": "den-hemlige-målskytten",
+        "id": "den-hemlige-m-lskytten",
         "name": "Den hemlige målskytten",
         "category": "Spel",
         "focus": "Avslut",
@@ -1298,7 +1298,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-passa-och-spring"
     },
     {
-        "id": "dribbla-på-olika-satt",
+        "id": "dribbla-p-olika-satt",
         "name": "Dribbla på olika satt",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -1309,7 +1309,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-pa-olika-satt"
     },
     {
-        "id": "dribbla-vand-vid-målgrindar",
+        "id": "dribbla-vand-vid-m-lgrindar",
         "name": "Dribbla vand vid målgrindar",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -1331,7 +1331,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribblingskungen"
     },
     {
-        "id": "dribbling-väggpassning-och-avslutning",
+        "id": "dribbling-v-ggpassning-och-avslutning",
         "name": "Dribbling väggpassning och avslutning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1342,7 +1342,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbling-vaggpassning-och-avslutning"
     },
     {
-        "id": "enkel-avslutningsövning",
+        "id": "enkel-avslutnings-vning",
         "name": "Enkel avslutningsövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1353,7 +1353,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/enkel-avslutningsoevning"
     },
     {
-        "id": "enkel-skottövning",
+        "id": "enkel-skott-vning",
         "name": "Enkel skottövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1364,7 +1364,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/enkel-skottovning"
     },
     {
-        "id": "erövring-av-mittzonen",
+        "id": "er-vring-av-mittzonen",
         "name": "Erövring av mittzonen",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -1408,7 +1408,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fintkarusell"
     },
     {
-        "id": "fly-från-zonen",
+        "id": "fly-fr-n-zonen",
         "name": "Fly från zonen",
         "category": "Taktik",
         "focus": "Uppspel & Ytor",
@@ -1496,7 +1496,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fotbollstennis"
     },
     {
-        "id": "framatspel-endast-med-passning-bakåt",
+        "id": "framatspel-endast-med-passning-bak-t",
         "name": "Framatspel endast med passning bakåt",
         "category": "Taktik",
         "focus": "Uppspel & Ytor",
@@ -1518,7 +1518,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckande-2v1"
     },
     {
-        "id": "framryckningsspel-förbi-linjer",
+        "id": "framryckningsspel-f-rbi-linjer",
         "name": "Framryckningsspel förbi linjer",
         "category": "Taktik",
         "focus": "Uppspel & Ytor",
@@ -1529,7 +1529,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckningsspel-forbi-linjer"
     },
     {
-        "id": "framryckningsspel-mot-försvarare",
+        "id": "framryckningsspel-mot-f-rsvarare",
         "name": "Framryckningsspel mot försvarare",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -1551,7 +1551,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckning-till-ytterlinjer"
     },
     {
-        "id": "framåtspel-med-passningar",
+        "id": "fram-tspel-med-passningar",
         "name": "Framåtspel med passningar",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1562,7 +1562,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framatspel-med-passningar"
     },
     {
-        "id": "från-kapplöpning-till-spel",
+        "id": "fr-n-kappl-pning-till-spel",
         "name": "Från kapplöpning till spel",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -1573,7 +1573,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-kapplopning-till-spel"
     },
     {
-        "id": "från-mittfältet-till-kanten-inlägg-och-avslut",
+        "id": "fr-n-mittf-ltet-till-kanten-inl-gg-och-avslut",
         "name": "Från mittfältet till kanten inlägg och avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1584,7 +1584,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-mittfaltet-till-kanten-inlagg-och-avslut"
     },
     {
-        "id": "från-press-till-målgång",
+        "id": "fr-n-press-till-m-lg-ng",
         "name": "Från press till målgång",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -1595,7 +1595,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-press-till-malgang"
     },
     {
-        "id": "från-rondo-till-inlägg-och-avslut",
+        "id": "fr-n-rondo-till-inl-gg-och-avslut",
         "name": "Från rondo till inlägg och avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1606,7 +1606,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-rondo-till-inlagg-och-avslut"
     },
     {
-        "id": "från-väggpassning-till-inlägg",
+        "id": "fr-n-v-ggpassning-till-inl-gg",
         "name": "Från väggpassning till inlägg",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1617,7 +1617,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-vaggpassning-till-inlagg"
     },
     {
-        "id": "fyra-körs-dribbling-och-passningsövning",
+        "id": "fyra-k-rs-dribbling-och-passnings-vning",
         "name": "Fyra körs dribbling och passningsövning",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1628,7 +1628,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyra-koers-dribbling-och-passningsoevning"
     },
     {
-        "id": "fyramålsspel",
+        "id": "fyram-lsspel",
         "name": "Fyramålsspel",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -1672,7 +1672,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrkantsspel"
     },
     {
-        "id": "fyrmålsräddningsspel-för-målvakter",
+        "id": "fyrm-lsr-ddningsspel-f-r-m-lvakter",
         "name": "Fyrmålsräddningsspel för målvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -1683,7 +1683,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrmalsraddningsspel-for-malvakter"
     },
     {
-        "id": "fyrmålsskjutningsbana",
+        "id": "fyrm-lsskjutningsbana",
         "name": "Fyrmålsskjutningsbana",
         "category": "Teknik",
         "focus": "Avslut",
@@ -1694,7 +1694,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrmalsskjutningsbana"
     },
     {
-        "id": "fånga-mig-om-du-kan",
+        "id": "f-nga-mig-om-du-kan",
         "name": "Fånga mig om du kan",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1705,7 +1705,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-mig-om-du-kan"
     },
     {
-        "id": "fånga-om-du-kan",
+        "id": "f-nga-om-du-kan",
         "name": "Fånga om du kan",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1716,7 +1716,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-om-du-kan"
     },
     {
-        "id": "fånga-om-du-kan-2",
+        "id": "f-nga-om-du-kan-2",
         "name": "Fånga om du kan 2",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1727,7 +1727,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-om-du-kan-2"
     },
     {
-        "id": "färgdribbling",
+        "id": "f-rgdribbling",
         "name": "Färgdribbling",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -1738,7 +1738,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargdribbling"
     },
     {
-        "id": "färgkull-fotbollsversion",
+        "id": "f-rgkull-fotbollsversion",
         "name": "Färgkull fotbollsversion",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1749,7 +1749,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargkull-fotbollsversion"
     },
     {
-        "id": "färgmarkespel",
+        "id": "f-rgmarkespel",
         "name": "Färgmarkespel",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -1760,7 +1760,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargmarkespel"
     },
     {
-        "id": "första-beringen-i-löpning",
+        "id": "f-rsta-beringen-i-l-pning",
         "name": "Första beringen i löpning",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1771,7 +1771,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beringen-i-lopning"
     },
     {
-        "id": "första-beröringen-med-press",
+        "id": "f-rsta-ber-ringen-med-press",
         "name": "Första beröringen med press",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -1782,7 +1782,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beroringen-med-press"
     },
     {
-        "id": "första-beröringen-och-genomskarningspass",
+        "id": "f-rsta-ber-ringen-och-genomskarningspass",
         "name": "Första beröringen och genomskarningspass",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -1793,7 +1793,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beroringen-och-genomskarningspass"
     },
     {
-        "id": "försvarare-i-cirkel",
+        "id": "f-rsvarare-i-cirkel",
         "name": "Försvarare i cirkel",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -1804,7 +1804,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsvarare-i-cirkel"
     },
     {
-        "id": "försvarsspel",
+        "id": "f-rsvarsspel",
         "name": "Försvarsspel",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -1859,7 +1859,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/grindspel-i-par"
     },
     {
-        "id": "grindvalslöpning",
+        "id": "grindvalsl-pning",
         "name": "Grindvalslöpning",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -1870,7 +1870,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/grindvalslopning"
     },
     {
-        "id": "gruppsammanhallningsövning",
+        "id": "gruppsammanhallnings-vning",
         "name": "Gruppsammanhallningsövning",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -1991,7 +1991,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-6-zoner"
     },
     {
-        "id": "håll-bollen-under-kontroll",
+        "id": "h-ll-bollen-under-kontroll",
         "name": "Håll bollen under kontroll",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -2002,7 +2002,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-bollen-under-kontroll"
     },
     {
-        "id": "håll-din-sida-ren",
+        "id": "h-ll-din-sida-ren",
         "name": "Håll din sida ren",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -2013,7 +2013,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-din-sida-ren"
     },
     {
-        "id": "håll-din-sida-ren-kopia",
+        "id": "h-ll-din-sida-ren-kopia",
         "name": "Håll din sida ren kopia",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -2024,7 +2024,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-din-sida-ren-kopia"
     },
     {
-        "id": "håll-ledningen",
+        "id": "h-ll-ledningen",
         "name": "Håll ledningen",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -2035,7 +2035,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-ledningen"
     },
     {
-        "id": "hörnspel-i-par",
+        "id": "h-rnspel-i-par",
         "name": "Hörnspel i par",
         "category": "Taktik",
         "focus": "Fasta situationer",
@@ -2046,7 +2046,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hornspel-i-par"
     },
     {
-        "id": "inkastsövning-i-par",
+        "id": "inkasts-vning-i-par",
         "name": "Inkastsövning i par",
         "category": "Taktik",
         "focus": "Fasta situationer",
@@ -2057,7 +2057,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inkastsovning-i-par"
     },
     {
-        "id": "inlägg-från-kanten-och-avslut",
+        "id": "inl-gg-fr-n-kanten-och-avslut",
         "name": "Inlägg från kanten och avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2068,7 +2068,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-fran-kanten-och-avslut"
     },
     {
-        "id": "inlägg-från-kanten-till-mål",
+        "id": "inl-gg-fr-n-kanten-till-m-l",
         "name": "Inlägg från kanten till mål",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2079,7 +2079,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-fran-kanten-till-mal"
     },
     {
-        "id": "inlägg-med-väggpassning",
+        "id": "inl-gg-med-v-ggpassning",
         "name": "Inlägg med väggpassning",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2090,7 +2090,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-med-vaggpassning"
     },
     {
-        "id": "inlägg-och-avslut-i-boxen-3v2",
+        "id": "inl-gg-och-avslut-i-boxen-3v2",
         "name": "Inlägg och avslut i boxen 3v2",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2101,7 +2101,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-och-avslut-i-boxen-3v2"
     },
     {
-        "id": "inläggsspel",
+        "id": "inl-ggsspel",
         "name": "Inläggsspel",
         "category": "Spel",
         "focus": "Avslut",
@@ -2112,7 +2112,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlaggsspel"
     },
     {
-        "id": "inlägg-till-kanten-inlägg-och-avslut",
+        "id": "inl-gg-till-kanten-inl-gg-och-avslut",
         "name": "Inlägg till kanten inlägg och avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2123,7 +2123,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-till-kanten-inlagg-och-avslut"
     },
     {
-        "id": "inlägg-till-tredjeman-och-avslut-från-centrum",
+        "id": "inl-gg-till-tredjeman-och-avslut-fr-n-centrum",
         "name": "Inlägg till tredjeman och avslut från centrum",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2145,7 +2145,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/jagstafett"
     },
     {
-        "id": "jagstafett-på-rad",
+        "id": "jagstafett-p-rad",
         "name": "Jagstafett på rad",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -2200,7 +2200,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kull-i-fyrkanten"
     },
     {
-        "id": "kull-med-boll-i-händerna",
+        "id": "kull-med-boll-i-h-nderna",
         "name": "Kull med boll i händerna",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -2211,7 +2211,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kull-med-boll-i-handerna"
     },
     {
-        "id": "kurragömma-med-räddare",
+        "id": "kurrag-mma-med-r-ddare",
         "name": "Kurragömma med räddare",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -2222,7 +2222,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kurragomma-med-raddare"
     },
     {
-        "id": "kägelbana-utan-boll",
+        "id": "k-gelbana-utan-boll",
         "name": "Kägelbana utan boll",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -2233,7 +2233,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kagelbana-utan-boll"
     },
     {
-        "id": "kägelkrig-2",
+        "id": "k-gelkrig-2",
         "name": "Kägelkrig 2",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2244,7 +2244,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kagelkrig-2"
     },
     {
-        "id": "kältävling",
+        "id": "k-lt-vling",
         "name": "Kältävling",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -2299,7 +2299,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/linjedribblingsstafett"
     },
     {
-        "id": "litet-spel-i-straffområdet",
+        "id": "litet-spel-i-straffomr-det",
         "name": "Litet spel i straffområdet",
         "category": "Spel",
         "focus": "Avslut",
@@ -2310,7 +2310,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/litet-spel-i-straffomradet"
     },
     {
-        "id": "L-minuspassningsövning-med-tre-spelare",
+        "id": "l-minuspassnings-vning-med-tre-spelare",
         "name": "L minuspassningsövning med tre spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2321,7 +2321,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lminuspassningsoevning-med-tre-spelare"
     },
     {
-        "id": "lossa-dig-från-motståndaren",
+        "id": "lossa-dig-fr-n-motst-ndaren",
         "name": "Lossa dig från motståndaren",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -2332,7 +2332,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lossa-dig-fran-motstandaren"
     },
     {
-        "id": "lura-din-motståndare",
+        "id": "lura-din-motst-ndare",
         "name": "Lura din motståndare",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -2354,7 +2354,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lyssna-gruppera"
     },
     {
-        "id": "lång-och-kort-passning-med-tre-spelare",
+        "id": "l-ng-och-kort-passning-med-tre-spelare",
         "name": "Lång och kort passning med tre spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2387,7 +2387,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/minaret"
     },
     {
-        "id": "mittfältarens-vändning-väggpassningsrörelse",
+        "id": "mittf-ltarens-v-ndning-v-ggpassningsr-relse",
         "name": "Mittfältarens vändning väggpassningsrörelse",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2420,7 +2420,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/mottagning-i-fyrkant"
     },
     {
-        "id": "målgörande-från-inlägg",
+        "id": "m-lg-rande-fr-n-inl-gg",
         "name": "Målgörande från inlägg",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2431,7 +2431,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-fran-inlagg"
     },
     {
-        "id": "målgörande-i-trängsel",
+        "id": "m-lg-rande-i-tr-ngsel",
         "name": "Målgörande i trängsel",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2442,7 +2442,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-i-trangsel"
     },
     {
-        "id": "målgörande-med-nickning",
+        "id": "m-lg-rande-med-nickning",
         "name": "Målgörande med nickning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2453,7 +2453,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-med-nickning"
     },
     {
-        "id": "målgörarstävling",
+        "id": "m-lg-rarst-vling",
         "name": "Målgörarstävling",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2464,7 +2464,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorarstavling"
     },
     {
-        "id": "målvaktens-reaktionsrotationer",
+        "id": "m-lvaktens-reaktionsrotationer",
         "name": "Målvaktens reaktionsrotationer",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2475,7 +2475,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-reaktionsrotationer"
     },
     {
-        "id": "målvaktens-uppvärmning-boxningplus-räddning",
+        "id": "m-lvaktens-uppv-rmning-boxningplus-r-ddning",
         "name": "Målvaktens uppvärmning boxningplus räddning",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2486,7 +2486,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-uppvarmning-boxningplus-raddning"
     },
     {
-        "id": "målvaktens-uppvärmning-passning-plus-räddning",
+        "id": "m-lvaktens-uppv-rmning-passning-plus-r-ddning",
         "name": "Målvaktens uppvärmning passning plus räddning",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2497,7 +2497,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-uppvarmning-passning-plus-raddning"
     },
     {
-        "id": "målvakt-och-snabba-fötter",
+        "id": "m-lvakt-och-snabba-f-tter",
         "name": "Målvakt och snabba fötter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2508,7 +2508,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvakt-och-snabba-fotter"
     },
     {
-        "id": "målvaktskrig",
+        "id": "m-lvaktskrig",
         "name": "Målvaktskrig",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2519,7 +2519,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktskrig"
     },
     {
-        "id": "målvaktskrig-med-lagkamrater",
+        "id": "m-lvaktskrig-med-lagkamrater",
         "name": "Målvaktskrig med lagkamrater",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2530,7 +2530,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktskrig-med-lagkamrater"
     },
     {
-        "id": "målvaktsspel",
+        "id": "m-lvaktsspel",
         "name": "Målvaktsspel",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -2552,7 +2552,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nickningsutmaning"
     },
     {
-        "id": "nickningsövning-med-tre-spelare",
+        "id": "nicknings-vning-med-tre-spelare",
         "name": "Nickningsövning med tre spelare",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2585,7 +2585,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nummerpasningar"
     },
     {
-        "id": "observation-passning-rörelse-och-avslut-i-1v1-situation",
+        "id": "observation-passning-r-relse-och-avslut-i-1v1-situation",
         "name": "Observation passning rörelse och avslut i 1v1 situation",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2596,7 +2596,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/observation-passning-rorelse-och-avslut-i-1v1-situation"
     },
     {
-        "id": "offsidefällans-undvikande-med-avslut",
+        "id": "offsidef-llans-undvikande-med-avslut",
         "name": "Offsidefällans undvikande med avslut",
         "category": "Taktik",
         "focus": "Uppspel & Ytor",
@@ -2607,7 +2607,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/offsidefallans-undvikande-med-avslut"
     },
     {
-        "id": "overraskningsskott-från-fyrkanten",
+        "id": "overraskningsskott-fr-n-fyrkanten",
         "name": "Overraskningsskott från fyrkanten",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2662,7 +2662,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passa-och-reagera"
     },
     {
-        "id": "passavarvavgör",
+        "id": "passavarvavg-r",
         "name": "Passavarvavgör",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2673,7 +2673,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passavarvavgor"
     },
     {
-        "id": "passavändavgör",
+        "id": "passav-ndavg-r",
         "name": "Passavändavgör",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2684,7 +2684,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passavandavgor"
     },
     {
-        "id": "pass-minusskott-minusövning",
+        "id": "pass-minusskott-minus-vning",
         "name": "Pass minusskott minusövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2706,7 +2706,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-i-par-med-en-spelare-som-backar"
     },
     {
-        "id": "passning-i-par-med-två-bollar",
+        "id": "passning-i-par-med-tv-bollar",
         "name": "Passning i par med två bollar",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2728,7 +2728,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-med-fyra-spelare"
     },
     {
-        "id": "passning-med-första-beröringen",
+        "id": "passning-med-f-rsta-ber-ringen",
         "name": "Passning med första beröringen",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2739,7 +2739,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-med-forsta-beroringen"
     },
     {
-        "id": "passning-med-löpning-bakom",
+        "id": "passning-med-l-pning-bakom",
         "name": "Passning med löpning bakom",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2761,7 +2761,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-avslut"
     },
     {
-        "id": "passning-och-avslut-mellan-försvarare",
+        "id": "passning-och-avslut-mellan-f-rsvarare",
         "name": "Passning och avslut mellan försvarare",
         "category": "Teknik",
         "focus": "Avslut",
@@ -2772,7 +2772,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-avslut-mellan-forsvarare"
     },
     {
-        "id": "passning-och-löpslalom",
+        "id": "passning-och-l-pslalom",
         "name": "Passning och löpslalom",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2794,7 +2794,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-runda-kompisen"
     },
     {
-        "id": "passning-och-rörelse",
+        "id": "passning-och-r-relse",
         "name": "Passning och rörelse",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2805,7 +2805,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse"
     },
     {
-        "id": "passning-och-rörelse-2",
+        "id": "passning-och-r-relse-2",
         "name": "Passning och rörelse 2",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2816,7 +2816,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-2"
     },
     {
-        "id": "passning-och-rörelse-för-att-bli-spelbar",
+        "id": "passning-och-r-relse-f-r-att-bli-spelbar",
         "name": "Passning och rörelse för att bli spelbar",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2827,7 +2827,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-for-att-bli-spelbar"
     },
     {
-        "id": "passning-och-rörelse-i-kors",
+        "id": "passning-och-r-relse-i-kors",
         "name": "Passning och rörelse i kors",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2838,7 +2838,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-i-kors"
     },
     {
-        "id": "passning-och-rörelse-i-par",
+        "id": "passning-och-r-relse-i-par",
         "name": "Passning och rörelse i par",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2849,7 +2849,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-i-par"
     },
     {
-        "id": "passningsdrill-för-uppvärmning",
+        "id": "passningsdrill-f-r-uppv-rmning",
         "name": "Passningsdrill för uppvärmning",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -2937,7 +2937,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillning-med-avslutning"
     },
     {
-        "id": "passningsdrillövning-i-fyrkant",
+        "id": "passningsdrill-vning-i-fyrkant",
         "name": "Passningsdrillövning i fyrkant",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2948,7 +2948,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-i-fyrkant"
     },
     {
-        "id": "passningsdrillövning-i-fyrkant-med-press",
+        "id": "passningsdrill-vning-i-fyrkant-med-press",
         "name": "Passningsdrillövning i fyrkant med press",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -2959,7 +2959,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-i-fyrkant-med-press"
     },
     {
-        "id": "passningsdrillövning-med-fyra-spelare",
+        "id": "passningsdrill-vning-med-fyra-spelare",
         "name": "Passningsdrillövning med fyra spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2970,7 +2970,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-med-fyra-spelare"
     },
     {
-        "id": "passningsdrillövning-med-rörelser",
+        "id": "passningsdrill-vning-med-r-relser",
         "name": "Passningsdrillövning med rörelser",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -2981,7 +2981,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-med-rorelser"
     },
     {
-        "id": "passningsflöde",
+        "id": "passningsfl-de",
         "name": "Passningsflöde",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3025,7 +3025,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsordningsspel"
     },
     {
-        "id": "passningsspel-med-joker-tärningsfemma",
+        "id": "passningsspel-med-joker-t-rningsfemma",
         "name": "Passningsspel med joker tärningsfemma",
         "category": "Spel",
         "focus": "Passningar & Mottagning",
@@ -3058,7 +3058,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsubning-med-fyra-spelare"
     },
     {
-        "id": "passningsövning-för-riktning-av-första-touch",
+        "id": "passnings-vning-f-r-riktning-av-f-rsta-touch",
         "name": "Passningsövning för riktning av första touch",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3069,7 +3069,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-foer-riktning-av-foersta-touch"
     },
     {
-        "id": "passningsövning-i-fyrkant-med-fem-spelare",
+        "id": "passnings-vning-i-fyrkant-med-fem-spelare",
         "name": "Passningsövning i fyrkant med fem spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3080,7 +3080,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-fyrkant-med-fem-spelare"
     },
     {
-        "id": "passningsövning-i-fyrkant-med-tre-spelare",
+        "id": "passnings-vning-i-fyrkant-med-tre-spelare",
         "name": "Passningsövning i fyrkant med tre spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3091,7 +3091,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-fyrkant-med-tre-spelare"
     },
     {
-        "id": "passningsövning-i-par",
+        "id": "passnings-vning-i-par",
         "name": "Passningsövning i par",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3102,7 +3102,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par"
     },
     {
-        "id": "passningsövning-i-par-2",
+        "id": "passnings-vning-i-par-2",
         "name": "Passningsövning i par 2",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3113,7 +3113,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-2"
     },
     {
-        "id": "passningsövning-i-par-med-första-berörningen",
+        "id": "passnings-vning-i-par-med-f-rsta-ber-rningen",
         "name": "Passningsövning i par med första berörningen",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3124,7 +3124,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-forsta-berorningen"
     },
     {
-        "id": "passningsövning-i-par-med-portar",
+        "id": "passnings-vning-i-par-med-portar",
         "name": "Passningsövning i par med portar",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3135,7 +3135,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-portar"
     },
     {
-        "id": "passningsövning-i-par-med-portar-2",
+        "id": "passnings-vning-i-par-med-portar-2",
         "name": "Passningsövning i par med portar 2",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3146,7 +3146,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-portar-2"
     },
     {
-        "id": "passningsövning-i-två-led",
+        "id": "passnings-vning-i-tv-led",
         "name": "Passningsövning i två led",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3157,7 +3157,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-tva-led"
     },
     {
-        "id": "passningsövning-med-avslutning",
+        "id": "passnings-vning-med-avslutning",
         "name": "Passningsövning med avslutning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3168,7 +3168,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-avslutning"
     },
     {
-        "id": "passningsövning-med-fyra-spelare",
+        "id": "passnings-vning-med-fyra-spelare",
         "name": "Passningsövning med fyra spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3179,7 +3179,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-fyra-spelare"
     },
     {
-        "id": "passningsövning-med-första-beröringen",
+        "id": "passnings-vning-med-f-rsta-ber-ringen",
         "name": "Passningsövning med första beröringen",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3190,7 +3190,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-forsta-beroeringen"
     },
     {
-        "id": "passningsövning-med-tre-spelare",
+        "id": "passnings-vning-med-tre-spelare",
         "name": "Passningsövning med tre spelare",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3201,7 +3201,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-tre-spelare"
     },
     {
-        "id": "passningsövning-med-tre-spelare-2",
+        "id": "passnings-vning-med-tre-spelare-2",
         "name": "Passningsövning med tre spelare 2",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3212,7 +3212,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-tre-spelare-2"
     },
     {
-        "id": "passning-till-mittfältsspelaren",
+        "id": "passning-till-mittf-ltsspelaren",
         "name": "Passning till mittfältsspelaren",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3223,7 +3223,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-mittfaltsspelaren"
     },
     {
-        "id": "passning-till-tredjeman-för-avslut",
+        "id": "passning-till-tredjeman-f-r-avslut",
         "name": "Passning till tredjeman för avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3234,7 +3234,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-tredjeman-for-avslut"
     },
     {
-        "id": "passning-till-tredjeman-och-avslut-från-inlägg",
+        "id": "passning-till-tredjeman-och-avslut-fr-n-inl-gg",
         "name": "Passning till tredjeman och avslut från inlägg",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3245,7 +3245,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-tredjeman-och-avslut-fran-inlagg"
     },
     {
-        "id": "pass-och-avslutningsövning",
+        "id": "pass-och-avslutnings-vning",
         "name": "Pass och avslutningsövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3256,7 +3256,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pass-och-avslutningsoevning"
     },
     {
-        "id": "passtävling-med-lag",
+        "id": "passt-vling-med-lag",
         "name": "Passtävling med lag",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3311,7 +3311,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/portkamp"
     },
     {
-        "id": "precisionssparktävling",
+        "id": "precisionssparkt-vling",
         "name": "Precisionssparktävling",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3322,7 +3322,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/precisionssparktavling"
     },
     {
-        "id": "reaktionsräddning-i-kvadrat",
+        "id": "reaktionsr-ddning-i-kvadrat",
         "name": "Reaktionsräddning i kvadrat",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -3344,7 +3344,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionsspel-1v1"
     },
     {
-        "id": "reaktionsspel-anfalla-eller-försvara",
+        "id": "reaktionsspel-anfalla-eller-f-rsvara",
         "name": "Reaktionsspel anfalla eller försvara",
         "category": "Spel",
         "focus": "Press & Omställning",
@@ -3355,7 +3355,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionsspel-anfalla-eller-forsvara"
     },
     {
-        "id": "reaktionstävling",
+        "id": "reaktionst-vling",
         "name": "Reaktionstävling",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -3388,7 +3388,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/rollbyte-1v1"
     },
     {
-        "id": "rondo-utmaning-inlägg",
+        "id": "rondo-utmaning-inl-gg",
         "name": "Rondo utmaning inlägg",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -3421,7 +3421,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/rymlingen"
     },
     {
-        "id": "samla-kottarna-minus-dribblingstävling-i-par",
+        "id": "samla-kottarna-minus-dribblingst-vling-i-par",
         "name": "Samla kottarna minus dribblingstävling i par",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -3432,7 +3432,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/samla-kottarna-minus-dribblingstavling-i-par"
     },
     {
-        "id": "se-upp-för-kompisen",
+        "id": "se-upp-f-r-kompisen",
         "name": "Se upp för kompisen",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -3443,7 +3443,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/se-upp-for-kompisen"
     },
     {
-        "id": "skottbana-med-fyra-mål",
+        "id": "skottbana-med-fyra-m-l",
         "name": "Skottbana med fyra mål",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3454,7 +3454,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottbana-med-fyra-mal"
     },
     {
-        "id": "skottbana-med-fyra-mål-och-passning",
+        "id": "skottbana-med-fyra-m-l-och-passning",
         "name": "Skottbana med fyra mål och passning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3465,7 +3465,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottbana-med-fyra-mal-och-passning"
     },
     {
-        "id": "skott-efter-fångstområdet",
+        "id": "skott-efter-f-ngstomr-det",
         "name": "Skott efter fångstområdet",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3476,7 +3476,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skott-efter-fangstomradet"
     },
     {
-        "id": "skott-från-volley-halvvolley-2",
+        "id": "skott-fr-n-volley-halvvolley-2",
         "name": "Skott från volley halvvolley 2",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3498,7 +3498,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottkvarn"
     },
     {
-        "id": "skott-på-volley-halvvolley",
+        "id": "skott-p-volley-halvvolley",
         "name": "Skott på volley halvvolley",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3520,7 +3520,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottrally"
     },
     {
-        "id": "skottävling",
+        "id": "skott-vling",
         "name": "Skottävling",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3531,7 +3531,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottavling"
     },
     {
-        "id": "skottövning",
+        "id": "skott-vning",
         "name": "Skottövning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3542,7 +3542,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning"
     },
     {
-        "id": "skottövning-med-dribbling",
+        "id": "skott-vning-med-dribbling",
         "name": "Skottövning med dribbling",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3553,7 +3553,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-dribbling"
     },
     {
-        "id": "skottövning-med-fint-vändning",
+        "id": "skott-vning-med-fint-v-ndning",
         "name": "Skottövning med fint vändning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3564,7 +3564,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-fint-vandning"
     },
     {
-        "id": "skottövning-med-första-touchningar",
+        "id": "skott-vning-med-f-rsta-touchningar",
         "name": "Skottövning med första touchningar",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3575,7 +3575,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-forsta-touchningar"
     },
     {
-        "id": "skottövning-med-passning",
+        "id": "skott-vning-med-passning",
         "name": "Skottövning med passning",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3586,7 +3586,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passning"
     },
     {
-        "id": "skottövning-med-passningar",
+        "id": "skott-vning-med-passningar",
         "name": "Skottövning med passningar",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3597,7 +3597,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passningar"
     },
     {
-        "id": "skottövning-med-passningar-2",
+        "id": "skott-vning-med-passningar-2",
         "name": "Skottövning med passningar 2",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3608,7 +3608,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passningar-2"
     },
     {
-        "id": "skottövning-med-rörelser",
+        "id": "skott-vning-med-r-relser",
         "name": "Skottövning med rörelser",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3619,7 +3619,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-rorelser"
     },
     {
-        "id": "skyttetävling-mot-tre-mål",
+        "id": "skyttet-vling-mot-tre-m-l",
         "name": "Skyttetävling mot tre mål",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3630,7 +3630,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skyttetavling-mot-tre-mal"
     },
     {
-        "id": "slalomtävling-med-avslut",
+        "id": "slalomt-vling-med-avslut",
         "name": "Slalomtävling med avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3652,7 +3652,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel"
     },
     {
-        "id": "slutspel-enbart-med-målvakter",
+        "id": "slutspel-enbart-med-m-lvakter",
         "name": "Slutspel enbart med målvakter",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -3674,7 +3674,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-att-bredda-och-komprimera"
     },
     {
-        "id": "slutspel-med-förbjuden-zon",
+        "id": "slutspel-med-f-rbjuden-zon",
         "name": "Slutspel med förbjuden zon",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -3685,7 +3685,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-forbjuden-zon"
     },
     {
-        "id": "slutspel-med-förbjudna-zoner-2",
+        "id": "slutspel-med-f-rbjudna-zoner-2",
         "name": "Slutspel med förbjudna zoner 2",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -3707,7 +3707,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-manmarkering"
     },
     {
-        "id": "slutspel-med-obligatoriskt-avancemang-över-mittlinjen",
+        "id": "slutspel-med-obligatoriskt-avancemang-ver-mittlinjen",
         "name": "Slutspel med obligatoriskt avancemang över mittlinjen",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -3729,7 +3729,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-spelarmarkering"
     },
     {
-        "id": "snabb-1v1-i-försvarsområdet",
+        "id": "snabb-1v1-i-f-rsvarsomr-det",
         "name": "Snabb 1v1 i försvarsområdet",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -3740,7 +3740,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/snabb-1v1-i-forsvarsomradet"
     },
     {
-        "id": "snabbast-vinner-målskyttetävling",
+        "id": "snabbast-vinner-m-lskyttet-vling",
         "name": "Snabbast vinner målskyttetävling",
         "category": "Teknik",
         "focus": "Avslut",
@@ -3762,7 +3762,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/snabbhet-och-reaktion-med-markeringsplattor"
     },
     {
-        "id": "sparka-bort-kompisens-boll-från-zonen",
+        "id": "sparka-bort-kompisens-boll-fr-n-zonen",
         "name": "Sparka bort kompisens boll från zonen",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -3773,7 +3773,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/sparka-bort-kompisens-boll-fran-zonen"
     },
     {
-        "id": "sparka-kompisens-boll-ut-från-området-2",
+        "id": "sparka-kompisens-boll-ut-fr-n-omr-det-2",
         "name": "Sparka kompisens boll ut från området 2",
         "category": "Taktik",
         "focus": "Press & Omställning",
@@ -3828,7 +3828,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/spel-skjut-innan-mittlinjen"
     },
     {
-        "id": "speluppbyggnad-via-målvakten",
+        "id": "speluppbyggnad-via-m-lvakten",
         "name": "Speluppbyggnad via målvakten",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -3839,7 +3839,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/speluppbyggnad-via-malvakten"
     },
     {
-        "id": "speluppbyggnad-via-målvakten-3",
+        "id": "speluppbyggnad-via-m-lvakten-3",
         "name": "Speluppbyggnad via målvakten 3",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -3850,7 +3850,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/speluppbyggnad-via-malvakten-3"
     },
     {
-        "id": "sten-sax-påse",
+        "id": "sten-sax-p-se",
         "name": "Sten sax påse",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -3861,7 +3861,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/sten-sax-pase"
     },
     {
-        "id": "studsa-över-repet",
+        "id": "studsa-ver-repet",
         "name": "Studsa över repet",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -3883,7 +3883,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/studspassningsutmaning"
     },
     {
-        "id": "stäng-vägarna-och-erövra-bollen",
+        "id": "st-ng-v-garna-och-er-vra-bollen",
         "name": "Stäng vägarna och erövra bollen",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -3894,7 +3894,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/stang-vagarna-och-erovra-bollen"
     },
     {
-        "id": "stäng-vägar-och-erövra-bollen",
+        "id": "st-ng-v-gar-och-er-vra-bollen",
         "name": "Stäng vägar och erövra bollen",
         "category": "Taktik",
         "focus": "Försvarsspel",
@@ -3949,7 +3949,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/trafikljusminusleken"
     },
     {
-        "id": "tre-i-rad-med-västar-koner",
+        "id": "tre-i-rad-med-v-star-koner",
         "name": "Tre i rad med västar koner",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -3993,7 +3993,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-lags-8v4"
     },
     {
-        "id": "trelagsspel-med-två-bollar",
+        "id": "trelagsspel-med-tv-bollar",
         "name": "Trelagsspel med två bollar",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -4015,7 +4015,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-zons-rondo"
     },
     {
-        "id": "triangelkull-och-bollrövning",
+        "id": "triangelkull-och-bollr-vning",
         "name": "Triangelkull och bollrövning",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4037,7 +4037,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tryckare-i-cirkeln"
     },
     {
-        "id": "tvåplansspel",
+        "id": "tv-plansspel",
         "name": "Tvåplansspel",
         "category": "Spel",
         "focus": "Uppspel & Ytor",
@@ -4048,7 +4048,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tvaplansspel"
     },
     {
-        "id": "tvåstegs-målgörande",
+        "id": "tv-stegs-m-lg-rande",
         "name": "Tvåstegs målgörande",
         "category": "Teknik",
         "focus": "Avslut",
@@ -4056,7 +4056,7 @@ const exercises = [
         "format": "7v7",
         "minP": 6,
         "desc": "Tvåstegs målgörande – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tvastegs-malg%D0%BE%D1%80ande"
+        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tvastegs-malgорande"
     },
     {
         "id": "undvikande-av-offside-med-avslut",
@@ -4081,7 +4081,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/undvika-offside"
     },
     {
-        "id": "undvik-och-behåll-bollen",
+        "id": "undvik-och-beh-ll-bollen",
         "name": "Undvik och behåll bollen",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4092,7 +4092,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/undvik-och-behall-bollen"
     },
     {
-        "id": "uppspel-via-målvakten-2",
+        "id": "uppspel-via-m-lvakten-2",
         "name": "Uppspel via målvakten 2",
         "category": "Målvakt",
         "focus": "Målvakt",
@@ -4103,7 +4103,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppspel-via-malvakten-2"
     },
     {
-        "id": "uppvärmning-med-dribbling-och-passningar",
+        "id": "uppv-rmning-med-dribbling-och-passningar",
         "name": "Uppvärmning med dribbling och passningar",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4114,7 +4114,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-dribbling-och-passningar"
     },
     {
-        "id": "uppvärmning-med-passningar",
+        "id": "uppv-rmning-med-passningar",
         "name": "Uppvärmning med passningar",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4125,7 +4125,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-passningar"
     },
     {
-        "id": "uppvärmning-med-passningsspel-mellan-två-lag",
+        "id": "uppv-rmning-med-passningsspel-mellan-tv-lag",
         "name": "Uppvärmning med passningsspel mellan två lag",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4136,7 +4136,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-passningsspel-mellan-tva-lag"
     },
     {
-        "id": "uppvärmningsdribbling",
+        "id": "uppv-rmningsdribbling",
         "name": "Uppvärmningsdribbling",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4147,7 +4147,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmningsdribbling"
     },
     {
-        "id": "uppvärmningskull-med-mål-och-bollar",
+        "id": "uppv-rmningskull-med-m-l-och-bollar",
         "name": "Uppvärmningskull med mål och bollar",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4169,7 +4169,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/ut-genom-centrum"
     },
     {
-        "id": "utmana-försvara-med-mål",
+        "id": "utmana-f-rsvara-med-m-l",
         "name": "Utmana försvara med mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4180,7 +4180,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/utmana-forsvara-med-mal"
     },
     {
-        "id": "utmana-försvara-med-portmål",
+        "id": "utmana-f-rsvara-med-portm-l",
         "name": "Utmana försvara med portmål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4202,7 +4202,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/utpassningsboll-till-egen-spelare"
     },
     {
-        "id": "vaj-och-behåll-bollen",
+        "id": "vaj-och-beh-ll-bollen",
         "name": "Vaj och behåll bollen",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4213,7 +4213,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaj-och-behall-bollen"
     },
     {
-        "id": "vem-hinner-först",
+        "id": "vem-hinner-f-rst",
         "name": "Vem hinner först",
         "category": "Fysik",
         "focus": "Snabbhet & Koordination",
@@ -4224,7 +4224,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vem-hinner-forst"
     },
     {
-        "id": "vem-är-rädd-för-försvararen",
+        "id": "vem-r-r-dd-f-r-f-rsvararen",
         "name": "Vem är rädd för försvararen",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4257,7 +4257,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vinn-och-avsluta"
     },
     {
-        "id": "väggpassning-och-inlägg-till-avslut",
+        "id": "v-ggpassning-och-inl-gg-till-avslut",
         "name": "Väggpassning och inlägg till avslut",
         "category": "Teknik",
         "focus": "Avslut",
@@ -4268,7 +4268,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaggpassning-och-inlagg-till-avslut"
     },
     {
-        "id": "välta-koner-lek",
+        "id": "v-lta-koner-lek",
         "name": "Välta koner lek",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
@@ -4279,7 +4279,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaelta-koner-lek"
     },
     {
-        "id": "vända-mål",
+        "id": "v-nda-m-l",
         "name": "Vända mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4290,7 +4290,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vanda-mal"
     },
     {
-        "id": "vänd-kottarna",
+        "id": "v-nd-kottarna",
         "name": "Vänd kottarna",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4301,7 +4301,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vand-kottarna"
     },
     {
-        "id": "vänd-och-välj-rätt-mål",
+        "id": "v-nd-och-v-lj-r-tt-m-l",
         "name": "Vänd och välj rätt mål",
         "category": "Teknik",
         "focus": "Dribbling & 1v1",
@@ -4312,7 +4312,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vand-och-valj-ratt-mal"
     },
     {
-        "id": "Åttans rotation",
+        "id": "ttans-rotation",
         "name": "Åttans rotation",
         "category": "Teknik",
         "focus": "Passningar & Mottagning",
@@ -4323,7 +4323,7 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/attans-rotation"
     },
     {
-        "id": "Äppelstölden",
+        "id": "ppelst-lden",
         "name": "Äppelstölden",
         "category": "Uppvärmning",
         "focus": "Rörlighet & Bollkontroll",
