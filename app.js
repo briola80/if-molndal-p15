@@ -2027,19 +2027,44 @@ window.generateWorkout = function() {
         selectedExercises.push({ ...warmupEx, customTime: warmUpTime, roleTitle: "Uppvärmning" });
     }
 
-    const focusList = selectedFocuses.length > 0 ? selectedFocuses : ["Uppspel & Ytor", "Avslut"];
+    const focusList = selectedFocuses.length > 0 ? selectedFocuses : ["Pass/Tillslag", "Uppspel & Ytor", "Avslut"];
     let remainingTime = Math.max(15, totalDuration - warmUpTime);
     let timePerFocus = Math.max(10, Math.floor(remainingTime / focusList.length));
 
+    const matchesFocus = (ex, focus) => {
+        if (ex.focus === focus) return true;
+        if (focus === "Pass/Tillslag") {
+            const text = `${ex.focus || ""} ${ex.category || ""} ${ex.name || ""} ${ex.desc || ""}`.toLowerCase();
+            return text.includes("pass") || text.includes("tillslag");
+        }
+        return false;
+    };
+
     focusList.forEach(focus => {
-        let matches = allEx.filter(ex => ex.focus === focus && (!ex.minP || ex.minP <= effectiveMinPlayers));
-        if (matches.length === 0) matches = allEx.filter(ex => ex.focus === focus);
+        let matches = allEx.filter(ex => matchesFocus(ex, focus) && (!ex.minP || ex.minP <= effectiveMinPlayers));
+        if (matches.length === 0) matches = allEx.filter(ex => matchesFocus(ex, focus));
         if (matches.length > 0) {
             let chosen = matches[Math.floor(Math.random() * matches.length)];
             selectedExercises.push({ ...chosen, customTime: timePerFocus, roleTitle: `Fokus: ${focus}` });
         }
     });
 
+    let html = `<p><strong>Passets längd:</strong> ${totalDuration} min | <strong>Spelform:</strong> ${format} | <strong>Underlag:</strong> ${ctx.summaryText}</p><hr style="margin:0.5rem 0">`;
+
+    selectedExercises.forEach((ex, index) => {
+        html += `
+            <div style="margin-bottom:1rem; padding-bottom:0.5rem; border-bottom:1px solid #f1f3f5;">
+                <span style="font-size:0.75rem; font-weight:bold; color:#d32f2f;">Del ${index + 1} (${ex.customTime} min) – ${ex.roleTitle}</span><br>
+                <strong>${ex.name}</strong> <span style="font-size:0.75rem; color:#6c757d">[${ex.format || format}]</span><br>
+                <span style="font-size:0.85rem;color:#6c757d">${ex.desc}</span>
+                <div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${ex.sourceUrl}" target="_blank" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>
+            </div>
+        `;
+    });
+
+    document.getElementById('workout-content').innerHTML = html;
+    document.getElementById('workout-result').style.display = 'block';
+};
     let html = `<p><strong>Passets längd:</strong> ${totalDuration} min | <strong>Spelform:</strong> ${format} | <strong>Underlag:</strong> ${ctx.summaryText}</p><hr style="margin:0.5rem 0">`;
 
     selectedExercises.forEach((ex, index) => {
