@@ -3106,54 +3106,71 @@ window.sendGroupToMatch = function(groupIndex) {
         return select;
     }
 
+    let isEnrichingLevelsRows = false;
+    let levelsObserver = null;
+
     function enrichAndFilterLevelsRows() {
-        const levelsTab = document.getElementById("levels");
-        if (!levelsTab) return;
+        if (isEnrichingLevelsRows) return;
+        isEnrichingLevelsRows = true;
+        if (levelsObserver) levelsObserver.disconnect();
+        try {
+            const levelsTab = document.getElementById("levels");
+            if (!levelsTab) return;
 
-        ensureLevelsToolbar();
-        const players = getPlayersSource();
-        const byId = new Map(players.map((p) => [String(p.id), p]));
-        const byName = new Map(players.map((p) => [String(p.name || "").trim().toLowerCase(), p]));
+            ensureLevelsToolbar();
+            const players = getPlayersSource();
+            const byId = new Map(players.map((p) => [String(p.id), p]));
+            const byName = new Map(players.map((p) => [String(p.name || "").trim().toLowerCase(), p]));
 
-        levelsTab.querySelectorAll("tbody tr, .level-player-row, [data-player-id]").forEach((row) => {
-            if (row.closest("#levels-role-toolbar")) return;
+            levelsTab.querySelectorAll("tbody tr, .level-player-row, [data-player-id]").forEach((row) => {
+                if (row.closest("#levels-role-toolbar")) return;
 
-            let player = null;
-            const pid = row.getAttribute("data-player-id") || row.dataset?.playerId;
-            if (pid && byId.has(String(pid))) {
-                player = byId.get(String(pid));
-            } else {
-                const text = (row.textContent || "").toLowerCase();
-                for (const [nameKey, pObj] of byName.entries()) {
-                    if (nameKey && text.includes(nameKey)) {
-                        player = pObj;
-                        break;
+                let player = null;
+                const pid = row.getAttribute("data-player-id") || row.dataset?.playerId;
+                if (pid && byId.has(String(pid))) {
+                    player = byId.get(String(pid));
+                } else {
+                    const text = (row.textContent || "").toLowerCase();
+                    for (const [nameKey, pObj] of byName.entries()) {
+                        if (nameKey && text.includes(nameKey)) {
+                            player = pObj;
+                            break;
+                        }
                     }
                 }
-            }
 
-            if (!player) return;
+                if (!player) return;
 
-            row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
+                row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
 
-            const nameCell = row.querySelector("td:first-child, .player-name, strong");
-            if (nameCell) {
-                let badgeHolder = row.querySelector(".levels-position-badge");
-                if (!badgeHolder) {
-                    badgeHolder = document.createElement("span");
-                    badgeHolder.className = "levels-position-badge";
-                    nameCell.appendChild(badgeHolder);
+                const nameCell = row.querySelector("td:first-child, .player-name, strong");
+                if (nameCell) {
+                    let badgeHolder = row.querySelector(".levels-position-badge");
+                    if (!badgeHolder) {
+                        badgeHolder = document.createElement("span");
+                        badgeHolder.className = "levels-position-badge";
+                        nameCell.appendChild(badgeHolder);
+                    }
+                    badgeHolder.innerHTML = formatPositionsBadgeHtml(player);
+
+                    if (!row.querySelector(".levels-quick-pos-select")) {
+                        nameCell.appendChild(buildPositionQuickSelect(player, row));
+                    }
                 }
-                badgeHolder.innerHTML = formatPositionsBadgeHtml(player);
+            });
 
-                if (!row.querySelector(".levels-quick-pos-select")) {
-                    nameCell.appendChild(buildPositionQuickSelect(player, row));
+            updateRoleCountsSummary();
+            applyRoleFilterToRows();
+        } finally {
+            isEnrichingLevelsRows = false;
+            const lvTab = document.getElementById("levels");
+            if (lvTab && typeof MutationObserver !== "undefined") {
+                if (!levelsObserver) {
+                    levelsObserver = new MutationObserver(() => enrichAndFilterLevelsRows());
                 }
+                levelsObserver.observe(lvTab, { childList: true, subtree: true });
             }
-        });
-
-        updateRoleCountsSummary();
-        applyRoleFilterToRows();
+        }
     }
 
     function applyRoleFilterToRows() {
