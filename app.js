@@ -169,6 +169,92 @@ function renderExercises() {
                </div>`
             : '';
 
+        
+function renderExercisePitchSvg(ex) {
+    const cat = String(ex.category || "Teknik");
+    const focus = String(ex.focus || "");
+    let accent = "#16a34a";
+    let label = "TEKNIK & BOLL";
+    let zoneHtml = `<circle cx="150" cy="62" r="18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                    <circle cx="115" cy="62" r="4" fill="#fde047"/>
+                    <circle cx="185" cy="62" r="4" fill="#38bdf8"/>
+                    <line x1="119" y1="62" x2="181" y2="62" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+
+    if (cat === "Målvakt" || focus === "Målvakt") {
+        accent = "#eab308";
+        label = "MÅLVAKT & STRAFFOMRÅDE";
+        zoneHtml = `<rect x="218" y="34" width="52" height="56" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+                    <rect x="256" y="48" width="14" height="28" fill="rgba(250,204,21,0.22)" stroke="#fde047" stroke-width="2"/>
+                    <circle cx="248" cy="62" r="4.5" fill="#fde047"/>
+                    <circle cx="155" cy="62" r="4" fill="#ffffff"/>
+                    <line x1="159" y1="62" x2="243" y2="62" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 2"/>`;
+    } else if (focus === "Avslut") {
+        accent = "#ef4444";
+        label = "AVSLUT & MÅLCHANS";
+        zoneHtml = `<rect x="210" y="26" width="60" height="72" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+                    <rect x="256" y="48" width="14" height="28" fill="rgba(239,68,68,0.25)" stroke="#fca5a5" stroke-width="2"/>
+                    <circle cx="175" cy="86" r="4" fill="#ffffff"/>
+                    <circle cx="205" cy="40" r="4" fill="#fde047"/>
+                    <line x1="179" y1="84" x2="254" y2="62" stroke="#fde047" stroke-width="1.8"/>`;
+    } else if (cat === "Taktik") {
+        accent = "#2563eb";
+        label = "TAKTIK & FORMATION";
+        zoneHtml = `<line x1="105" y1="22" x2="105" y2="102" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <line x1="195" y1="22" x2="195" y2="102" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
+                    <circle cx="120" cy="38" r="4" fill="#60a5fa"/>
+                    <circle cx="120" cy="86" r="4" fill="#60a5fa"/>
+                    <circle cx="165" cy="62" r="4" fill="#60a5fa"/>
+                    <circle cx="215" cy="62" r="4" fill="#fde047"/>`;
+    } else if (cat === "Spel") {
+        accent = "#0d9488";
+        label = "SPEL & YTOR";
+        zoneHtml = `<rect x="75" y="20" width="150" height="84" fill="rgba(20,184,166,0.14)" stroke="#99f6e4" stroke-width="1.5"/>
+                    <circle cx="125" cy="45" r="4" fill="#ffffff"/>
+                    <circle cx="175" cy="78" r="4" fill="#fde047"/>
+                    <circle cx="130" cy="78" r="4" fill="#f87171"/>
+                    <circle cx="170" cy="45" r="4" fill="#f87171"/>`;
+    } else if (cat === "Uppvärmning" || cat === "Fysik") {
+        accent = "#d97706";
+        label = cat.toUpperCase() + " & RÖRELSE";
+        zoneHtml = `<polyline points="55,88 105,36 155,88 205,36 245,62" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 2"/>
+                    <circle cx="55" cy="88" r="3.5" fill="#ffffff"/>
+                    <circle cx="105" cy="36" r="3.5" fill="#fde047"/>
+                    <circle cx="155" cy="88" r="3.5" fill="#fde047"/>
+                    <circle cx="205" cy="36" r="3.5" fill="#fde047"/>`;
+    }
+
+    return `
+    <div style="margin:0.55rem 0 0.65rem; border-radius:10px; overflow:hidden; border:1px solid #cbd5e1; background:#15803d;">
+        <svg viewBox="0 0 300 124" width="100%" height="118" style="display:block;" role="img" aria-label="${label}">
+            <rect x="0" y="0" width="300" height="124" fill="#15803d"/>
+            <rect x="12" y="10" width="276" height="104" rx="4" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
+            <line x1="150" y1="10" x2="150" y2="114" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+            <circle cx="150" cy="62" r="16" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
+            ${zoneHtml}
+            <rect x="18" y="15" width="136" height="18" rx="4" fill="rgba(15,23,42,0.72)"/>
+            <text x="25" y="27" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${label}</text>
+            <rect x="242" y="15" width="40" height="18" rx="4" fill="${accent}"/>
+            <text x="262" y="27" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${ex.time || 15}m</text>
+        </svg>
+    </div>`;
+}
+
+function renderExerciseDescHtml(descText) {
+    const raw = String(descText || "").trim();
+    if (!raw) return "";
+    const match = raw.match(/^Syfte:\s*(.+?)(?:\s+(?=[A-ZÅÄÖ0-9][^:]{0,35}(?:\s*–|\s*:)|1v1|2v1|3v1|4v1|4v2|5v2|Rondo|Coaching:)|$)/i);
+    if (match) {
+        const purpose = match[1].trim();
+        const rest = raw.slice(match[0].length).trim();
+        return `
+            <div style="background:#f0fdf4; border-left:3px solid #16a34a; padding:0.45rem 0.65rem; border-radius:6px; margin:0.45rem 0;">
+                <div style="font-size:0.84rem; font-weight:700; color:#166534;">Syfte: ${purpose}</div>
+            </div>
+            ${rest ? `<p style="margin:0.35rem 0 0; line-height:1.45; white-space:pre-line;">${rest}</p>` : ""}`;
+    }
+    return `<p style="margin:0.35rem 0 0; line-height:1.45; white-space:pre-line;">${raw}</p>`;
+}
+
         const setupHtml = ex.setup
             ? `<p style="margin-top:0.25rem; white-space:pre-line;"><strong>Upplägg:</strong> ${ex.setup}</p>`
             : '';
@@ -203,7 +289,8 @@ function renderExercises() {
                 ${metaHtml}
                 ${imageHtml}
                 ${setupHtml}
-                <p style="white-space:pre-line;">${ex.desc || ''}</p>
+                ${renderExercisePitchSvg(ex)}
+                    ${renderExerciseDescHtml(ex.desc)}
                 ${pointsHtml}
                 <div class="exercise-source">
                     ${linkHtml}
