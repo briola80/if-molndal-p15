@@ -7,7 +7,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1 beroring med riktningssändringar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. 1 beroring med riktningssändringar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1-beroring-med-riktningssandringar"
     },
     {
@@ -18,7 +18,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 i straffområdet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 i straffområdet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-i-straffomradet"
     },
     {
@@ -29,7 +29,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med lag – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med lag – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-lag"
     },
     {
@@ -40,7 +40,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med lag och portar – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med lag och portar – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-lag-och-portar"
     },
     {
@@ -51,7 +51,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med observation av motståndaren – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med observation av motståndaren – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-observation-av-motstandaren"
     },
     {
@@ -62,7 +62,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med situationsförändringar – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med situationsförändringar – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-situationsforandringar"
     },
     {
@@ -73,7 +73,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med slalom – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med slalom – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-slalom"
     },
     {
@@ -84,7 +84,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med stodspelare – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med stodspelare – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-stodspelare"
     },
     {
@@ -95,7 +95,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med två mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med två mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-tva-mal"
     },
     {
@@ -106,7 +106,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med två par – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med två par – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-tva-par"
     },
     {
@@ -117,7 +117,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med vända mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med vända mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-vanda-mal"
     },
     {
@@ -128,7 +128,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 med vändning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 med vändning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-med-vandning"
     },
     {
@@ -139,7 +139,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 minusminus 2v2 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 minusminus 2v2 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2"
     },
     {
@@ -150,7 +150,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 minusminus 2v2 med målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1 minusminus 2v2 med målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2-med-malvakter"
     },
     {
@@ -161,7 +161,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 minusminus 2v2 med målvakter 2 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1 minusminus 2v2 med målvakter 2 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-2v2-med-malvakter-2"
     },
     {
@@ -172,7 +172,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 minusminus 3v3plusmålvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1 minusminus 3v3plusmålvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-minusminus-3v3plusmalvakter"
     },
     {
@@ -183,7 +183,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 mot grindmål oavbrutet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 mot grindmål oavbrutet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-mot-grindmal-oavbrutet"
     },
     {
@@ -194,7 +194,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 målgörningsövning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 målgörningsövning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-malgorningsovning"
     },
     {
@@ -205,7 +205,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 passningsport – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 passningsport – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-passningsport"
     },
     {
@@ -216,7 +216,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 plus joker plus målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1 plus joker plus målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-plus-joker-plus-malvakter"
     },
     {
@@ -227,7 +227,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1plusjokrarplusmålvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1plusjokrarplusmålvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1plusjokrarplusmalvakter"
     },
     {
@@ -238,7 +238,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 plus målvakt med stegstege – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 1v1 plus målvakt med stegstege – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-plus-malvakt-med-stegstege"
     },
     {
@@ -249,7 +249,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 plus stodspelare – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 plus stodspelare – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-plus-stodspelare"
     },
     {
@@ -260,7 +260,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 på ändlinjerna – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 på ändlinjerna – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-pa-andlinjerna"
     },
     {
@@ -271,7 +271,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 reaktion och avslutning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. 1v1 reaktion och avslutning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-reaktion-och-avslutning"
     },
     {
@@ -282,7 +282,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 reaktionsduell – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. 1v1 reaktionsduell – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-reaktionsduell"
     },
     {
@@ -293,7 +293,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 reaktionstävling – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. 1v1 reaktionstävling – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-reaktionstavling"
     },
     {
@@ -304,7 +304,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 rygg mot mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 rygg mot mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-rygg-mot-mal"
     },
     {
@@ -315,7 +315,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 sida vid sida och mot mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 sida vid sida och mot mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-sida-vid-sida-och-mot-mal"
     },
     {
@@ -326,7 +326,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till fyra mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till fyra mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-mal"
     },
     {
@@ -337,7 +337,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till fyra mål lagvis med utslagning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till fyra mål lagvis med utslagning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-mal-lagvis-med-utslagning"
     },
     {
@@ -348,7 +348,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till fyra portmål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till fyra portmål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-fyra-portmal"
     },
     {
@@ -359,7 +359,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till portmål på sidorna – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till portmål på sidorna – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-portmal-pa-sidorna"
     },
     {
@@ -370,7 +370,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till två mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till två mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-tva-mal"
     },
     {
@@ -381,7 +381,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v1 till två mål 2 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v1 till två mål 2 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v1-till-tva-mal-2"
     },
     {
@@ -392,7 +392,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. 1v2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v2"
     },
     {
@@ -403,7 +403,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "1v2 bollskydd – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 1v2 bollskydd – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/1v2-bollskydd"
     },
     {
@@ -414,7 +414,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 2v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1"
     },
     {
@@ -425,7 +425,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v1 mot fyra mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 2v1 mot fyra mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1-mot-fyra-mal"
     },
     {
@@ -436,7 +436,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v1plusmålvakt – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 2v1plusmålvakt – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1plusmalvakt"
     },
     {
@@ -447,7 +447,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v1plusmålvakt med bakåtrörelse – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 2v1plusmålvakt med bakåtrörelse – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v1plusmalvakt-med-bakatrorelse"
     },
     {
@@ -458,7 +458,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 2v2 – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2"
     },
     {
@@ -469,7 +469,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 med slutspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 2v2 med slutspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-med-slutspelare"
     },
     {
@@ -480,7 +480,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 med tre lag – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 2v2 med tre lag – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-med-tre-lag"
     },
     {
@@ -491,7 +491,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 och målspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 2v2 och målspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-och-malspelare"
     },
     {
@@ -502,7 +502,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 plus målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 2v2 plus målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-plus-malvakter"
     },
     {
@@ -513,7 +513,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2plusmålvakter med slutspelare – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 2v2plusmålvakter med slutspelare – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2plusmalvakter-med-slutspelare"
     },
     {
@@ -524,7 +524,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2v2 turnering – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 2v2 turnering – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2v2-turnering"
     },
     {
@@ -535,7 +535,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "2x 1v1 på en plan – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. 2x 1v1 på en plan – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/2x-1v1-pa-en-plan"
     },
     {
@@ -546,7 +546,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v1 4v1 rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 3v1 4v1 rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v1-4v1-rondo"
     },
     {
@@ -557,7 +557,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v1 flytta och skjut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 3v1 flytta och skjut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v1-flytta-och-skjut"
     },
     {
@@ -568,7 +568,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v1 siktningsspel – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 3v1 siktningsspel – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v1-siktningsspel"
     },
     {
@@ -579,7 +579,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v2 anfall – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v2 anfall – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-anfall"
     },
     {
@@ -590,7 +590,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v2 anfall med inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 3v2 anfall med inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-anfall-med-inlagg"
     },
     {
@@ -601,7 +601,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v2 med stodspelare – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v2 med stodspelare – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-med-stodspelare"
     },
     {
@@ -612,7 +612,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v2 numerart overlage med målvaktens uppspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 3v2 numerart overlage med målvaktens uppspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-numerart-overlage-med-malvaktens-uppspel"
     },
     {
@@ -623,7 +623,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v2 overtalsspel med målvaktens uppspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. 3v2 overtalsspel med målvaktens uppspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v2-overtalsspel-med-malvaktens-uppspel"
     },
     {
@@ -634,7 +634,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 med rörliga hörnspelare – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 med rörliga hörnspelare – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-med-rorliga-hornspelare"
     },
     {
@@ -645,7 +645,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 mot mål i olika färger – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 mot mål i olika färger – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-mot-mal-i-olika-farger"
     },
     {
@@ -656,7 +656,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3plus2 i straffområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 3v3plus2 i straffområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3plus2-i-straffomradet"
     },
     {
@@ -667,7 +667,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 plus anfallande ytterbackar på båda sidor – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 plus anfallande ytterbackar på båda sidor – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-anfallande-ytterbackar-pa-bada-sidor"
     },
     {
@@ -678,7 +678,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 plus joker – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 plus joker – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-joker"
     },
     {
@@ -689,7 +689,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3plusjoker slutspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3plusjoker slutspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3plusjoker-slutspel"
     },
     {
@@ -700,7 +700,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 plus jokers på sidorna – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 plus jokers på sidorna – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-jokers-pa-sidorna"
     },
     {
@@ -711,7 +711,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3plusjokrar minushoyna – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3plusjokrar minushoyna – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3plusjokrar-minushoyna"
     },
     {
@@ -722,7 +722,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 plus kantspelare overlage via kanten – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 plus kantspelare overlage via kanten – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-kantspelare-overlage-via-kanten"
     },
     {
@@ -733,7 +733,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 plus målspelare i andzonerna – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 3v3 plus målspelare i andzonerna – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-plus-malspelare-i-andzonerna"
     },
     {
@@ -744,7 +744,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 på målområden – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 3v3 på målområden – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-pa-malomraden"
     },
     {
@@ -755,7 +755,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 till fyra mål – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 till fyra mål – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-till-fyra-mal"
     },
     {
@@ -766,7 +766,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3v3 till sex mål – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3v3 till sex mål – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3v3-till-sex-mal"
     },
     {
@@ -777,7 +777,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "3 vs 3 plus två jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 3 vs 3 plus två jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/3-vs-3-plus-tva-jokrar"
     },
     {
@@ -788,7 +788,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v1 på två zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v1 på två zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v1-pa-tva-zoner"
     },
     {
@@ -799,7 +799,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v1 rondo på två zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v1 rondo på två zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v1-rondo-pa-tva-zoner"
     },
     {
@@ -810,7 +810,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v2 flytta och skjut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v2 flytta och skjut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v2-flytta-och-skjut"
     },
     {
@@ -821,7 +821,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v2 med målgörande – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v2 med målgörande – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v2-med-malgorande"
     },
     {
@@ -832,7 +832,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v2 rondo med genompassning och avslut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v2 rondo med genompassning och avslut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v2-rondo-med-genompassning-och-avslut"
     },
     {
@@ -843,7 +843,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v2 rondo med zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 4v2 rondo med zoner – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v2-rondo-med-zoner"
     },
     {
@@ -854,7 +854,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "4v4 plus 2 jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 4v4 plus 2 jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/4v4-plus-2-jokrar"
     },
     {
@@ -865,7 +865,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v2minusrondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 5v2minusrondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v2minusrondo"
     },
     {
@@ -876,7 +876,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v3 försvar – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. 5v3 försvar – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v3-forsvar"
     },
     {
@@ -887,7 +887,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v3 speluppbyggnad – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. 5v3 speluppbyggnad – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v3-speluppbyggnad"
     },
     {
@@ -898,7 +898,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v5 i fyra zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. 5v5 i fyra zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v5-i-fyra-zoner"
     },
     {
@@ -909,7 +909,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v5 med skyddszon – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. 5v5 med skyddszon – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v5-med-skyddszon"
     },
     {
@@ -920,7 +920,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "5v5 slutspel med målspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. 5v5 slutspel med målspelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/5v5-slutspel-med-malspelare"
     },
     {
@@ -931,7 +931,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "7v3 rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. 7v3 rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/7v3-rondo"
     },
     {
@@ -942,7 +942,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Acceleration bromsning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Acceleration bromsning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/acceleration-bromsning"
     },
     {
@@ -953,7 +953,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Algjakt – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Algjakt – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/algjakt"
     },
     {
@@ -964,7 +964,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Andspel med jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Andspel med jokrar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/andspel-med-jokrar"
     },
     {
@@ -975,7 +975,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Andzonsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Andzonsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/andzonsspel"
     },
     {
@@ -986,7 +986,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslut från väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslut från väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-fran-vaggpassning"
     },
     {
@@ -997,7 +997,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslut med ryggen mot mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslut med ryggen mot mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-med-ryggen-mot-mal"
     },
     {
@@ -1008,7 +1008,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslut med väggpassningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslut med väggpassningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslut-med-vaggpassningar"
     },
     {
@@ -1019,7 +1019,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslutning efter väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslutning efter väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-efter-vaggpassning"
     },
     {
@@ -1030,7 +1030,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslutning från genomskäring – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslutning från genomskäring – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-fran-genomskaring"
     },
     {
@@ -1041,7 +1041,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslutning från genomskäring 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslutning från genomskäring 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-fran-genomskaring-2"
     },
     {
@@ -1052,7 +1052,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslutning i par – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslutning i par – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutning-i-par"
     },
     {
@@ -1063,7 +1063,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/avslutningsoevning"
     },
     {
@@ -1074,7 +1074,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bankranet – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Bankranet – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bankranet"
     },
     {
@@ -1085,7 +1085,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bikupenkurragömma – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Bikupenkurragömma – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bikupenkurragomma"
     },
     {
@@ -1096,7 +1096,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollbyte genom dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Bollbyte genom dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollbyte-genom-dribbling"
     },
     {
@@ -1107,7 +1107,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollen mot loparen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Bollen mot loparen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollen-mot-loparen"
     },
     {
@@ -1118,7 +1118,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollen snabbt i spel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Bollen snabbt i spel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollen-snabbt-i-spel"
     },
     {
@@ -1129,7 +1129,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollhallaren ar saker kurragömma – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Bollhallaren ar saker kurragömma – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollhallaren-ar-saker-kurragomma"
     },
     {
@@ -1140,7 +1140,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollkull – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Bollkull – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollkull"
     },
     {
@@ -1151,7 +1151,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollskydd utan dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Bollskydd utan dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollskydd-utan-dribbling"
     },
     {
@@ -1162,7 +1162,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bollstöld till eget bo – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Bollstöld till eget bo – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bollstold-till-eget-bo"
     },
     {
@@ -1173,7 +1173,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bostadsbyte – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Bostadsbyte – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bostadsbyte"
     },
     {
@@ -1184,7 +1184,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bowlingtävling – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Bowlingtävling – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bowlingtavling"
     },
     {
@@ -1195,7 +1195,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Brannboll med fötterna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Brannboll med fötterna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/brannboll-med-fotterna"
     },
     {
@@ -1206,7 +1206,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bredda spelet – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Bredda spelet – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bredda-spelet"
     },
     {
@@ -1217,7 +1217,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bygg bryt avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Bygg bryt avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bygg-bryt-avsluta"
     },
     {
@@ -1228,7 +1228,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Bytespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Bytespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/bytespel"
     },
     {
@@ -1239,7 +1239,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Den dolde anfallaren – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Den dolde anfallaren – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/den-dolde-anfallaren"
     },
     {
@@ -1250,7 +1250,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Den hemlige målskytten – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Den hemlige målskytten – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/den-hemlige-malskytten"
     },
     {
@@ -1261,7 +1261,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Den snabbare vinner – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Den snabbare vinner – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/den-snabbare-vinner"
     },
     {
@@ -1272,7 +1272,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbelkaos – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Dribbelkaos – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbelkaos"
     },
     {
@@ -1283,7 +1283,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbla bollen till egen bas – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Dribbla bollen till egen bas – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-bollen-till-egen-bas"
     },
     {
@@ -1294,7 +1294,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbla passa och spring – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Dribbla passa och spring – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-passa-och-spring"
     },
     {
@@ -1305,7 +1305,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbla på olika satt – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Dribbla på olika satt – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-pa-olika-satt"
     },
     {
@@ -1316,7 +1316,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbla vand vid målgrindar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Dribbla vand vid målgrindar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbla-vand-vid-malgrindar"
     },
     {
@@ -1327,7 +1327,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribblingskungen – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Dribblingskungen – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribblingskungen"
     },
     {
@@ -1338,7 +1338,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Dribbling väggpassning och avslutning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Dribbling väggpassning och avslutning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/dribbling-vaggpassning-och-avslutning"
     },
     {
@@ -1349,7 +1349,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Enkel avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Enkel avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/enkel-avslutningsoevning"
     },
     {
@@ -1360,7 +1360,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Enkel skottövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Enkel skottövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/enkel-skottovning"
     },
     {
@@ -1371,7 +1371,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Erövring av mittzonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Erövring av mittzonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/erovring-av-mittzonen"
     },
     {
@@ -1382,7 +1382,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Finta av tagarna och skjut – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Finta av tagarna och skjut – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/finta-av-tagarna-och-skjut"
     },
     {
@@ -1393,7 +1393,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Finta och skjut – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Finta och skjut – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/finta-och-skjut"
     },
     {
@@ -1404,7 +1404,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fintkarusell – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Fintkarusell – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fintkarusell"
     },
     {
@@ -1415,7 +1415,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fly från zonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Fly från zonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fly-fran-zonen"
     },
     {
@@ -1426,7 +1426,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fly ur boxen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Fly ur boxen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fly-ur-boxen"
     },
     {
@@ -1437,7 +1437,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Folj kaptenen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Folj kaptenen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/folj-kaptenen"
     },
     {
@@ -1448,7 +1448,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Folj ledaren – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Folj ledaren – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/folj-ledaren"
     },
     {
@@ -1459,7 +1459,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Formelbana – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Formelbana – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/formelbana"
     },
     {
@@ -1470,7 +1470,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fotbollminusfruktsallad – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Fotbollminusfruktsallad – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fotbollminusfruktsallad"
     },
     {
@@ -1481,7 +1481,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fotbollsmask – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Fotbollsmask – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fotbollsmask"
     },
     {
@@ -1492,7 +1492,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fotbollstennis – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Fotbollstennis – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fotbollstennis"
     },
     {
@@ -1503,7 +1503,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framatspel endast med passning bakåt – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Framatspel endast med passning bakåt – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framatspel-endast-med-passning-bakat"
     },
     {
@@ -1514,7 +1514,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framryckande 2v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Framryckande 2v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckande-2v1"
     },
     {
@@ -1525,7 +1525,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framryckningsspel förbi linjer – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Framryckningsspel förbi linjer – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckningsspel-forbi-linjer"
     },
     {
@@ -1536,7 +1536,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framryckningsspel mot försvarare – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Framryckningsspel mot försvarare – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckningsspel-mot-forsvarare"
     },
     {
@@ -1547,7 +1547,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framryckning till ytterlinjer – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Framryckning till ytterlinjer – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framryckning-till-ytterlinjer"
     },
     {
@@ -1558,7 +1558,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Framåtspel med passningar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Framåtspel med passningar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/framatspel-med-passningar"
     },
     {
@@ -1569,7 +1569,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Från kapplöpning till spel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Från kapplöpning till spel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-kapplopning-till-spel"
     },
     {
@@ -1580,7 +1580,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Från mittfältet till kanten inlägg och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Från mittfältet till kanten inlägg och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-mittfaltet-till-kanten-inlagg-och-avslut"
     },
     {
@@ -1591,7 +1591,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Från press till målgång – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Från press till målgång – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-press-till-malgang"
     },
     {
@@ -1602,7 +1602,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Från rondo till inlägg och avslut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. Från rondo till inlägg och avslut – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-rondo-till-inlagg-och-avslut"
     },
     {
@@ -1613,7 +1613,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Från väggpassning till inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Från väggpassning till inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fran-vaggpassning-till-inlagg"
     },
     {
@@ -1624,7 +1624,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyra körs dribbling och passningsövning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Fyra körs dribbling och passningsövning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyra-koers-dribbling-och-passningsoevning"
     },
     {
@@ -1635,7 +1635,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyramålsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Fyramålsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyramalsspel"
     },
     {
@@ -1646,7 +1646,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyra zoners hyena – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Fyra zoners hyena – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyra-zoners-hyena"
     },
     {
@@ -1657,7 +1657,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyrkantscirkulation – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Fyrkantscirkulation – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrkantscirkulation"
     },
     {
@@ -1668,7 +1668,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyrkantsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Fyrkantsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrkantsspel"
     },
     {
@@ -1679,7 +1679,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyrmålsräddningsspel för målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Fyrmålsräddningsspel för målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrmalsraddningsspel-for-malvakter"
     },
     {
@@ -1690,7 +1690,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fyrmålsskjutningsbana – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Fyrmålsskjutningsbana – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fyrmalsskjutningsbana"
     },
     {
@@ -1701,7 +1701,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fånga mig om du kan – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Fånga mig om du kan – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-mig-om-du-kan"
     },
     {
@@ -1712,7 +1712,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fånga om du kan – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Fånga om du kan – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-om-du-kan"
     },
     {
@@ -1723,7 +1723,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Fånga om du kan 2 – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Fånga om du kan 2 – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fanga-om-du-kan-2"
     },
     {
@@ -1734,7 +1734,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Färgdribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Färgdribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargdribbling"
     },
     {
@@ -1745,7 +1745,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Färgkull fotbollsversion – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Färgkull fotbollsversion – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargkull-fotbollsversion"
     },
     {
@@ -1756,7 +1756,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Färgmarkespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Färgmarkespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/fargmarkespel"
     },
     {
@@ -1767,7 +1767,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Första beringen i löpning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Första beringen i löpning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beringen-i-lopning"
     },
     {
@@ -1778,7 +1778,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Första beröringen med press – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Första beröringen med press – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beroringen-med-press"
     },
     {
@@ -1789,7 +1789,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Första beröringen och genomskarningspass – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Första beröringen och genomskarningspass – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsta-beroringen-och-genomskarningspass"
     },
     {
@@ -1800,7 +1800,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Försvarare i cirkel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Försvarare i cirkel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsvarare-i-cirkel"
     },
     {
@@ -1811,7 +1811,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Försvarsspel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Försvarsspel – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/forsvarsspel"
     },
     {
@@ -1822,7 +1822,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Genombrytning genom linjerna – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Genombrytning genom linjerna – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/genombrytning-genom-linjerna"
     },
     {
@@ -1833,7 +1833,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Genombrytning genom linjerna 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Genombrytning genom linjerna 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/genombrytning-genom-linjerna-2"
     },
     {
@@ -1844,7 +1844,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Genompassning och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Genompassning och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/genompassning-och-avslut"
     },
     {
@@ -1855,7 +1855,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Grindspel i par – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Grindspel i par – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/grindspel-i-par"
     },
     {
@@ -1866,7 +1866,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Grindvalslöpning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Grindvalslöpning – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/grindvalslopning"
     },
     {
@@ -1877,7 +1877,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Gruppsammanhallningsövning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Gruppsammanhallningsövning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/gruppsammanhallningsoevning"
     },
     {
@@ -1888,7 +1888,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Halvplan minus 2 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Halvplan minus 2 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/halvplan-minus-2-zoner"
     },
     {
@@ -1899,7 +1899,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Halvplan minus 3 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Halvplan minus 3 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/halvplan-minus-3-zoner"
     },
     {
@@ -1910,7 +1910,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Halvplan minus 4 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Halvplan minus 4 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/halvplan-minus-4-zoner"
     },
     {
@@ -1921,7 +1921,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hamta och lamna bollarna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Hamta och lamna bollarna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hamta-och-lamna-bollarna"
     },
     {
@@ -1932,7 +1932,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hattrick avgjort – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Hattrick avgjort – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hattrick-avgjort"
     },
     {
@@ -1943,7 +1943,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hela planen minus 2 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hela planen minus 2 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-2-zoner"
     },
     {
@@ -1954,7 +1954,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hela planen minus 3 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hela planen minus 3 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-3-zoner"
     },
     {
@@ -1965,7 +1965,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hela planen minus 4 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hela planen minus 4 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-4-zoner"
     },
     {
@@ -1976,7 +1976,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hela planen minus 5 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hela planen minus 5 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-5-zoner"
     },
     {
@@ -1987,7 +1987,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hela planen minus 6 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hela planen minus 6 zoner – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hela-planen-minus-6-zoner"
     },
     {
@@ -1998,7 +1998,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Håll bollen under kontroll – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Håll bollen under kontroll – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-bollen-under-kontroll"
     },
     {
@@ -2009,7 +2009,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Håll din sida ren – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Håll din sida ren – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-din-sida-ren"
     },
     {
@@ -2020,7 +2020,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Håll din sida ren kopia – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Håll din sida ren kopia – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-din-sida-ren-kopia"
     },
     {
@@ -2031,7 +2031,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Håll ledningen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Håll ledningen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hall-ledningen"
     },
     {
@@ -2042,7 +2042,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Hörnspel i par – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Hörnspel i par – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/hornspel-i-par"
     },
     {
@@ -2053,7 +2053,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inkastsövning i par – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Inkastsövning i par – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inkastsovning-i-par"
     },
     {
@@ -2064,7 +2064,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg från kanten och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg från kanten och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-fran-kanten-och-avslut"
     },
     {
@@ -2075,7 +2075,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg från kanten till mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg från kanten till mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-fran-kanten-till-mal"
     },
     {
@@ -2086,7 +2086,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg med väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg med väggpassning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-med-vaggpassning"
     },
     {
@@ -2097,7 +2097,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg och avslut i boxen 3v2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg och avslut i boxen 3v2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-och-avslut-i-boxen-3v2"
     },
     {
@@ -2108,7 +2108,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inläggsspel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inläggsspel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlaggsspel"
     },
     {
@@ -2119,7 +2119,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg till kanten inlägg och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg till kanten inlägg och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-till-kanten-inlagg-och-avslut"
     },
     {
@@ -2130,7 +2130,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Inlägg till tredjeman och avslut från centrum – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Inlägg till tredjeman och avslut från centrum – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/inlagg-till-tredjeman-och-avslut-fran-centrum"
     },
     {
@@ -2141,7 +2141,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Jagstafett – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Jagstafett – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/jagstafett"
     },
     {
@@ -2152,7 +2152,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Jagstafett på rad – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Jagstafett på rad – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/jagstafett-pa-rad"
     },
     {
@@ -2163,7 +2163,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kaptenen befaller – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kaptenen befaller – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kaptenen-befaller"
     },
     {
@@ -2174,7 +2174,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kedjebrunken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kedjebrunken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kedjebrunken"
     },
     {
@@ -2185,7 +2185,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kondrissning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kondrissning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kondrissning"
     },
     {
@@ -2196,7 +2196,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kull i fyrkanten – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kull i fyrkanten – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kull-i-fyrkanten"
     },
     {
@@ -2207,7 +2207,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kull med boll i händerna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kull med boll i händerna – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kull-med-boll-i-handerna"
     },
     {
@@ -2218,7 +2218,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kurragömma med räddare – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kurragömma med räddare – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kurragomma-med-raddare"
     },
     {
@@ -2229,7 +2229,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kägelbana utan boll – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Kägelbana utan boll – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kagelbana-utan-boll"
     },
     {
@@ -2240,7 +2240,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kägelkrig 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Kägelkrig 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kagelkrig-2"
     },
     {
@@ -2251,7 +2251,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Kältävling – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Kältävling – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/kaltavling"
     },
     {
@@ -2262,7 +2262,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Land hav skepp med boll – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Land hav skepp med boll – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/land-hav-skepp-med-boll"
     },
     {
@@ -2273,7 +2273,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Led med ett kontrollera spelet – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Led med ett kontrollera spelet – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/led-med-ett-kontrollera-spelet"
     },
     {
@@ -2284,7 +2284,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Linjedribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Linjedribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/linjedribbling"
     },
     {
@@ -2295,7 +2295,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Linjedribblingsstafett – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Linjedribblingsstafett – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/linjedribblingsstafett"
     },
     {
@@ -2306,7 +2306,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Litet spel i straffområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Litet spel i straffområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/litet-spel-i-straffomradet"
     },
     {
@@ -2317,7 +2317,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "L minuspassningsövning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. L minuspassningsövning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lminuspassningsoevning-med-tre-spelare"
     },
     {
@@ -2328,7 +2328,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Lossa dig från motståndaren – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Lossa dig från motståndaren – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lossa-dig-fran-motstandaren"
     },
     {
@@ -2339,7 +2339,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Lura din motståndare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Lura din motståndare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lura-din-motstandare"
     },
     {
@@ -2350,7 +2350,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Lyssna gruppera – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Lyssna gruppera – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lyssna-gruppera"
     },
     {
@@ -2361,7 +2361,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Lång och kort passning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Lång och kort passning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/lang-och-kort-passning-med-tre-spelare"
     },
     {
@@ -2372,7 +2372,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Manmanmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Manmanmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/manmanmarkering"
     },
     {
@@ -2383,7 +2383,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Minaret – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Minaret – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/minaret"
     },
     {
@@ -2394,7 +2394,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Mittfältarens vändning väggpassningsrörelse – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Mittfältarens vändning väggpassningsrörelse – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/mittfaltarens-vandning-vaggpassningsrorelse"
     },
     {
@@ -2405,7 +2405,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Mottagning dribbling och passning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Mottagning dribbling och passning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/mottagning-dribbling-och-passning"
     },
     {
@@ -2416,7 +2416,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Mottagning i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Mottagning i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/mottagning-i-fyrkant"
     },
     {
@@ -2427,7 +2427,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målgörande från inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Målgörande från inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-fran-inlagg"
     },
     {
@@ -2438,7 +2438,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målgörande i trängsel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Målgörande i trängsel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-i-trangsel"
     },
     {
@@ -2449,7 +2449,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målgörande med nickning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Målgörande med nickning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-med-nickning"
     },
     {
@@ -2460,7 +2460,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målgörarstävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Målgörarstävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorarstavling"
     },
     {
@@ -2471,7 +2471,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktens reaktionsrotationer – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktens reaktionsrotationer – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-reaktionsrotationer"
     },
     {
@@ -2482,7 +2482,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktens uppvärmning boxningplus räddning – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktens uppvärmning boxningplus räddning – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-uppvarmning-boxningplus-raddning"
     },
     {
@@ -2493,7 +2493,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktens uppvärmning passning plus räddning – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktens uppvärmning passning plus räddning – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktens-uppvarmning-passning-plus-raddning"
     },
     {
@@ -2504,7 +2504,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvakt och snabba fötter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvakt och snabba fötter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvakt-och-snabba-fotter"
     },
     {
@@ -2515,7 +2515,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktskrig – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktskrig – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktskrig"
     },
     {
@@ -2526,7 +2526,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktskrig med lagkamrater – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktskrig med lagkamrater – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktskrig-med-lagkamrater"
     },
     {
@@ -2537,7 +2537,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Målvaktsspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Målvaktsspel – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malvaktsspel"
     },
     {
@@ -2548,7 +2548,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Nickningsutmaning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Nickningsutmaning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nickningsutmaning"
     },
     {
@@ -2559,7 +2559,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Nickningsövning med tre spelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Nickningsövning med tre spelare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nickningsoevning-med-tre-spelare"
     },
     {
@@ -2570,7 +2570,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Nickspel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Nickspel – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nickspel"
     },
     {
@@ -2581,7 +2581,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Nummerpassningar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Nummerpassningar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/nummerpasningar"
     },
     {
@@ -2592,7 +2592,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Observation passning rörelse och avslut i 1v1 situation – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Observation passning rörelse och avslut i 1v1 situation – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/observation-passning-rorelse-och-avslut-i-1v1-situation"
     },
     {
@@ -2603,7 +2603,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Offsidefällans undvikande med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Offsidefällans undvikande med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/offsidefallans-undvikande-med-avslut"
     },
     {
@@ -2614,7 +2614,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Overraskningsskott från fyrkanten – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Overraskningsskott från fyrkanten – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/overraskningsskott-fran-fyrkanten"
     },
     {
@@ -2625,7 +2625,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Parjakt – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Parjakt – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/parjakt"
     },
     {
@@ -2636,7 +2636,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passa och bryt – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passa och bryt – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passa-och-bryt"
     },
     {
@@ -2647,7 +2647,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passa och flytta portpassning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passa och flytta portpassning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passa-och-flytta-portpassning"
     },
     {
@@ -2658,7 +2658,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passa och reagera – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passa och reagera – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passa-och-reagera"
     },
     {
@@ -2669,7 +2669,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passavarvavgör – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passavarvavgör – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passavarvavgor"
     },
     {
@@ -2680,7 +2680,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passavändavgör – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Passavändavgör – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passavandavgor"
     },
     {
@@ -2691,7 +2691,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Pass minusskott minusövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Pass minusskott minusövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pass-minusskott-minusoevning"
     },
     {
@@ -2702,7 +2702,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning i par med en spelare som backar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning i par med en spelare som backar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-i-par-med-en-spelare-som-backar"
     },
     {
@@ -2713,7 +2713,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning i par med två bollar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning i par med två bollar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-i-par-med-tva-bollar"
     },
     {
@@ -2724,7 +2724,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-med-fyra-spelare"
     },
     {
@@ -2735,7 +2735,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning med första beröringen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning med första beröringen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-med-forsta-beroringen"
     },
     {
@@ -2746,7 +2746,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning med löpning bakom – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning med löpning bakom – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-med-lopning-bakom"
     },
     {
@@ -2757,7 +2757,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passning och avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-avslut"
     },
     {
@@ -2768,7 +2768,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och avslut mellan försvarare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passning och avslut mellan försvarare – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-avslut-mellan-forsvarare"
     },
     {
@@ -2779,7 +2779,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och löpslalom – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och löpslalom – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-lopslalom"
     },
     {
@@ -2790,7 +2790,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och runda kompisen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och runda kompisen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-runda-kompisen"
     },
     {
@@ -2801,7 +2801,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och rörelse – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och rörelse – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse"
     },
     {
@@ -2812,7 +2812,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och rörelse 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och rörelse 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-2"
     },
     {
@@ -2823,7 +2823,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och rörelse för att bli spelbar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och rörelse för att bli spelbar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-for-att-bli-spelbar"
     },
     {
@@ -2834,7 +2834,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och rörelse i kors – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och rörelse i kors – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-i-kors"
     },
     {
@@ -2845,7 +2845,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning och rörelse i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning och rörelse i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-och-rorelse-i-par"
     },
     {
@@ -2856,7 +2856,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrill för uppvärmning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Passningsdrill för uppvärmning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrill-for-uppvarmning"
     },
     {
@@ -2867,7 +2867,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrill i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrill i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrill-i-fyrkant"
     },
     {
@@ -2878,7 +2878,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrill i fyrkant med fem spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrill i fyrkant med fem spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrill-i-fyrkant-med-fem-spelare"
     },
     {
@@ -2889,7 +2889,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrill i stor och liten fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrill i stor och liten fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrill-i-stor-och-liten-fyrkant"
     },
     {
@@ -2900,7 +2900,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillning"
     },
     {
@@ -2911,7 +2911,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillning i triangel – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillning i triangel – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillning-i-triangel"
     },
     {
@@ -2922,7 +2922,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillning i triangel 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillning i triangel 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillning-i-triangel-2"
     },
     {
@@ -2933,7 +2933,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillning med avslutning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passningsdrillning med avslutning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillning-med-avslutning"
     },
     {
@@ -2944,7 +2944,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillövning i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillövning i fyrkant – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-i-fyrkant"
     },
     {
@@ -2955,7 +2955,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillövning i fyrkant med press – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Passningsdrillövning i fyrkant med press – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-i-fyrkant-med-press"
     },
     {
@@ -2966,7 +2966,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillövning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillövning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-med-fyra-spelare"
     },
     {
@@ -2977,7 +2977,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsdrillövning med rörelser – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsdrillövning med rörelser – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsdrillovning-med-rorelser"
     },
     {
@@ -2988,7 +2988,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsflöde – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsflöde – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pasningsflode"
     },
     {
@@ -2999,7 +2999,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningskedjespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Passningskedjespel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningskedjespel"
     },
     {
@@ -3010,7 +3010,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsloop – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsloop – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsloop"
     },
     {
@@ -3021,7 +3021,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsordningsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Passningsordningsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsordningsspel"
     },
     {
@@ -3032,7 +3032,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsspel med joker tärningsfemma – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Passningsspel med joker tärningsfemma – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsspel-med-joker-tarningsfemma"
     },
     {
@@ -3043,7 +3043,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsubning i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsubning i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsubning-i-par"
     },
     {
@@ -3054,7 +3054,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsubning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsubning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsubning-med-fyra-spelare"
     },
     {
@@ -3065,7 +3065,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning för riktning av första touch – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning för riktning av första touch – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-foer-riktning-av-foersta-touch"
     },
     {
@@ -3076,7 +3076,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i fyrkant med fem spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i fyrkant med fem spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-fyrkant-med-fem-spelare"
     },
     {
@@ -3087,7 +3087,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i fyrkant med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i fyrkant med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-fyrkant-med-tre-spelare"
     },
     {
@@ -3098,7 +3098,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i par – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par"
     },
     {
@@ -3109,7 +3109,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i par 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i par 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-2"
     },
     {
@@ -3120,7 +3120,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i par med första berörningen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i par med första berörningen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-forsta-berorningen"
     },
     {
@@ -3131,7 +3131,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i par med portar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i par med portar – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-portar"
     },
     {
@@ -3142,7 +3142,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i par med portar 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i par med portar 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-par-med-portar-2"
     },
     {
@@ -3153,7 +3153,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning i två led – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning i två led – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-i-tva-led"
     },
     {
@@ -3164,7 +3164,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning med avslutning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passningsövning med avslutning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-avslutning"
     },
     {
@@ -3175,7 +3175,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning med fyra spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-fyra-spelare"
     },
     {
@@ -3186,7 +3186,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning med första beröringen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning med första beröringen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-forsta-beroeringen"
     },
     {
@@ -3197,7 +3197,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning med tre spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-tre-spelare"
     },
     {
@@ -3208,7 +3208,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passningsövning med tre spelare 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passningsövning med tre spelare 2 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsoevning-med-tre-spelare-2"
     },
     {
@@ -3219,7 +3219,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning till mittfältsspelaren – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passning till mittfältsspelaren – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-mittfaltsspelaren"
     },
     {
@@ -3230,7 +3230,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning till tredjeman för avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passning till tredjeman för avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-tredjeman-for-avslut"
     },
     {
@@ -3241,7 +3241,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passning till tredjeman och avslut från inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Passning till tredjeman och avslut från inlägg – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passning-till-tredjeman-och-avslut-fran-inlagg"
     },
     {
@@ -3252,7 +3252,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Pass och avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Pass och avslutningsövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pass-och-avslutningsoevning"
     },
     {
@@ -3263,7 +3263,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Passtävling med lag – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Passtävling med lag – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passtavling-med-lag"
     },
     {
@@ -3274,7 +3274,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Poangspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Poangspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/poangspel"
     },
     {
@@ -3285,7 +3285,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Poangzonsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Poangzonsspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/poangzonsspel"
     },
     {
@@ -3296,7 +3296,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Poangzonsspel 2 – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Poangzonsspel 2 – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/poangzonsspel-2"
     },
     {
@@ -3307,7 +3307,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Portkamp – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Portkamp – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/portkamp"
     },
     {
@@ -3318,7 +3318,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Precisionssparktävling – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Precisionssparktävling – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/precisionssparktavling"
     },
     {
@@ -3329,7 +3329,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Reaktionsräddning i kvadrat – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Reaktionsräddning i kvadrat – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionsraddning-i-kvadrat"
     },
     {
@@ -3340,7 +3340,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Reaktionsspel 1v1 – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Reaktionsspel 1v1 – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionsspel-1v1"
     },
     {
@@ -3351,7 +3351,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Reaktionsspel anfalla eller försvara – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Reaktionsspel anfalla eller försvara – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionsspel-anfalla-eller-forsvara"
     },
     {
@@ -3362,7 +3362,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Reaktionstävling – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Reaktionstävling – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/reaktionstavling"
     },
     {
@@ -3373,7 +3373,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Ringlarumba – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Ringlarumba – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/ringlarumba"
     },
     {
@@ -3384,7 +3384,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Rollbyte 1v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Rollbyte 1v1 – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/rollbyte-1v1"
     },
     {
@@ -3395,7 +3395,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Rondo utmaning inlägg – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. Rondo utmaning inlägg – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/rondo-utmaning-inlagg"
     },
     {
@@ -3406,7 +3406,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Runda och avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Runda och avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/runda-och-avsluta"
     },
     {
@@ -3417,7 +3417,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Rymlingen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Rymlingen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/rymlingen"
     },
     {
@@ -3428,7 +3428,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Samla kottarna minus dribblingstävling i par – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Samla kottarna minus dribblingstävling i par – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/samla-kottarna-minus-dribblingstavling-i-par"
     },
     {
@@ -3439,7 +3439,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Se upp för kompisen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Se upp för kompisen – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/se-upp-for-kompisen"
     },
     {
@@ -3450,7 +3450,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottbana med fyra mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottbana med fyra mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottbana-med-fyra-mal"
     },
     {
@@ -3461,7 +3461,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottbana med fyra mål och passning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottbana med fyra mål och passning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottbana-med-fyra-mal-och-passning"
     },
     {
@@ -3472,7 +3472,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skott efter fångstområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skott efter fångstområdet – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skott-efter-fangstomradet"
     },
     {
@@ -3483,7 +3483,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skott från volley halvvolley 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skott från volley halvvolley 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skott-fran-volley-halvvolley-2"
     },
     {
@@ -3494,7 +3494,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottkvarn – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottkvarn – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottkvarn"
     },
     {
@@ -3505,7 +3505,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skott på volley halvvolley – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skott på volley halvvolley – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skott-pa-volley-halvvolley"
     },
     {
@@ -3516,7 +3516,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottrally – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottrally – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottrally"
     },
     {
@@ -3527,7 +3527,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottavling"
     },
     {
@@ -3538,7 +3538,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning"
     },
     {
@@ -3549,7 +3549,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Skottövning med dribbling – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-dribbling"
     },
     {
@@ -3560,7 +3560,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med fint vändning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Skottövning med fint vändning – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-fint-vandning"
     },
     {
@@ -3571,7 +3571,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med första touchningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning med första touchningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-forsta-touchningar"
     },
     {
@@ -3582,7 +3582,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med passning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning med passning – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passning"
     },
     {
@@ -3593,7 +3593,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med passningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning med passningar – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passningar"
     },
     {
@@ -3604,7 +3604,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med passningar 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning med passningar 2 – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-passningar-2"
     },
     {
@@ -3615,7 +3615,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skottövning med rörelser – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skottövning med rörelser – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skottovning-med-rorelser"
     },
     {
@@ -3626,7 +3626,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Skyttetävling mot tre mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Skyttetävling mot tre mål – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/skyttetavling-mot-tre-mal"
     },
     {
@@ -3637,7 +3637,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slalomtävling med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Slalomtävling med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slalomtavling-med-avslut"
     },
     {
@@ -3648,7 +3648,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Slutspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel"
     },
     {
@@ -3659,7 +3659,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel enbart med målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Slutspel enbart med målvakter – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-enbart-med-malvakter"
     },
     {
@@ -3670,7 +3670,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med att bredda och komprimera – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Slutspel med att bredda och komprimera – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-att-bredda-och-komprimera"
     },
     {
@@ -3681,7 +3681,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med förbjuden zon – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Slutspel med förbjuden zon – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-forbjuden-zon"
     },
     {
@@ -3692,7 +3692,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med förbjudna zoner 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Slutspel med förbjudna zoner 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-forbjudna-zoner-2"
     },
     {
@@ -3703,7 +3703,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med manmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Slutspel med manmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-manmarkering"
     },
     {
@@ -3714,7 +3714,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med obligatoriskt avancemang över mittlinjen – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Slutspel med obligatoriskt avancemang över mittlinjen – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-obligatoriskt-avancemang-over-mittlinjen"
     },
     {
@@ -3725,7 +3725,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Slutspel med spelarmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Slutspel med spelarmarkering – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/slutspel-med-spelarmarkering"
     },
     {
@@ -3736,7 +3736,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Snabb 1v1 i försvarsområdet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Snabb 1v1 i försvarsområdet – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/snabb-1v1-i-forsvarsomradet"
     },
     {
@@ -3747,7 +3747,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Snabbast vinner målskyttetävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Snabbast vinner målskyttetävling – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/snabbast-vinner-malskyttetavling"
     },
     {
@@ -3758,7 +3758,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Snabbhet och reaktion med markeringsplattor – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Snabbhet och reaktion med markeringsplattor – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/snabbhet-och-reaktion-med-markeringsplattor"
     },
     {
@@ -3769,7 +3769,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Sparka bort kompisens boll från zonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Sparka bort kompisens boll från zonen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/sparka-bort-kompisens-boll-fran-zonen"
     },
     {
@@ -3780,7 +3780,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Sparka kompisens boll ut från området 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Sparka kompisens boll ut från området 2 – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/sparka-kompisens-boll-ut-fran-omradet-2"
     },
     {
@@ -3791,7 +3791,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Spegeln – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Spegeln – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/spegeln"
     },
     {
@@ -3802,7 +3802,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Spel med tre lag – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Spel med tre lag – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/spel-med-tre-lag"
     },
     {
@@ -3813,7 +3813,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Spelopppning – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Spelopppning – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/spelopppning"
     },
     {
@@ -3824,7 +3824,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Spel skjut innan mittlinjen – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Spel skjut innan mittlinjen – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/spel-skjut-innan-mittlinjen"
     },
     {
@@ -3835,7 +3835,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Speluppbyggnad via målvakten – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Speluppbyggnad via målvakten – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/speluppbyggnad-via-malvakten"
     },
     {
@@ -3846,7 +3846,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Speluppbyggnad via målvakten 3 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Speluppbyggnad via målvakten 3 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/speluppbyggnad-via-malvakten-3"
     },
     {
@@ -3857,7 +3857,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Sten sax påse – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Sten sax påse – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/sten-sax-pase"
     },
     {
@@ -3868,7 +3868,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Studsa över repet – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Studsa över repet – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/studsa-over-repet"
     },
     {
@@ -3879,7 +3879,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Studspassningsutmaning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Studspassningsutmaning – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/studspassningsutmaning"
     },
     {
@@ -3890,7 +3890,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Stäng vägarna och erövra bollen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Stäng vägarna och erövra bollen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/stang-vagarna-och-erovra-bollen"
     },
     {
@@ -3901,7 +3901,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Stäng vägar och erövra bollen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Stäng vägar och erövra bollen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/stang-vagar-och-erovra-bollen"
     },
     {
@@ -3912,7 +3912,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Svansleken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Svansleken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/svansleken"
     },
     {
@@ -3923,7 +3923,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Teknikbana – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Teknikbana – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/teknikbana"
     },
     {
@@ -3934,7 +3934,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Traffa inte kottarna – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Traffa inte kottarna – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/traffa-inte-kottarna"
     },
     {
@@ -3945,7 +3945,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Trafikljusminusleken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Trafikljusminusleken – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/trafikljusminusleken"
     },
     {
@@ -3956,7 +3956,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tre i rad med västar koner – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Tre i rad med västar koner – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-i-rad-med-vastar-koner"
     },
     {
@@ -3967,7 +3967,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tre lags 4v2 – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. Tre lags 4v2 – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-lags-4v2"
     },
     {
@@ -3978,7 +3978,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tre lags 6v3 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Tre lags 6v3 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-lags-6v3"
     },
     {
@@ -3989,7 +3989,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tre lags 8v4 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Tre lags 8v4 – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-lags-8v4"
     },
     {
@@ -4000,7 +4000,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Trelagsspel med två bollar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Trelagsspel med två bollar – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/trelagsspel-med-tva-bollar"
     },
     {
@@ -4011,7 +4011,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tre zons rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
+        "desc": "Syfte: Träna bollkontroll, passningskvalitet, spelbarhet och beslutsfattande under press i trånga ytor. Tre zons rondo – Rondo/kvadratspel (15 min) med yttre spelare som skapar bredd och djup samt försvarare som pressar tillsammans; byt roller vid bollförlust eller efter antal passningar. Coaching: Öppna upp kroppen i mottagningen, spela på rätt fot och hitta passningar mellan motståndarna.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tre-zons-rondo"
     },
     {
@@ -4022,7 +4022,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Triangelkull och bollrövning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Triangelkull och bollrövning – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/triangelkull-och-bollrovning"
     },
     {
@@ -4033,7 +4033,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tryckare i cirkeln – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Tryckare i cirkeln – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tryckare-i-cirkeln"
     },
     {
@@ -4044,7 +4044,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tvåplansspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
+        "desc": "Syfte: Överföra teknik, spelförståelse och kommunikation till matchlikt spel med snabba beslut. Tvåplansspel – Smålagsspel (15 min) med jämna lag, korta matchsekvenser och tydliga regler som driver fram önskat beteende. Coaching: Gör planen stor när ni har boll och liten när ni försvarar, ta enkla beslut och växla tempo.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tvaplansspel"
     },
     {
@@ -4055,7 +4055,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Tvåstegs målgörande – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Tvåstegs målgörande – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/tvastegs-malgорande"
     },
     {
@@ -4066,7 +4066,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Undvikande av offside med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Undvikande av offside med avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/undvikande-av-offside-med-avslut"
     },
     {
@@ -4077,7 +4077,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Undvika offside – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Undvika offside – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/undvika-offside"
     },
     {
@@ -4088,7 +4088,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Undvik och behåll bollen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Undvik och behåll bollen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/undvik-och-behall-bollen"
     },
     {
@@ -4099,7 +4099,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppspel via målvakten 2 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
+        "desc": "Syfte: Utveckla målvaktens positionering, reflexer, fotarbete och igångsättningar vid skott, inlägg och dueller. Uppspel via målvakten 2 – Målvaktsstation vid mål/straffområde (15 min) med hög rotation mellan avslutare/passare och målvakt. Coaching: Bra grundställning och fotarbete före skott/inlägg, styr returerna ut mot kanterna och var snabb i omställningen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppspel-via-malvakten-2"
     },
     {
@@ -4110,7 +4110,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppvärmning med dribbling och passningar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Uppvärmning med dribbling och passningar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-dribbling-och-passningar"
     },
     {
@@ -4121,7 +4121,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppvärmning med passningar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Uppvärmning med passningar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-passningar"
     },
     {
@@ -4132,7 +4132,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppvärmning med passningsspel mellan två lag – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Uppvärmning med passningsspel mellan två lag – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmning-med-passningsspel-mellan-tva-lag"
     },
     {
@@ -4143,7 +4143,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppvärmningsdribbling – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Uppvärmningsdribbling – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmningsdribbling"
     },
     {
@@ -4154,7 +4154,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Uppvärmningskull med mål och bollar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Uppvärmningskull med mål och bollar – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/uppvarmningskull-med-mal-och-bollar"
     },
     {
@@ -4165,7 +4165,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Ut genom centrum – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Ut genom centrum – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/ut-genom-centrum"
     },
     {
@@ -4176,7 +4176,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Utmana försvara med mål – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Utmana försvara med mål – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/utmana-forsvara-med-mal"
     },
     {
@@ -4187,7 +4187,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Utmana försvara med portmål – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Utmana försvara med portmål – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/utmana-forsvara-med-portmal"
     },
     {
@@ -4198,7 +4198,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Utpassningsboll till egen spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Utpassningsboll till egen spelare – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/utpassningsboll-till-egen-spelare"
     },
     {
@@ -4209,7 +4209,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vaj och behåll bollen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Vaj och behåll bollen – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaj-och-behall-bollen"
     },
     {
@@ -4220,7 +4220,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vem hinner först – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
+        "desc": "Syfte: Träna snabbhet, acceleration, inbromsning, balans och kroppskontroll i matchlika rörelser. Vem hinner först – Fys- och koordinationsupplägg (15 min) med korta arbetsintervaller och aktiv vila mellan omgångarna. Coaching: Explosiv start med korta första steg, balanserad inbromsning och god hållning genom hela rörelsen.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vem-hinner-forst"
     },
     {
@@ -4231,7 +4231,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vem är rädd för försvararen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
+        "desc": "Syfte: Samordna lagets avstånd, speluppbyggnad, press och omställningar utifrån gemensamma spelprinciper. Vem är rädd för försvararen – Taktisk övning (15 min) på anpassad plan/zonindelning där lag eller roller tränar gemensamma principer med stopp/återkoppling vid behov. Coaching: Håll ihop avstånden i laget, läs spelet i förväg och agera samlat vid bollvinst och bollförlust.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vem-ar-radd-for-forsvararen"
     },
     {
@@ -4242,7 +4242,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Via kanten till avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Via kanten till avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/via-kanten-till-avslut"
     },
     {
@@ -4253,7 +4253,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vinn och avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Vinn och avsluta – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vinn-och-avsluta"
     },
     {
@@ -4264,7 +4264,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Väggpassning och inlägg till avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
+        "desc": "Syfte: Träna tajming, precision och beslutsamhet i avgörande lägen framför motståndarens mål. Väggpassning och inlägg till avslut – Avslutningsövning mot mål (15 min) med tydligt passnings-/inspelsflöde och snabb rotation så målvakt och skyttar håller värmen. Coaching: Tajma löpningen in i ytan, sikta med precision snarare än bara kraft och följ upp egna returer.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaggpassning-och-inlagg-till-avslut"
     },
     {
@@ -4275,7 +4275,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Välta koner lek – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Välta koner lek – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vaelta-koner-lek"
     },
     {
@@ -4286,7 +4286,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vända mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
+        "desc": "Syfte: Utveckla förmågan att utmana motståndare, skydda bollen och vinna dueller i fart och trängda lägen. Vända mål – Duell- och dribblingsövning (15 min) på avgränsad yta/korridor med tydlig start och snabb rotation efter varje duell. Coaching: Utmana med fart och riktningsförändring, skydda bollen med kroppen och avsluta aktionen beslutsamt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vanda-mal"
     },
     {
@@ -4297,7 +4297,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vänd kottarna – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Vänd kottarna – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vand-kottarna"
     },
     {
@@ -4308,7 +4308,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Vänd och välj rätt mål – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna dribbling & 1v1 inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Vänd och välj rätt mål – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/vand-och-valj-ratt-mal"
     },
     {
@@ -4319,7 +4319,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Åttans rotation – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
+        "desc": "Syfte: Träna passningar & mottagning inom teknik med hög aktivitet, bra bollkontroll och tydliga matchkopplingar. Åttans rotation – Yta anpassad för 7v7 (15 min). Dela upp gruppen i mindre stationer med tydliga roller och snabb rotation så alla får många bollkontakter. Coaching: Håll blicken upp före mottagning, spela med rätt fart och kommunicera tydligt.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/attans-rotation"
     },
     {
@@ -4330,7 +4330,7 @@ const exercises = [
         "time": 15,
         "format": "7v7",
         "minP": 6,
-        "desc": "Äppelstölden – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
+        "desc": "Syfte: Väcka kropp, koordination, rörlighet och bollkänsla i högt tempo inför träning eller match. Äppelstölden – Lek- och rörlighetsuppvärmning på avgränsad yta (15 min) med högt tempo och korta omgångar där alla är aktiva. Coaching: Ha huvudet uppe för att undvika krockar, jobba med mjuka fötter/balans och behåll kontroll på bollen i fart.",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/appelstalden"
     }
 ];
