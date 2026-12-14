@@ -2747,6 +2747,7 @@ window.sendGroupToMatch = function(groupIndex) {
 };
 (function () {
     const LEVEL_ROLE_FILTER_KEY = "if_molndal_levels_role_filter_v1";
+    const ALLOWED_POSITIONS = ["MV", "VB", "CB", "HB", "VM", "MM", "HM", "VY", "HY", "Anfallare"];
 
     const ROLE_CRITERIA = {
         outfield: {
@@ -2884,12 +2885,100 @@ window.sendGroupToMatch = function(groupIndex) {
         return [];
     }
 
+    function persistPlayerPosition(player, newPos) {
+        if (!player || !newPos) return;
+        const cleanPos = String(newPos).trim();
+        player.position = cleanPos;
+
+        const pref = Array.isArray(player.preferredPositions) ? [...player.preferredPositions] : [];
+        if (!pref.includes(cleanPos)) {
+            pref.unshift(cleanPos);
+        }
+        player.preferredPositions = pref;
+
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (!k) continue;
+                const raw = localStorage.getItem(k);
+                if (!raw || (!raw.includes(String(player.name || "")) && !raw.includes(String(player.id || "")))) continue;
+                try {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        let changed = false;
+                        parsed.forEach((item) => {
+                            if (item && typeof item === "object" && (String(item.id) === String(player.id) || (player.name && item.name === player.name))) {
+                                item.position = cleanPos;
+                                item.preferredPositions = pref;
+                                changed = true;
+                            }
+                        });
+                        if (changed) localStorage.setItem(k, JSON.stringify(parsed));
+                    }
+                } catch (_) {}
+            }
+        } catch (_) {}
+
+        if (typeof window.syncAllToCloud === "function") {
+            try { window.syncAllToCloud(); } catch (_) {}
+        }
+    }
+
+    function updateRoleCountsSummary() {
+        const bar = document.getElementById("levels-role-toolbar");
+        if (!bar) return;
+
+        const players = getPlayersSource();
+        const totalCount = players.length;
+        const gkCount = players.filter((p) => isGoalkeeperPlayer(p)).length;
+        const outfieldCount = Math.max(0, totalCount - gkCount);
+        const missingCount = players.filter((p) => getPlayerPositionsList(p).length === 0).length;
+
+        const allBtn = bar.querySelector([data-role-filter=all]);
+        const outBtn = bar.querySelector([data-role-filter=outfield]);
+        const gkBtn = bar.querySelector([data-role-filter=goalkeeper]);
+        const missingBadge = bar.querySelector("#levels-missing-pos-info");
+
+        if (allBtn) allBtn.textContent = `Alla (${totalCount})`;
+        if (outBtn) outBtn.textContent = `Utespelare (${outfieldCount})`;
+        if (gkBtn) gkBtn.textContent = `Målvakt (MV) (${gkCount})`;
+
+        if (missingBadge) {
+            if (missingCount > 0) {
+                missingBadge.textContent = `${missingCount} saknar position`;
+                missingBadge.style.display = "inline-block";
+            } else {
+                missingBadge.textContent = "";
+                missingBadge.style.display = "none";
+            }
+        }
+    }
+
+    function setCriteriaMode(mode) {
+        const normalized = mode === "goalkeeper" ? "goalkeeper" : "outfield";
+        renderCriteriaCards(normalized);
+        const outBtn = document.getElementById("criteria-mode-outfield");
+        const gkBtn = document.getElementById("criteria-mode-goalkeeper");
+        if (outBtn && gkBtn) {
+            const isGk = normalized === "goalkeeper";
+            outBtn.style.background = !isGk ? "#0f766e" : "#fff";
+            outBtn.style.color = !isGk ? "#fff" : "#0f172a";
+            outBtn.style.borderColor = !isGk ? "#0f766e" : "#cbd5e1";
+            gkBtn.style.background = isGk ? "#1d4ed8" : "#fff";
+            gkBtn.style.color = isGk ? "#fff" : "#0f172a";
+            gkBtn.style.borderColor = isGk ? "#1d4ed8" : "#cbd5e1";
+        }
+    }
+
     function ensureLevelsToolbar() {
         const levelsTab = document.getElementById("levels");
         if (!levelsTab) return null;
 
         let bar = document.getElementById("levels-role-toolbar");
-        if (bar) return bar;
+        if (bar) {
+            updateRoleCountsSummary();
+            return bar;
+        }
 
         bar = document.createElement("div");
         bar.id = "levels-role-toolbar";
@@ -2903,6 +2992,7 @@ window.sendGroupToMatch = function(groupIndex) {
                 <button type="button" data-role-filter="all" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Alla</button>
                 <button type="button" data-role-filter="outfield" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Utespelare</button>
                 <button type="button" data-role-filter="goalkeeper" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Målvakt (MV)</button>
+                <span id="levels-missing-pos-info" style="display:none; font-size:0.74rem; padding:0.2rem 0.55rem; border-radius:999px; background:#fef3c7; color:#92400e; font-weight:600;"></span>
             </div>
             <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
                 <span style="font-size:0.82rem; color:#475569; font-weight:600;">Kriterier för:</span>
@@ -2925,30 +3015,19 @@ window.sendGroupToMatch = function(groupIndex) {
                 localStorage.setItem(LEVEL_ROLE_FILTER_KEY, mode);
                 applyRoleFilterToRows();
                 updateToolbarStyles();
+                if (mode === "goalkeeper") {
+                    setCriteriaMode("goalkeeper");
+                } else if (mode === "outfield") {
+                    setCriteriaMode("outfield");
+                }
             });
         });
 
         const outBtn = bar.querySelector("#criteria-mode-outfield");
         const gkBtn = bar.querySelector("#criteria-mode-goalkeeper");
 
-        outBtn.addEventListener("click", () => {
-            renderCriteriaCards("outfield");
-            setCriteriaButtonActive("outfield");
-        });
-        gkBtn.addEventListener("click", () => {
-            renderCriteriaCards("goalkeeper");
-            setCriteriaButtonActive("goalkeeper");
-        });
-
-        function setCriteriaButtonActive(mode) {
-            const isGk = mode === "goalkeeper";
-            outBtn.style.background = !isGk ? "#0f766e" : "#fff";
-            outBtn.style.color = !isGk ? "#fff" : "#0f172a";
-            outBtn.style.borderColor = !isGk ? "#0f766e" : "#cbd5e1";
-            gkBtn.style.background = isGk ? "#1d4ed8" : "#fff";
-            gkBtn.style.color = isGk ? "#fff" : "#0f172a";
-            gkBtn.style.borderColor = isGk ? "#1d4ed8" : "#cbd5e1";
-        }
+        outBtn.addEventListener("click", () => setCriteriaMode("outfield"));
+        gkBtn.addEventListener("click", () => setCriteriaMode("goalkeeper"));
 
         function updateToolbarStyles() {
             const active = localStorage.getItem(LEVEL_ROLE_FILTER_KEY) || "all";
@@ -2960,9 +3039,9 @@ window.sendGroupToMatch = function(groupIndex) {
             });
         }
 
-        renderCriteriaCards(savedFilter === "goalkeeper" ? "goalkeeper" : "outfield");
-        setCriteriaButtonActive(savedFilter === "goalkeeper" ? "goalkeeper" : "outfield");
+        setCriteriaMode(savedFilter === "goalkeeper" ? "goalkeeper" : "outfield");
         updateToolbarStyles();
+        updateRoleCountsSummary();
 
         return bar;
     }
@@ -2988,6 +3067,43 @@ window.sendGroupToMatch = function(groupIndex) {
                 </div>
             `;
         }).join("");
+    }
+
+    function buildPositionQuickSelect(player, row) {
+        const select = document.createElement("select");
+        select.className = "levels-quick-pos-select";
+        select.title = "Ändra primär position";
+        select.style.cssText = "margin-left:0.35rem; padding:0.12rem 0.35rem; font-size:0.72rem; border-radius:6px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; cursor:pointer;";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = "Position...";
+        select.appendChild(placeholder);
+
+        const currentPos = String(player.position || "").trim();
+        ALLOWED_POSITIONS.forEach((pos) => {
+            const opt = document.createElement("option");
+            opt.value = pos;
+            opt.textContent = pos;
+            if (pos.toUpperCase() === currentPos.toUpperCase()) {
+                opt.selected = true;
+            }
+            select.appendChild(opt);
+        });
+
+        select.addEventListener("change", () => {
+            if (!select.value) return;
+            persistPlayerPosition(player, select.value);
+            row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
+            const badgeHolder = row.querySelector(".levels-position-badge");
+            if (badgeHolder) {
+                badgeHolder.innerHTML = formatPositionsBadgeHtml(player);
+            }
+            updateRoleCountsSummary();
+            applyRoleFilterToRows();
+        });
+
+        return select;
     }
 
     function enrichAndFilterLevelsRows() {
@@ -3020,17 +3136,23 @@ window.sendGroupToMatch = function(groupIndex) {
 
             row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
 
-            if (!row.querySelector(".levels-position-badge")) {
-                const nameCell = row.querySelector("td:first-child, .player-name, strong");
-                if (nameCell) {
-                    const wrapper = document.createElement("span");
-                    wrapper.className = "levels-position-badge";
-                    wrapper.innerHTML = formatPositionsBadgeHtml(player);
-                    nameCell.appendChild(wrapper);
+            const nameCell = row.querySelector("td:first-child, .player-name, strong");
+            if (nameCell) {
+                let badgeHolder = row.querySelector(".levels-position-badge");
+                if (!badgeHolder) {
+                    badgeHolder = document.createElement("span");
+                    badgeHolder.className = "levels-position-badge";
+                    nameCell.appendChild(badgeHolder);
+                }
+                badgeHolder.innerHTML = formatPositionsBadgeHtml(player);
+
+                if (!row.querySelector(".levels-quick-pos-select")) {
+                    nameCell.appendChild(buildPositionQuickSelect(player, row));
                 }
             }
         });
 
+        updateRoleCountsSummary();
         applyRoleFilterToRows();
     }
 
@@ -3061,3 +3183,4 @@ window.sendGroupToMatch = function(groupIndex) {
         }
     });
 })();
+
