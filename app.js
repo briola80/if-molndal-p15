@@ -171,70 +171,120 @@ function renderExercises() {
 
         
 function renderExercisePitchSvg(ex) {
+    const name = String(ex.name || "").trim();
+    const desc = String(ex.desc || "").trim();
     const cat = String(ex.category || "Teknik");
     const focus = String(ex.focus || "");
-    let accent = "#16a34a";
-    let label = "TEKNIK & BOLL";
-    let zoneHtml = `<circle cx="150" cy="62" r="18" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1.5" stroke-dasharray="4 3"/>
-                    <circle cx="115" cy="62" r="4" fill="#fde047"/>
-                    <circle cx="185" cy="62" r="4" fill="#38bdf8"/>
-                    <line x1="119" y1="62" x2="181" y2="62" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>`;
+    const text = `${name} ${desc} ${focus} ${cat}`.toLowerCase();
 
-    if (cat === "Målvakt" || focus === "Målvakt") {
-        accent = "#eab308";
-        label = "MÅLVAKT & STRAFFOMRÅDE";
-        zoneHtml = `<rect x="218" y="34" width="52" height="56" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-                    <rect x="256" y="48" width="14" height="28" fill="rgba(250,204,21,0.22)" stroke="#fde047" stroke-width="2"/>
-                    <circle cx="248" cy="62" r="4.5" fill="#fde047"/>
-                    <circle cx="155" cy="62" r="4" fill="#ffffff"/>
-                    <line x1="159" y1="62" x2="243" y2="62" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 2"/>`;
-    } else if (focus === "Avslut") {
-        accent = "#ef4444";
-        label = "AVSLUT & MÅLCHANS";
-        zoneHtml = `<rect x="210" y="26" width="60" height="72" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
-                    <rect x="256" y="48" width="14" height="28" fill="rgba(239,68,68,0.25)" stroke="#fca5a5" stroke-width="2"/>
-                    <circle cx="175" cy="86" r="4" fill="#ffffff"/>
-                    <circle cx="205" cy="40" r="4" fill="#fde047"/>
-                    <line x1="179" y1="84" x2="254" y2="62" stroke="#fde047" stroke-width="1.8"/>`;
-    } else if (cat === "Taktik") {
-        accent = "#2563eb";
-        label = "TAKTIK & FORMATION";
-        zoneHtml = `<line x1="105" y1="22" x2="105" y2="102" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <line x1="195" y1="22" x2="195" y2="102" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" stroke-dasharray="4 3"/>
-                    <circle cx="120" cy="38" r="4" fill="#60a5fa"/>
-                    <circle cx="120" cy="86" r="4" fill="#60a5fa"/>
-                    <circle cx="165" cy="62" r="4" fill="#60a5fa"/>
-                    <circle cx="215" cy="62" r="4" fill="#fde047"/>`;
-    } else if (cat === "Spel") {
+    let accent = "#16a34a";
+    let badge = (focus || cat || "ÖVNING").toUpperCase();
+    let sceneSvg = "";
+
+    if (/straffområde|1v1.*mål|1v1.*straff|duell.*straff/.test(text)) {
+        accent = "#ea580c";
+        badge = "1V1 STRAFFOMRÅDE";
+        sceneSvg = `
+            <rect x="196" y="22" width="84" height="80" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="248" y="42" width="32" height="40" fill="rgba(251,146,60,0.22)" stroke="#fed7aa" stroke-width="1.5"/>
+            <rect x="275" y="51" width="6" height="22" fill="#fde047"/>
+            <circle cx="178" cy="62" r="5" fill="#fde047"/>
+            <circle cx="212" cy="62" r="5" fill="#ef4444"/>
+            <path d="M178 62 Q205 38 232 54" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Anfallare (gul) vs Försvarare (röd) mot mål</text>`;
+    } else if (/rondo|kvadrat|4v1|4v2|5v2|3v1|6v2/.test(text)) {
+        accent = "#0284c7";
+        badge = "RONDO / YTA";
+        sceneSvg = `
+            <rect x="92" y="26" width="116" height="72" rx="4" fill="rgba(2,132,199,0.22)" stroke="#bae6fd" stroke-width="1.6"/>
+            <circle cx="96" cy="30" r="4.5" fill="#fde047"/>
+            <circle cx="204" cy="30" r="4.5" fill="#fde047"/>
+            <circle cx="96" cy="94" r="4.5" fill="#fde047"/>
+            <circle cx="204" cy="94" r="4.5" fill="#fde047"/>
+            <circle cx="150" cy="62" r="5" fill="#f87171"/>
+            <line x1="100" y1="32" x2="200" y2="90" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <line x1="200" y1="32" x2="100" y2="90" stroke="#fde047" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Yta med passningsvägar och press i mitten</text>`;
+    } else if (/fyramål|4 mål|fyra mål/.test(text)) {
         accent = "#0d9488";
-        label = "SPEL & YTOR";
-        zoneHtml = `<rect x="75" y="20" width="150" height="84" fill="rgba(20,184,166,0.14)" stroke="#99f6e4" stroke-width="1.5"/>
-                    <circle cx="125" cy="45" r="4" fill="#ffffff"/>
-                    <circle cx="175" cy="78" r="4" fill="#fde047"/>
-                    <circle cx="130" cy="78" r="4" fill="#f87171"/>
-                    <circle cx="170" cy="45" r="4" fill="#f87171"/>`;
-    } else if (cat === "Uppvärmning" || cat === "Fysik") {
+        badge = "FYRAMÅLSSPEL";
+        sceneSvg = `
+            <rect x="65" y="22" width="170" height="80" fill="rgba(13,148,136,0.18)" stroke="rgba(255,255,255,0.75)" stroke-width="1.4"/>
+            <rect x="63" y="34" width="5" height="16" fill="#fde047"/>
+            <rect x="63" y="74" width="5" height="16" fill="#fde047"/>
+            <rect x="232" y="34" width="5" height="16" fill="#38bdf8"/>
+            <rect x="232" y="74" width="5" height="16" fill="#38bdf8"/>
+            <circle cx="122" cy="48" r="4.5" fill="#fde047"/>
+            <circle cx="178" cy="76" r="4.5" fill="#38bdf8"/>
+            <line x1="126" y1="50" x2="174" y2="74" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Fyra små mål – vänd spel och riktningsbyte</text>`;
+    } else if (/väggspel|passning|uppspel|speluppbyggnad|kombination/.test(text)) {
+        accent = "#16a34a";
+        badge = "PASSNING & SPEL";
+        sceneSvg = `
+            <circle cx="66" cy="84" r="5" fill="#fde047"/>
+            <circle cx="145" cy="42" r="5" fill="#fde047"/>
+            <circle cx="226" cy="76" r="5" fill="#38bdf8"/>
+            <line x1="71" y1="81" x2="140" y2="45" stroke="#ffffff" stroke-width="1.6"/>
+            <line x1="149" y1="45" x2="221" y2="73" stroke="#fde047" stroke-width="1.6" stroke-dasharray="4 2"/>
+            <polygon points="221,73 213,73 217,67" fill="#fde047"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Spelbarhet, tajming och passning i rätt yta</text>`;
+    } else if (/skott|avslut|målgör|nick|volley|inlägg/.test(text)) {
+        accent = "#dc2626";
+        badge = "AVSLUT MOT MÅL";
+        sceneSvg = `
+            <rect x="212" y="26" width="68" height="72" fill="rgba(255,255,255,0.08)" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="275" y="49" width="6" height="26" fill="#fde047"/>
+            <circle cx="125" cy="82" r="5" fill="#ffffff"/>
+            <circle cx="182" cy="44" r="5" fill="#fde047"/>
+            <line x1="130" y1="79" x2="177" y2="47" stroke="#ffffff" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <line x1="187" y1="46" x2="273" y2="62" stroke="#fde047" stroke-width="2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Inspel/löpning och distinkt avslut mot mål</text>`;
+    } else if (/målvakt|räddning|boxning/.test(text)) {
+        accent = "#ca8a04";
+        badge = "MÅLVAKTSTRÄNING";
+        sceneSvg = `
+            <rect x="212" y="26" width="68" height="72" fill="rgba(250,204,21,0.12)" stroke="#fde047" stroke-width="1.5"/>
+            <rect x="275" y="49" width="6" height="26" fill="#fde047"/>
+            <circle cx="264" cy="62" r="5.5" fill="#fde047"/>
+            <circle cx="145" cy="45" r="4.5" fill="#ffffff"/>
+            <circle cx="145" cy="79" r="4.5" fill="#ffffff"/>
+            <line x1="150" y1="47" x2="258" y2="61" stroke="#fde047" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Målvaktsplacering, fotarbete och räddning/utspel</text>`;
+    } else if (/press|försvar|markering|omställning|taktik/.test(text)) {
+        accent = "#2563eb";
+        badge = "PRESS & TAKTIK";
+        sceneSvg = `
+            <circle cx="165" cy="40" r="4.5" fill="#60a5fa"/>
+            <circle cx="165" cy="62" r="4.5" fill="#60a5fa"/>
+            <circle cx="165" cy="84" r="4.5" fill="#60a5fa"/>
+            <circle cx="122" cy="62" r="4.5" fill="#fde047"/>
+            <line x1="160" y1="62" x2="127" y2="62" stroke="#93c5fd" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Samlat pressavstånd, styrning och omställning</text>`;
+    } else {
         accent = "#d97706";
-        label = cat.toUpperCase() + " & RÖRELSE";
-        zoneHtml = `<polyline points="55,88 105,36 155,88 205,36 245,62" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 2"/>
-                    <circle cx="55" cy="88" r="3.5" fill="#ffffff"/>
-                    <circle cx="105" cy="36" r="3.5" fill="#fde047"/>
-                    <circle cx="155" cy="88" r="3.5" fill="#fde047"/>
-                    <circle cx="205" cy="36" r="3.5" fill="#fde047"/>`;
+        badge = (cat || "RÖRELSE").toUpperCase();
+        sceneSvg = `
+            <polyline points="52,86 102,38 152,86 202,38 248,62" fill="none" stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 2"/>
+            <circle cx="52" cy="86" r="4" fill="#ffffff"/>
+            <circle cx="102" cy="38" r="4" fill="#fde047"/>
+            <circle cx="152" cy="86" r="4" fill="#fde047"/>
+            <circle cx="202" cy="38" r="4" fill="#fde047"/>
+            <text x="24" y="108" fill="rgba(255,255,255,0.9)" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">${name.slice(0, 58)}</text>`;
     }
 
+    const shortTitle = name.length > 34 ? name.slice(0, 33) + "…" : name;
+
     return `
-    <div style="margin:0.55rem 0 0.65rem; border-radius:10px; overflow:hidden; border:1px solid #cbd5e1; background:#15803d;">
-        <svg viewBox="0 0 300 124" width="100%" height="118" style="display:block;" role="img" aria-label="${label}">
-            <rect x="0" y="0" width="300" height="124" fill="#15803d"/>
-            <rect x="12" y="10" width="276" height="104" rx="4" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.5"/>
-            <line x1="150" y1="10" x2="150" y2="114" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
-            <circle cx="150" cy="62" r="16" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.2"/>
-            ${zoneHtml}
-            <rect x="18" y="15" width="136" height="18" rx="4" fill="rgba(15,23,42,0.72)"/>
-            <text x="25" y="27" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${label}</text>
-            <rect x="242" y="15" width="40" height="18" rx="4" fill="${accent}"/>
-            <text x="262" y="27" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">${ex.time || 15}m</text>
+    <div style="margin:0.55rem 0 0.65rem; border-radius:10px; overflow:hidden; border:1px solid #cbd5e1; background:#14532d;">
+        <svg viewBox="0 0 300 120" width="100%" height="114" style="display:block;" role="img" aria-label="${name}">
+            <rect x="0" y="0" width="300" height="120" fill="#15803d"/>
+            <rect x="12" y="10" width="276" height="104" rx="4" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="1.3"/>
+            ${sceneSvg}
+            <rect x="18" y="14" width="198" height="18" rx="4" fill="rgba(15,23,42,0.78)"/>
+            <text x="24" y="26" fill="#ffffff" font-size="8.8" font-weight="700" font-family="system-ui, sans-serif">${shortTitle}</text>
+            <rect x="220" y="14" width="62" height="18" rx="4" fill="${accent}"/>
+            <text x="251" y="26" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="700" font-family="system-ui, sans-serif">${badge.slice(0, 12)}</text>
         </svg>
     </div>`;
 }
