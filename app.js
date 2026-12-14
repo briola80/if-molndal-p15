@@ -2449,12 +2449,7 @@ function renderAIWorkoutPlan(plan, modeLabel = "AI-upplägg") {
                 ${blk.category || blk.focus ? `<span style="font-size:0.75rem; color:#6c757d">[${[blk.category, blk.focus].filter(Boolean).join(" · ")}]</span>` : ""}<br>
                 <span style="font-size:0.85rem; color:#334155;">${displayDesc}</span>
                 ${blk.levelAndGroupTip ? `<div style="font-size:0.8rem; color:#0f766e; margin-top:0.25rem;">💡 <strong>Nivå &amp; grupp:</strong> ${blk.levelAndGroupTip}</div>` : ""}
-                ${(() => {
-                    const pool = typeof allExercises !== "undefined" && Array.isArray(allExercises) ? allExercises : (typeof exercises !== "undefined" && Array.isArray(exercises) ? exercises : []);
-                    const labelName = String(typeof displayTitle !== "undefined" && displayTitle ? displayTitle : (blk.exerciseName || blk.title || "Passdel")).trim();
-                    const match = pool.find(e => (blk.exerciseId && e.id === blk.exerciseId) || String(e.name || "").trim().toLowerCase() === labelName.toLowerCase()) || { name: labelName, category: blk.category || blk.title || "Teknik", focus: blk.focus || blk.phase || "", time: blk.minutes || 15, desc: blk.desc || "" };
-                    return typeof renderExercisePitchSvg === "function" ? renderExercisePitchSvg(match) : "";
-                })()}
+                ${(() => { const exObj = matchedEx || { name: (typeof blk !== "undefined" && (blk.title || blk.name)) || "Träningsmoment", category: (typeof blk !== "undefined" && (blk.category || blk.title)) || "Teknik", focus: (typeof blk !== "undefined" && (blk.focus || blk.phase)) || "", time: (typeof blk !== "undefined" && (blk.minutes || blk.time)) || 15, desc: (typeof displayDesc !== "undefined" && displayDesc) || "" }; const enriched = Object.assign({}, exObj, { desc: (typeof displayDesc !== "undefined" && displayDesc) ? displayDesc : (exObj.desc || "") }); return typeof renderExercisePitchSvg === "function" ? renderExercisePitchSvg(enriched) : ""; })()}
                 ${url ? `<div style="font-size:0.75rem; margin-top:0.3rem;"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#1976d2; font-weight:600; text-decoration:none;">🔗 Visa övning ↗</a></div>` : ""}
             </div>
         `;
