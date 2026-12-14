@@ -171,6 +171,7 @@ function renderExercises() {
 
         
 function renderExercisePitchSvg(ex) {
+        window.renderExercisePitchSvg = renderExercisePitchSvg;
     const name = String(ex.name || "").trim();
     const desc = String(ex.desc || "").trim();
     const cat = String(ex.category || "Teknik");
