@@ -2431,17 +2431,6 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-fran-inlagg"
     },
     {
-        "id": "målgörande-från-inlägg",
-        "name": "Målgörande från inlägg",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Målgörande från inlägg",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/malgorande-fran-inlagg"
-    },
-    {
         "id": "målgörande-i-trängsel",
         "name": "Målgörande i trängsel",
         "category": "Teknik",
@@ -3003,17 +2992,6 @@ const exercises = [
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pasningsflode"
     },
     {
-        "id": "passningsflöde",
-        "name": "Passningsflöde",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Passningsflöde",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passningsfloede"
-    },
-    {
         "id": "passningskedjespel",
         "name": "Passningskedjespel",
         "category": "Spel",
@@ -3276,17 +3254,6 @@ const exercises = [
         "minP": 6,
         "desc": "Fotbollsövning: Pass och avslutningsövning",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/pass-och-avslutningsoevning"
-    },
-    {
-        "id": "passordningsspel",
-        "name": "Passordningsspel",
-        "category": "Spel",
-        "focus": "Avslut",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Passordningsspel",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/passordningsspel"
     },
     {
         "id": "passtävling-med-lag",
@@ -3958,116 +3925,6 @@ const exercises = [
         "minP": 6,
         "desc": "Fotbollsövning: Teknikbana",
         "sourceUrl": "https://coachtruly.com/sv/drill-database/football/teknikbana"
-    },
-    {
-        "id": "theme/defence",
-        "name": "Theme/defence",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/defence",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/defence"
-    },
-    {
-        "id": "theme/dribbling",
-        "name": "Theme/dribbling",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/dribbling",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/dribbling"
-    },
-    {
-        "id": "theme/fun",
-        "name": "Theme/fun",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/fun",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/fun"
-    },
-    {
-        "id": "theme/game",
-        "name": "Theme/game",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/game",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/game"
-    },
-    {
-        "id": "theme/goalkeeping",
-        "name": "Theme/goalkeeping",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/goalkeeping",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/goalkeeping"
-    },
-    {
-        "id": "theme/movement-and-speed",
-        "name": "Theme/movement and speed",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/movement and speed",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/movement-and-speed"
-    },
-    {
-        "id": "theme/one-vs-one",
-        "name": "Theme/one vs one",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/one vs one",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/one-vs-one"
-    },
-    {
-        "id": "theme/passing",
-        "name": "Theme/passing",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/passing",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/passing"
-    },
-    {
-        "id": "theme/scoring",
-        "name": "Theme/scoring",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/scoring",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/scoring"
-    },
-    {
-        "id": "theme/shooting",
-        "name": "Theme/shooting",
-        "category": "Teknik",
-        "focus": "Uppspel & Ytor",
-        "time": 15,
-        "format": "7v7",
-        "minP": 6,
-        "desc": "Fotbollsövning: Theme/shooting",
-        "sourceUrl": "https://coachtruly.com/sv/drill-database/football/theme/shooting"
     },
     {
         "id": "traffa-inte-kottarna",
