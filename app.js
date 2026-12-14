@@ -2745,3 +2745,319 @@ window.sendGroupToMatch = function(groupIndex) {
     if (matchItem) switchTab('match', matchItem);
     alert(`Grupp ${groupIndex + 1} har skickats till Lag/Match-fliken (${group.length} spelare utplacerade efter profil/position)!`);
 };
+(function () {
+    const LEVEL_ROLE_FILTER_KEY = "if_molndal_levels_role_filter_v1";
+
+    const ROLE_CRITERIA = {
+        outfield: {
+            label: "Utespelare",
+            tact: {
+                title: "Taktik (Utespelare)",
+                levels: {
+                    1: "Grundläggande placering; behöver tydlig styrning i speluppbyggnad och försvar.",
+                    2: "Förstår enkel spelyta och press; tappar ibland position vid bollförlust.",
+                    3: "Håller god position i lagdelen, hittar spelvinklar och växlar mellan anfall/försvar.",
+                    4: "Läser spelet i förväg, skapar ytor åt medspelare och styr press/omställning.",
+                    5: "Mycket stark spelförståelse; driver tempo, ytor och kollektiva lösningar i match."
+                }
+            },
+            tech: {
+                title: "Teknik (Utespelare)",
+                levels: {
+                    1: "Enkel bollkontroll; behöver mer precision i passningar och mottagningar under press.",
+                    2: "Grundläggande passning och mottagning fungerar i lugnt tempo; ojämn svagare fot.",
+                    3: "Trygg förstatouch och rena passningar på marken i normalt 7v7-tempo.",
+                    4: "Säker bollbehandling i fart, bra förstatouch i rörelse och användbar svagare fot.",
+                    5: "Hög teknisk nivå under tidspress; svårläst i 1v1, passningar och mottagningar."
+                }
+            },
+            ment: {
+                title: "Mentalitet (Utespelare)",
+                levels: {
+                    1: "Blir lätt osäker vid misstag eller press; behöver mycket pepp och trygghet.",
+                    2: "Visar god vilja men kan tappa fokus efter motgång eller långa perioder utan boll.",
+                    3: "Stabil inställning, lyssnar på coaching och fortsätter jobba genom matchen.",
+                    4: "Hög arbetsmoral, tar ansvar i svåra lägen och studsar snabbt tillbaka vid misstag.",
+                    5: "Pådrivare och föredöme; behåller lugn, mod och fokus även i jämna matcher."
+                }
+            },
+            phys: {
+                title: "Fysik (Utespelare)",
+                levels: {
+                    1: "Begränsad uthållighet eller koordination; blir snabbt trött i högre tempo.",
+                    2: "Klarar grundtempo men tappar ork eller balans mot slutet av perioder.",
+                    3: "Jämn kondition, rörlighet och kroppskontroll för hela matchtiden.",
+                    4: "God löpstyrka, acceleration och balans i närkamper och riktningsförändringar.",
+                    5: "Mycket stark motorik, uthållighet och spänst; orkar hålla högt tempo hela vägen."
+                }
+            }
+        },
+        goalkeeper: {
+            label: "Målvakt (MV)",
+            tact: {
+                title: "Taktik & Positionering (MV)",
+                levels: {
+                    1: "Står ofta för långt fram eller bak; behöver tydlig hjälp med vinkel och placering.",
+                    2: "Grundläggande vinkel mot boll men tappar orientering vid sidledsspel eller inspel.",
+                    3: "Justerar vinkel efter bollens läge och skannar ytan bakom egen backlinje.",
+                    4: "Läser anfallens riktning tidigt, styr backlinjen i spelet och positionerar smart.",
+                    5: "Mycket stark matchläsning; styr försvarsspelet och förutser inspel/djupledsbollar."
+                }
+            },
+            tech: {
+                title: "Teknik & Igångsättning (MV)",
+                levels: {
+                    1: "Grundläggande grepp; behöver träning på säkert inspel/kast och kontroll av retur.",
+                    2: "Tar enklare skott men släpper ibland returer eller har ojämn precision i utspel.",
+                    3: "Säkert grundgrepp och kontrollerade utspel med hand eller fot till rätt medspelare.",
+                    4: "Stabilt skottstopp, styr returer bort från farlig yta och slår precisa uppspel.",
+                    5: "Hög nivå i både räddningsteknik och spel med fötterna/händerna under press."
+                }
+            },
+            ment: {
+                title: "Mentalitet & Kommunikation (MV)",
+                levels: {
+                    1: "Tyst i målet och blir lätt påverkad av insläppta mål; behöver trygg stöttning.",
+                    2: "Viss kommunikation; kan bli stressad vid inlägg, hörnor eller snabba omställningar.",
+                    3: "Tydlig i enkla signaler, återhämtar sig efter misstag och håller fokus i målet.",
+                    4: "Starkt mod i straffområdet och vid frilägen; kommunicerar lugnt och tydligt.",
+                    5: "Självklar ledare bakifrån; orubbligt fokus, mod i närkamper och snabb nollställning."
+                }
+            },
+            phys: {
+                title: "Fysik & Explosivitet (MV)",
+                levels: {
+                    1: "Långsammare sidledsförflyttning och reaktion; behöver mer balans och spänst.",
+                    2: "Klarar grundrörelser men tappar snabbhet i sidled eller vid upprepade aktioner.",
+                    3: "God balans, vighet och fotarbete för sidledsförflyttningar och låga/höga räddningar.",
+                    4: "Snabb reaktionsförmåga, god spänst och explosivitet i korta förflyttningar.",
+                    5: "Mycket stark explosivitet, vighet och uthållighet för krävande matchsituationer."
+                }
+            }
+        }
+    };
+
+    function getPlayerPositionsList(player) {
+        if (!player || typeof player !== "object") return [];
+        const list = [];
+        if (player.position) list.push(String(player.position).trim());
+        if (Array.isArray(player.preferredPositions)) {
+            player.preferredPositions.forEach((pos) => {
+                const clean = String(pos || "").trim();
+                if (clean && !list.includes(clean)) list.push(clean);
+            });
+        }
+        return list;
+    }
+
+    function isGoalkeeperPlayer(player) {
+        const positions = getPlayerPositionsList(player);
+        return positions.some((p) => p.toUpperCase() === "MV" || p.toLowerCase().includes("målvakt"));
+    }
+
+    function formatPositionsBadgeHtml(player) {
+        const positions = getPlayerPositionsList(player);
+        const isGk = isGoalkeeperPlayer(player);
+
+        if (!positions.length) {
+            return `<span style="display:inline-block; font-size:0.72rem; padding:0.15rem 0.45rem; border-radius:999px; background:#fef3c7; color:#92400e; font-weight:600; margin-left:0.35rem;">Position saknas</span>`;
+        }
+
+        const primary = positions[0];
+        const extras = positions.slice(1);
+        const badgeBg = isGk ? "#dbeafe" : "#f1f5f9";
+        const badgeColor = isGk ? "#1d4ed8" : "#334155";
+        const roleTag = isGk ? "MV" : "Utespelare";
+
+        return `
+            <span style="display:inline-flex; align-items:center; gap:0.25rem; flex-wrap:wrap; margin-left:0.35rem; vertical-align:middle;">
+                <span style="font-size:0.72rem; padding:0.15rem 0.5rem; border-radius:999px; background:${badgeBg}; color:${badgeColor}; font-weight:700;">${primary}</span>
+                ${extras.length ? `<span style="font-size:0.7rem; color:#64748b;">(${extras.join(", ")})</span>` : ""}
+                <span style="font-size:0.68rem; color:#64748b; border:1px solid #cbd5e1; border-radius:999px; padding:0.05rem 0.4rem;">${roleTag}</span>
+            </span>
+        `;
+    }
+
+    function getPlayersSource() {
+        if (Array.isArray(window.playersData)) return window.playersData;
+        if (Array.isArray(window.defaultPlayers)) return window.defaultPlayers;
+        return [];
+    }
+
+    function ensureLevelsToolbar() {
+        const levelsTab = document.getElementById("levels");
+        if (!levelsTab) return null;
+
+        let bar = document.getElementById("levels-role-toolbar");
+        if (bar) return bar;
+
+        bar = document.createElement("div");
+        bar.id = "levels-role-toolbar";
+        bar.style.cssText = "display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem; margin:0.75rem 0 1rem; padding:0.75rem 0.9rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px;";
+
+        const savedFilter = localStorage.getItem(LEVEL_ROLE_FILTER_KEY) || "all";
+
+        bar.innerHTML = `
+            <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap;">
+                <strong style="font-size:0.85rem; color:#0f172a; margin-right:0.25rem;">Visa i gradering:</strong>
+                <button type="button" data-role-filter="all" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Alla</button>
+                <button type="button" data-role-filter="outfield" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Utespelare</button>
+                <button type="button" data-role-filter="goalkeeper" class="levels-role-btn" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Målvakt (MV)</button>
+            </div>
+            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                <span style="font-size:0.82rem; color:#475569; font-weight:600;">Kriterier för:</span>
+                <button type="button" id="criteria-mode-outfield" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #0f766e; background:#0f766e; color:#fff; font-size:0.8rem; font-weight:600; cursor:pointer;">Utespelare</button>
+                <button type="button" id="criteria-mode-goalkeeper" style="padding:0.35rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1; background:#fff; color:#0f172a; font-size:0.8rem; font-weight:600; cursor:pointer;">Målvakt (MV)</button>
+            </div>
+            <div id="levels-role-criteria-box" style="width:100%; margin-top:0.25rem; padding-top:0.65rem; border-top:1px solid #e2e8f0; display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.6rem;"></div>
+        `;
+
+        const firstChild = levelsTab.firstElementChild;
+        if (firstChild) {
+            firstChild.insertAdjacentElement("afterend", bar);
+        } else {
+            levelsTab.prepend(bar);
+        }
+
+        bar.querySelectorAll(".levels-role-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const mode = btn.getAttribute("data-role-filter") || "all";
+                localStorage.setItem(LEVEL_ROLE_FILTER_KEY, mode);
+                applyRoleFilterToRows();
+                updateToolbarStyles();
+            });
+        });
+
+        const outBtn = bar.querySelector("#criteria-mode-outfield");
+        const gkBtn = bar.querySelector("#criteria-mode-goalkeeper");
+
+        outBtn.addEventListener("click", () => {
+            renderCriteriaCards("outfield");
+            setCriteriaButtonActive("outfield");
+        });
+        gkBtn.addEventListener("click", () => {
+            renderCriteriaCards("goalkeeper");
+            setCriteriaButtonActive("goalkeeper");
+        });
+
+        function setCriteriaButtonActive(mode) {
+            const isGk = mode === "goalkeeper";
+            outBtn.style.background = !isGk ? "#0f766e" : "#fff";
+            outBtn.style.color = !isGk ? "#fff" : "#0f172a";
+            outBtn.style.borderColor = !isGk ? "#0f766e" : "#cbd5e1";
+            gkBtn.style.background = isGk ? "#1d4ed8" : "#fff";
+            gkBtn.style.color = isGk ? "#fff" : "#0f172a";
+            gkBtn.style.borderColor = isGk ? "#1d4ed8" : "#cbd5e1";
+        }
+
+        function updateToolbarStyles() {
+            const active = localStorage.getItem(LEVEL_ROLE_FILTER_KEY) || "all";
+            bar.querySelectorAll(".levels-role-btn").forEach((btn) => {
+                const isActive = btn.getAttribute("data-role-filter") === active;
+                btn.style.background = isActive ? "#0f172a" : "#fff";
+                btn.style.color = isActive ? "#fff" : "#0f172a";
+                btn.style.borderColor = isActive ? "#0f172a" : "#cbd5e1";
+            });
+        }
+
+        renderCriteriaCards(savedFilter === "goalkeeper" ? "goalkeeper" : "outfield");
+        setCriteriaButtonActive(savedFilter === "goalkeeper" ? "goalkeeper" : "outfield");
+        updateToolbarStyles();
+
+        return bar;
+    }
+
+    function renderCriteriaCards(mode) {
+        const box = document.getElementById("levels-role-criteria-box");
+        if (!box) return;
+        const set = ROLE_CRITERIA[mode] || ROLE_CRITERIA.outfield;
+        const keys = ["tact", "tech", "ment", "phys"];
+
+        box.innerHTML = keys.map((key) => {
+            const item = set[key];
+            const rowsHtml = [1, 2, 3, 4, 5].map((lvl) => `
+                <div style="font-size:0.74rem; line-height:1.35; margin-bottom:0.22rem;">
+                    <strong>Nivå ${lvl}:</strong> <span style="color:#334155;">${item.levels[lvl]}</span>
+                </div>
+            `).join("");
+
+            return `
+                <div style="background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:0.55rem 0.65rem;">
+                    <div style="font-size:0.8rem; font-weight:700; color:#0f172a; margin-bottom:0.35rem;">${item.title}</div>
+                    ${rowsHtml}
+                </div>
+            `;
+        }).join("");
+    }
+
+    function enrichAndFilterLevelsRows() {
+        const levelsTab = document.getElementById("levels");
+        if (!levelsTab) return;
+
+        ensureLevelsToolbar();
+        const players = getPlayersSource();
+        const byId = new Map(players.map((p) => [String(p.id), p]));
+        const byName = new Map(players.map((p) => [String(p.name || "").trim().toLowerCase(), p]));
+
+        levelsTab.querySelectorAll("tbody tr, .level-player-row, [data-player-id]").forEach((row) => {
+            if (row.closest("#levels-role-toolbar")) return;
+
+            let player = null;
+            const pid = row.getAttribute("data-player-id") || row.dataset?.playerId;
+            if (pid && byId.has(String(pid))) {
+                player = byId.get(String(pid));
+            } else {
+                const text = (row.textContent || "").toLowerCase();
+                for (const [nameKey, pObj] of byName.entries()) {
+                    if (nameKey && text.includes(nameKey)) {
+                        player = pObj;
+                        break;
+                    }
+                }
+            }
+
+            if (!player) return;
+
+            row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
+
+            if (!row.querySelector(".levels-position-badge")) {
+                const nameCell = row.querySelector("td:first-child, .player-name, strong");
+                if (nameCell) {
+                    const wrapper = document.createElement("span");
+                    wrapper.className = "levels-position-badge";
+                    wrapper.innerHTML = formatPositionsBadgeHtml(player);
+                    nameCell.appendChild(wrapper);
+                }
+            }
+        });
+
+        applyRoleFilterToRows();
+    }
+
+    function applyRoleFilterToRows() {
+        const levelsTab = document.getElementById("levels");
+        if (!levelsTab) return;
+        const filter = localStorage.getItem(LEVEL_ROLE_FILTER_KEY) || "all";
+
+        levelsTab.querySelectorAll("[data-is-goalkeeper]").forEach((row) => {
+            const isGk = row.getAttribute("data-is-goalkeeper") === "1";
+            let show = true;
+            if (filter === "goalkeeper") show = isGk;
+            if (filter === "outfield") show = !isGk;
+            row.style.display = show ? "" : "none";
+        });
+    }
+
+    window.initLevelsRoleEnhancements = enrichAndFilterLevelsRows;
+
+    document.addEventListener("DOMContentLoaded", () => {
+        enrichAndFilterLevelsRows();
+        const levelsTab = document.getElementById("levels");
+        if (levelsTab && typeof MutationObserver !== "undefined") {
+            const observer = new MutationObserver(() => {
+                enrichAndFilterLevelsRows();
+            });
+            observer.observe(levelsTab, { childList: true, subtree: true });
+        }
+    });
+})();
