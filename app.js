@@ -2934,9 +2934,9 @@ window.sendGroupToMatch = function(groupIndex) {
         const outfieldCount = Math.max(0, totalCount - gkCount);
         const missingCount = players.filter((p) => getPlayerPositionsList(p).length === 0).length;
 
-        const allBtn = bar.querySelector([data-role-filter=all]);
-        const outBtn = bar.querySelector([data-role-filter=outfield]);
-        const gkBtn = bar.querySelector([data-role-filter=goalkeeper]);
+        const allBtn = bar.querySelector('[data-role-filter="all"]');
+        const outBtn = bar.querySelector('[data-role-filter="outfield"]');
+        const gkBtn = bar.querySelector('[data-role-filter="goalkeeper"]');
         const missingBadge = bar.querySelector("#levels-missing-pos-info");
 
         if (allBtn) allBtn.textContent = `Alla (${totalCount})`;
