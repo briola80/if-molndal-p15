@@ -96,9 +96,16 @@ function renderExercises() {
                </ul>`
             : '';
 
+        const customActionsHtml = ex.isCustom
+            ? `<div style="display:flex; gap:0.4rem; margin-top:0.45rem;">
+                   <button type="button" class="btn btn-secondary" style="width:auto; margin-top:0; padding:0.25rem 0.55rem; font-size:0.75rem;" onclick="editCustomExercise('${ex.id}')">✏️ Redigera</button>
+                   <button type="button" class="btn btn-danger" style="padding:0.25rem 0.55rem; font-size:0.75rem;" onclick="removeCustomExercise('${ex.id}')">🗑️ Ta bort</button>
+               </div>`
+            : '';
+
         return `
             <div class="exercise-item">
-                <h4>${ex.name}</h4>
+                <h4>${ex.name} ${ex.isCustom ? '<span style="font-size:0.7rem; background:#e0f2fe; color:#0369a1; padding:0.1rem 0.35rem; border-radius:4px;">Egen</span>' : ''}</h4>
                 <p><strong>Kategori:</strong> ${ex.category} | <strong>Fokus:</strong> ${ex.focus}</p>
                 ${imageHtml}
                 ${setupHtml}
@@ -107,6 +114,7 @@ function renderExercises() {
                 <div class="exercise-source">
                     ${linkHtml}
                 </div>
+                ${customActionsHtml}
             </div>
         `;
     }).join('');
@@ -1147,6 +1155,33 @@ window.resetWorkoutAI = function() {
     if (workoutResult) workoutResult.style.display = "none";
 };
 
+let editingCustomExerciseId = null;
+
+window.editCustomExercise = function(id) {
+    const ex = customExercisesData.find(item => item.id === id);
+    if (!ex) return;
+
+    editingCustomExerciseId = id;
+    document.getElementById('custom-exercise-name').value = ex.name || "";
+    document.getElementById('custom-ex-focus').value = ex.focus || "Pass/Tillslag";
+    document.getElementById('custom-ex-time').value = ex.time || 15;
+    document.getElementById('custom-ex-format').value = ex.format || "7v7";
+    document.getElementById('custom-ex-minp').value = ex.minP || 6;
+    document.getElementById('custom-ex-desc').value = ex.desc || "";
+    document.getElementById('custom-ex-url').value = (ex.sourceUrl && ex.sourceUrl !== "#") ? ex.sourceUrl : "";
+
+    const exCats = getExerciseCategories(ex);
+    document.querySelectorAll('#custom-ex-cats .custom-ex-cat-chk').forEach(chk => {
+        chk.checked = exCats.includes(chk.value.trim());
+    });
+
+    const formEl = document.getElementById('custom-exercise-name');
+    if (formEl) {
+        formEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        formEl.focus();
+    }
+};
+
 window.saveCustomExercise = function() {
     const name = document.getElementById('custom-exercise-name').value.trim();
     if (!name) { alert("Ange ett namn på övningen."); return; }
@@ -1159,7 +1194,7 @@ window.saveCustomExercise = function() {
     const catsToSave = selectedCats.length > 0 ? selectedCats : [primaryCat];
 
     const newEx = {
-        id: 'custom_' + Date.now(),
+        id: editingCustomExerciseId || ('custom_' + Date.now()),
         name: name,
         category: primaryCat,
         categories: catsToSave,
@@ -1172,7 +1207,18 @@ window.saveCustomExercise = function() {
         isCustom: true
     };
 
-    customExercisesData.push(newEx);
+    if (editingCustomExerciseId) {
+        const idx = customExercisesData.findIndex(item => item.id === editingCustomExerciseId);
+        if (idx > -1) {
+            customExercisesData[idx] = newEx;
+        } else {
+            customExercisesData.push(newEx);
+        }
+        editingCustomExerciseId = null;
+    } else {
+        customExercisesData.push(newEx);
+    }
+
     syncAllToCloud();
 
     document.getElementById('custom-exercise-name').value = "";
