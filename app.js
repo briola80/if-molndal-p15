@@ -2880,9 +2880,28 @@ window.sendGroupToMatch = function(groupIndex) {
     }
 
     function getPlayersSource() {
-        if (Array.isArray(window.playersData)) return window.playersData;
-        if (Array.isArray(window.defaultPlayers)) return window.defaultPlayers;
-        return [];
+        try {
+            if (typeof playersData !== "undefined" && Array.isArray(playersData) && playersData.length > 0) {
+                window.playersData = playersData;
+                return playersData;
+            }
+        } catch (_) {}
+        if (Array.isArray(window.playersData) && window.playersData.length > 0) return window.playersData;
+        try {
+            if (typeof defaultPlayers !== "undefined" && Array.isArray(defaultPlayers) && defaultPlayers.length > 0) {
+                window.defaultPlayers = defaultPlayers;
+                return defaultPlayers;
+            }
+        } catch (_) {}
+        if (Array.isArray(window.defaultPlayers) && window.defaultPlayers.length > 0) return window.defaultPlayers;
+        try {
+            const raw = localStorage.getItem("if_molndal_players_v7");
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed)) return parsed;
+            }
+        } catch (_) {}
+        return Array.isArray(window.playersData) ? window.playersData : [];
     }
 
     function persistPlayerPosition(player, newPos) {
@@ -2924,51 +2943,90 @@ window.sendGroupToMatch = function(groupIndex) {
         }
     }
 
-    function updateRoleCountsSummary() {
-        const bar = document.getElementById("levels-role-toolbar");
-        if (!bar) return;
+    function resolveAllPlayersForLevels() {
+    try { if (typeof playersData !== "undefined" && Array.isArray(playersData) && playersData.length) return playersData; } catch (_) {}
+    if (Array.isArray(window.playersData) && window.playersData.length) return window.playersData;
+    try { if (typeof defaultPlayers !== "undefined" && Array.isArray(defaultPlayers) && defaultPlayers.length) return defaultPlayers; } catch (_) {}
+    if (Array.isArray(window.defaultPlayers) && window.defaultPlayers.length) return window.defaultPlayers;
+    try {
+        const raw = localStorage.getItem("if_molndal_players_v7");
+        if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+    } catch (_) {}
+    return [];
+}
 
-        const players = getPlayersSource();
-        const totalCount = players.length;
-        const gkCount = players.filter((p) => isGoalkeeperPlayer(p)).length;
-        const outfieldCount = Math.max(0, totalCount - gkCount);
-        const missingCount = players.filter((p) => getPlayerPositionsList(p).length === 0).length;
+function isPlayerGoalkeeper(player) {
+    if (!player || typeof player !== "object") return false;
+    try { if (typeof isGoalkeeperPlayer === "function" && isGoalkeeperPlayer.name !== "isPlayerGoalkeeper") return isGoalkeeperPlayer(player); } catch (_) {}
+    const pos = String(player.position || "").trim().toUpperCase();
+    if (pos === "MV" || pos === "GK" || pos.includes("MÅLVAKT") || pos.includes("MALVAKT")) return true;
+    const prefs = Array.isArray(player.preferredPositions) ? player.preferredPositions : [];
+    return prefs.some((x) => {
+        const u = String(x || "").trim().toUpperCase();
+        return u === "MV" || u === "GK" || u.includes("MÅLVAKT") || u.includes("MALVAKT");
+    });
+}
 
-        const allBtn = bar.querySelector('[data-role-filter="all"]');
-        const outBtn = bar.querySelector('[data-role-filter="outfield"]');
-        const gkBtn = bar.querySelector('[data-role-filter="goalkeeper"]');
-        const missingBadge = bar.querySelector("#levels-missing-pos-info");
+function updateRoleCountsSummary() {
+    const bar = document.getElementById("levels-role-toolbar");
+    if (!bar) return;
 
-        if (allBtn) allBtn.textContent = `Alla (${totalCount})`;
-        if (outBtn) outBtn.textContent = `Utespelare (${outfieldCount})`;
-        if (gkBtn) gkBtn.textContent = `Målvakt (MV) (${gkCount})`;
+    const players = resolveAllPlayersForLevels();
+    const totalCount = players.length;
+    const gkPlayers = players.filter((p) => isPlayerGoalkeeper(p));
+    const gkCount = gkPlayers.length;
+    const outfieldCount = Math.max(0, totalCount - gkCount);
 
-        if (missingBadge) {
-            if (missingCount > 0) {
-                missingBadge.textContent = `${missingCount} saknar position`;
-                missingBadge.style.display = "inline-block";
-            } else {
-                missingBadge.textContent = "";
-                missingBadge.style.display = "none";
-            }
+    const allBtn = bar.querySelector('[data-role-filter="all"]');
+    const outBtn = bar.querySelector('[data-role-filter="outfield"]');
+    const gkBtn = bar.querySelector('[data-role-filter="goalkeeper"]');
+
+    if (allBtn) allBtn.textContent = `Alla (${totalCount})`;
+    if (outBtn) outBtn.textContent = `Utespelare (${outfieldCount})`;
+    if (gkBtn) gkBtn.textContent = `Målvakt (MV) (${gkCount})`;
+
+    const critOutBtn = document.getElementById("criteria-mode-outfield");
+    const critGkBtn = document.getElementById("criteria-mode-goalkeeper");
+    if (critOutBtn) critOutBtn.textContent = `Utespelare (${outfieldCount})`;
+    if (critGkBtn) critGkBtn.textContent = `Målvakt (MV) (${gkCount})`;
+
+    let linkInfo = document.getElementById("levels-role-link-summary");
+    if (!linkInfo) {
+        linkInfo = document.createElement("div");
+        linkInfo.id = "levels-role-link-summary";
+        linkInfo.style.cssText = "width:100%; font-size:0.78rem; color:#334155; background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:0.45rem 0.7rem;";
+        const criteriaBox = document.getElementById("levels-role-criteria-box");
+        if (criteriaBox) {
+            criteriaBox.insertAdjacentElement("beforebegin", linkInfo);
+        } else {
+            bar.appendChild(linkInfo);
         }
     }
+    const gkNames = gkPlayers.map((p) => p.name).filter(Boolean);
+    const gkText = gkNames.length > 0 ? gkNames.join(", ") : "Ingen spelare markerad som MV ännu";
+    linkInfo.innerHTML = `<strong>Truppkoppling:</strong> Totalt <strong>${totalCount}</strong> spelare · <strong>${outfieldCount}</strong> utespelare · <strong>${gkCount}</strong> målvakt (MV) <em>(${gkText})</em>.`;
+}
 
-    function setCriteriaMode(mode) {
-        const normalized = mode === "goalkeeper" ? "goalkeeper" : "outfield";
-        renderCriteriaCards(normalized);
-        const outBtn = document.getElementById("criteria-mode-outfield");
-        const gkBtn = document.getElementById("criteria-mode-goalkeeper");
-        if (outBtn && gkBtn) {
-            const isGk = normalized === "goalkeeper";
-            outBtn.style.background = !isGk ? "#0f766e" : "#fff";
-            outBtn.style.color = !isGk ? "#fff" : "#0f172a";
-            outBtn.style.borderColor = !isGk ? "#0f766e" : "#cbd5e1";
-            gkBtn.style.background = isGk ? "#1d4ed8" : "#fff";
-            gkBtn.style.color = isGk ? "#fff" : "#0f172a";
-            gkBtn.style.borderColor = isGk ? "#1d4ed8" : "#cbd5e1";
-        }
+function setCriteriaMode(mode) {
+    const normalized = mode === "goalkeeper" ? "goalkeeper" : "outfield";
+    try { localStorage.setItem("if_molndal_criteria_mode", normalized); } catch (_) {}
+    renderCriteriaCards(normalized);
+    updateRoleCountsSummary();
+    const outBtn = document.getElementById("criteria-mode-outfield");
+    const gkBtn = document.getElementById("criteria-mode-goalkeeper");
+    if (outBtn && gkBtn) {
+        const isGk = normalized === "goalkeeper";
+        outBtn.style.background = !isGk ? "#0f766e" : "#fff";
+        outBtn.style.color = !isGk ? "#fff" : "#0f172a";
+        outBtn.style.borderColor = !isGk ? "#0f766e" : "#cbd5e1";
+        gkBtn.style.background = isGk ? "#1d4ed8" : "#fff";
+        gkBtn.style.color = isGk ? "#fff" : "#0f172a";
+        gkBtn.style.borderColor = isGk ? "#1d4ed8" : "#cbd5e1";
     }
+}
 
     function ensureLevelsToolbar() {
         const levelsTab = document.getElementById("levels");
