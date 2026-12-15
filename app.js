@@ -3199,7 +3199,10 @@ function setCriteriaMode(mode) {
 
                 if (!player) return;
 
-                row.setAttribute("data-is-goalkeeper", isGoalkeeperPlayer(player) ? "1" : "0");
+                const isGkRow = isGoalkeeperPlayer(player);
+                row.setAttribute("data-is-goalkeeper", isGkRow ? "1" : "0");
+                row.style.borderLeft = isGkRow ? "3px solid #1d4ed8" : "";
+                row.style.backgroundColor = isGkRow ? "#eff6ff" : "";
 
                 const nameCell = row.querySelector("td:first-child, .player-name, strong");
                 if (nameCell) {
@@ -3242,7 +3245,12 @@ function setCriteriaMode(mode) {
             if (filter === "goalkeeper") show = isGk;
             if (filter === "outfield") show = !isGk;
             row.style.display = show ? "" : "none";
+            if (show) window._lvVis = (window._lvVis || 0) + 1;
+            window._lvTot = (window._lvTot || 0) + 1;
         });
+        const li = document.getElementById("levels-role-link-summary");
+        if (li) { const lm = { all: "Alla", outfield: "Utespelare", goalkeeper: "Målvakt (MV)" }; let st = document.getElementById("levels-filter-visible-status"); if (!st) { st = document.createElement("span"); st.id = "levels-filter-visible-status"; st.style.cssText = "margin-left:0.5rem;font-weight:600;color:#0f172a;"; li.appendChild(st); } st.textContent = ` · Visar nu: ${window._lvVis || 0} av ${window._lvTot || 0} rader (${lm[filter] || "Alla"})`; }
+        window._lvVis = 0; window._lvTot = 0;
     }
 
     window.initLevelsRoleEnhancements = enrichAndFilterLevelsRows;
