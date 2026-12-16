@@ -1760,13 +1760,19 @@ function renderPlayerProfileCard() {
         return;
     }
 
-    const filtered = playersData.filter(rawP => {
-        const name = (rawP.name || "").toLowerCase();
-        return !profileSearchTerm || name.includes(profileSearchTerm);
-    });
+    const filtered = playersData
+        .filter(rawP => {
+            const name = (rawP.name || "").toLowerCase();
+            return !profileSearchTerm || name.includes(profileSearchTerm);
+        })
+        .sort((a, b) => String(a.name || "").localeCompare(String(b.name || ""), "sv"));
+
+    const sortedAll = [...playersData].sort((a, b) =>
+        String(a.name || "").localeCompare(String(b.name || ""), "sv")
+    );
 
     if (!selectedProfilePlayerId || !playersData.some(pl => String(pl.id) === String(selectedProfilePlayerId))) {
-        selectedProfilePlayerId = String((filtered[0] || playersData[0]).id);
+        selectedProfilePlayerId = String((filtered[0] || sortedAll[0]).id);
     } else if (filtered.length && !filtered.some(pl => String(pl.id) === String(selectedProfilePlayerId))) {
         selectedProfilePlayerId = String(filtered[0].id);
     }
@@ -1774,12 +1780,26 @@ function renderPlayerProfileCard() {
     const realIndex = playersData.findIndex(pl => String(pl.id) === String(selectedProfilePlayerId));
     const rawP = playersData[realIndex];
     const p = normalizePlayerScores(rawP);
+    const detectedPos = String(
+        rawP.primaryPos ||
+        rawP.position ||
+        rawP.pos ||
+        (Array.isArray(rawP.preferredPositions) && rawP.preferredPositions[0]) ||
+        p.primaryPos ||
+        p.position ||
+        ""
+    ).trim();
+    p.primaryPos = detectedPos;
+
     const avgNum = parseFloat(getPlayerLevel(p));
     const weightedNum = getPlayerWeightedIndex(p);
     const roundedAvg = getRoundedLevelInt(avgNum);
     const roundedWeighted = getRoundedLevelInt(weightedNum);
     const ratingOptions = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
-    const posOptions = ["", "MV", "Back", "Mittfält", "Forward"];
+    const basePosOptions = ["", "MV", "Back", "Mittfält", "Forward", "MM"];
+    const posOptions = (detectedPos && !basePosOptions.includes(detectedPos))
+        ? [...basePosOptions, detectedPos]
+        : basePosOptions;
 
     const selectOptions = (filtered.length ? filtered : playersData).map(pl => {
         const norm = normalizePlayerScores(pl);
