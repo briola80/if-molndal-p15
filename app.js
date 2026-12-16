@@ -1820,9 +1820,9 @@ function renderPlayerProfileCard() {
         <div class="prof-toolbar">
             <input type="search" id="prof-search-input" value="${profileSearchTerm.replace(/"/g, "&quot;")}" oninput="setProfileSearchTerm(this.value)" placeholder="🔍 Sök spelare på namn..." aria-label="Sök spelare på namn" />
             <div class="prof-select-row">
-                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(-1)" title="Föregående spelare">‹</button>
+                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(-1)" title="Föregående spelare">← Föregående</button>
                 <select id="prof-player-select" onchange="selectProfilePlayer(this.value)" aria-label="Välj spelare">${selectOptions}</select>
-                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(1)" title="Nästa spelare">›</button>
+                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(1)" title="Nästa spelare">Nästa →</button>
             </div>
         </div>
 
