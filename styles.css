@@ -338,6 +338,7 @@
     .matrix-table th { background: #e9ecef; color: var(--primary-dark); font-weight: 700; cursor: pointer; user-select: none; position: sticky; top: 0; z-index: 10; }
     .matrix-table th:hover { background: #dee2e6; }
     .matrix-table td input { width: 54px; text-align: center; padding: 0.22rem; margin: 0; font-size: 0.85rem; font-weight: bold; border-radius: 4px; }
+    @media (max-width: 768px) { .matrix-container { max-height: none; overflow-y: visible; border: none; background: transparent; } .matrix-table, .matrix-table tbody, .matrix-table tr, .matrix-table td { display: block; width: 100%; } .matrix-table thead { display: none; } .matrix-table tr { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0.55rem 0.65rem; margin-bottom: 0.65rem; box-shadow: 0 1px 2px rgba(15,23,42,0.06); } .matrix-table td { border: none; padding: 0.22rem 0; text-align: left; } .matrix-table td:first-child { padding-bottom: 0.45rem; margin-bottom: 0.35rem; border-bottom: 1px solid #e2e8f0; } .matrix-table td:not(:first-child) { display: inline-flex; flex-direction: column; align-items: center; width: 33.33%; padding: 0.25rem 0.15rem; vertical-align: top; } .matrix-table td:nth-child(2)::before { content: "Taktik"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td:nth-child(3)::before { content: "Teknik"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td:nth-child(4)::before { content: "Mentalitet"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td:nth-child(5)::before { content: "Fysik"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td:nth-child(6)::before { content: "Snitt"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td:nth-child(7)::before { content: "Viktat"; font-size: 0.68rem; font-weight: 700; color: #475569; margin-bottom: 0.15rem; } .matrix-table td input { width: 64px; } }
 
     .level-1 { background-color: #d4edda !important; color: #155724; border-color: #c3e6cb; }
     .level-2 { background-color: #d1ecf1 !important; color: #0c5460; border-color: #bee5eb; }
@@ -353,6 +354,7 @@
 
     .criteria-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; margin-bottom: 1rem; background: white; }
     .criteria-table th, .criteria-table td { border: 1px solid #ccc; padding: 0.35rem; text-align: left; }
+    @media (max-width: 768px) { .criteria-table { min-width: 690px; font-size: 0.8rem; } .criteria-table th:first-child, .criteria-table td:first-child { min-width: 85px; position: sticky; left: 0; z-index: 2; } .criteria-table th:not(:first-child), .criteria-table td:not(:first-child) { min-width: 145px; } .criteria-table th, .criteria-table td { padding: 0.45rem; white-space: normal; word-break: normal; overflow-wrap: break-word; } }
     .criteria-table th { color: white; text-align: center; font-weight: bold; }
     .crit-l1 { background-color: #4CAF50; }
     .crit-l2 { background-color: #0288d1; }
