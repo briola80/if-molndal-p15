@@ -1,3 +1,15 @@
+function getPlayerPositionValue(player) {
+    if (!player || typeof player !== 'object') return '';
+    return String(
+        player.position ||
+        player.pos ||
+        player.role231 ||
+        player.formationPos ||
+        player.roll ||
+        ''
+    ).trim();
+}
+
 const firebaseConfig = {
     apiKey: "AIzaSyAcWrTZ_HIYzYKjJF-kqqbE3mY_H_BFtv4",
     authDomain: "if-molndal-p2015.firebaseapp.com",
