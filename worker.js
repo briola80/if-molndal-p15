@@ -14,7 +14,7 @@ export default {
 
     const corsHeaders = {
       "Access-Control-Allow-Origin": corsOrigin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type, Authorization",
       "Access-Control-Max-Age": "86400"
     };
@@ -24,14 +24,21 @@ export default {
     }
 
     const url = new URL(request.url);
-    if (url.pathname !== "/api/ai") {
+    if (url.pathname !== "/api/ai" && url.pathname !== "/api/player-files") {
       return new Response(JSON.stringify({ error: "Not found" }), {
         status: 404,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
       });
     }
 
-    if (request.method !== "POST") {
+    if (url.pathname === "/api/ai" && request.method !== "POST") {
+      return new Response(JSON.stringify({ error: "Method not allowed" }), {
+        status: 405,
+        headers: { ...corsHeaders, "Content-Type": "application/json" }
+      });
+    }
+
+    if (url.pathname === "/api/player-files" && !["GET", "POST", "DELETE"].includes(request.method)) {
       return new Response(JSON.stringify({ error: "Method not allowed" }), {
         status: 405,
         headers: { ...corsHeaders, "Content-Type": "application/json" }
@@ -56,6 +63,79 @@ export default {
           status: 401,
           headers: { ...corsHeaders, "Content-Type": "application/json" }
         });
+      }
+
+      if (url.pathname === "/api/player-files") {
+        const bucket = env.PLAYER_FILES;
+        if (!bucket) {
+          return new Response(JSON.stringify({ error: "R2-bindningen PLAYER_FILES saknas i worker-miljön." }), {
+            status: 500,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        if (request.method === "POST") {
+          const formData = await request.formData();
+          const file = formData.get("file");
+          const playerId = String(formData.get("playerId") || "unknown").replace(/[^a-zA-Z0-9_-]/g, "_");
+          if (!file || typeof file.arrayBuffer !== "function") {
+            return new Response(JSON.stringify({ error: "Ingen fil skickades med." }), {
+              status: 400,
+              headers: { ...corsHeaders, "Content-Type": "application/json" }
+            });
+          }
+          const maxBytes = 10 * 1024 * 1024;
+          if (file.size > maxBytes) {
+            return new Response(JSON.stringify({ error: "Filen får vara max 10 MB." }), {
+              status: 400,
+              headers: { ...corsHeaders, "Content-Type": "application/json" }
+            });
+          }
+          const safeName = String(file.name || "bilaga").replace(/[^a-zA-Z0-9._-]/g, "_");
+          const key = `players/${playerId}/${Date.now()}_${safeName}`;
+          const buf = await file.arrayBuffer();
+          await bucket.put(key, buf, {
+            httpMetadata: { contentType: file.type || "application/octet-stream" },
+            customMetadata: { uploadedBy: decodedToken.email || decodedToken.sub, originalName: file.name || safeName }
+          });
+          return new Response(JSON.stringify({ ok: true, key }), {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        const key = (url.searchParams.get("key") || "").trim();
+        if (!key || !key.startsWith("players/")) {
+          return new Response(JSON.stringify({ error: "Ogiltig filnyckel." }), {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
+
+        if (request.method === "GET") {
+          const obj = await bucket.get(key);
+          if (!obj) {
+            return new Response(JSON.stringify({ error: "Filen hittades inte." }), {
+              status: 404,
+              headers: { ...corsHeaders, "Content-Type": "application/json" }
+            });
+          }
+          return new Response(obj.body, {
+            status: 200,
+            headers: {
+              ...corsHeaders,
+              "Content-Type": obj.httpMetadata?.contentType || "application/octet-stream"
+            }
+          });
+        }
+
+        if (request.method === "DELETE") {
+          await bucket.delete(key);
+          return new Response(JSON.stringify({ ok: true }), {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json" }
+          });
+        }
       }
 
       const body = await request.json();

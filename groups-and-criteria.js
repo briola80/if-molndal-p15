@@ -53,7 +53,10 @@
                 tact: normalizeRating(p.tact, 2.5),
                 tech: normalizeRating(p.tech, 2.5),
                 ment: normalizeRating(p.ment, 2.5),
-                phys: normalizeRating(p.phys, 2.5)
+                phys: normalizeRating(p.phys, 2.5),
+                primaryPos: typeof p.primaryPos === "string" ? p.primaryPos : "",
+                devNotes: Array.isArray(p.devNotes) ? p.devNotes : [],
+                attachments: Array.isArray(p.attachments) ? p.attachments : []
             };
         }
 

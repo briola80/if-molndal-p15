@@ -1577,6 +1577,310 @@ window.sortMatrix = function(col) {
     renderMatchUI();
 };
 
+let selectedProfilePlayerId = null;
+let profileSearchTerm = "";
+let showFullMatrixTable = false;
+
+window.setProfileSearchTerm = function(val) {
+    profileSearchTerm = String(val || "").trim().toLowerCase();
+    renderPlayerProfileCard();
+};
+
+window.selectProfilePlayer = function(playerId) {
+    selectedProfilePlayerId = String(playerId);
+    renderPlayerProfileCard();
+};
+
+window.stepProfilePlayer = function(delta) {
+    if (!playersData.length) return;
+    const idx = playersData.findIndex(pl => String(pl.id) === String(selectedProfilePlayerId));
+    const nextIdx = idx === -1 ? 0 : (idx + delta + playersData.length) % playersData.length;
+    selectedProfilePlayerId = String(playersData[nextIdx].id);
+    renderPlayerProfileCard();
+};
+
+window.toggleFullMatrixTable = function() {
+    showFullMatrixTable = !showFullMatrixTable;
+    const wrap = document.querySelector(".matrix-container");
+    const btn = document.getElementById("toggle-matrix-table-btn");
+    if (wrap) wrap.style.display = showFullMatrixTable ? "" : "none";
+    if (btn) btn.textContent = showFullMatrixTable ? "Dölj hela trupptabellen" : "Visa hela trupptabellen";
+};
+
+window.updatePlayerPrimaryPos = function(index, pos) {
+    if (!playersData[index]) return;
+    playersData[index].primaryPos = pos;
+    savePlayersToStorage();
+    renderPlayerProfileCard();
+};
+
+window.addPlayerDevNote = function(index) {
+    if (!playersData[index]) return;
+    const dateEl = document.getElementById("prof-note-date");
+    const strEl = document.getElementById("prof-note-strengths");
+    const focusEl = document.getElementById("prof-note-focus");
+    const textEl = document.getElementById("prof-note-text");
+    const strengths = (strEl?.value || "").trim();
+    const focus = (focusEl?.value || "").trim();
+    const note = (textEl?.value || "").trim();
+    if (!strengths && !focus && !note) return;
+
+    const existing = Array.isArray(playersData[index].devNotes) ? playersData[index].devNotes : [];
+    playersData[index].devNotes = [
+        {
+            id: "note_" + Date.now(),
+            date: (dateEl?.value || new Date().toISOString().slice(0, 10)),
+            strengths,
+            focus,
+            note
+        },
+        ...existing
+    ];
+    savePlayersToStorage();
+    renderPlayerProfileCard();
+};
+
+window.deletePlayerDevNote = function(index, noteId) {
+    if (!playersData[index] || !Array.isArray(playersData[index].devNotes)) return;
+    playersData[index].devNotes = playersData[index].devNotes.filter(n => n.id !== noteId);
+    savePlayersToStorage();
+    renderPlayerProfileCard();
+};
+
+const PLAYER_FILES_ENDPOINT = "https://if-molndal-p15.briola1980.workers.dev/api/player-files";
+
+window.uploadPlayerAttachment = async function(index, inputEl) {
+    const file = inputEl?.files?.[0];
+    if (!file || !playersData[index]) return;
+    const statusEl = document.getElementById("prof-upload-status");
+    try {
+        const user = firebase.auth().currentUser;
+        if (!user) throw new Error("Du måste vara inloggad för att bifoga filer.");
+        if (statusEl) statusEl.textContent = "Laddar upp " + file.name + "...";
+        const token = await user.getIdToken();
+        const formData = new FormData();
+        formData.append("file", file);
+        formData.append("playerId", String(playersData[index].id));
+
+        const res = await fetch(PLAYER_FILES_ENDPOINT, {
+            method: "POST",
+            headers: { "Authorization": "Bearer " + token },
+            body: formData
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Uppladdningen misslyckades.");
+
+        const existing = Array.isArray(playersData[index].attachments) ? playersData[index].attachments : [];
+        playersData[index].attachments = [
+            {
+                key: data.key,
+                name: file.name,
+                size: file.size,
+                uploadedAt: new Date().toISOString().slice(0, 10)
+            },
+            ...existing
+        ];
+        savePlayersToStorage();
+        renderPlayerProfileCard();
+    } catch (err) {
+        if (statusEl) statusEl.textContent = "Fel: " + err.message;
+    } finally {
+        if (inputEl) inputEl.value = "";
+    }
+};
+
+window.openPlayerAttachment = async function(key, filename) {
+    try {
+        const user = firebase.auth().currentUser;
+        if (!user) return;
+        const token = await user.getIdToken();
+        const res = await fetch(PLAYER_FILES_ENDPOINT + "?key=" + encodeURIComponent(key), {
+            headers: { "Authorization": "Bearer " + token }
+        });
+        if (!res.ok) throw new Error("Kunde inte hämta filen.");
+        const blob = await res.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.target = "_blank";
+        a.download = filename || "bilaga";
+        a.click();
+    } catch (err) {
+        alert(err.message);
+    }
+};
+
+window.deletePlayerAttachment = async function(index, key) {
+    if (!playersData[index]) return;
+    try {
+        const user = firebase.auth().currentUser;
+        if (user) {
+            const token = await user.getIdToken();
+            await fetch(PLAYER_FILES_ENDPOINT + "?key=" + encodeURIComponent(key), {
+                method: "DELETE",
+                headers: { "Authorization": "Bearer " + token }
+            });
+        }
+    } catch (_) {}
+    playersData[index].attachments = (playersData[index].attachments || []).filter(f => f.key !== key);
+    savePlayersToStorage();
+    renderPlayerProfileCard();
+};
+
+function renderPlayerProfileCard() {
+    const tbody = document.getElementById("matrix-tbody");
+    if (!tbody) return;
+    const matrixWrap = tbody.closest(".matrix-container");
+    if (!matrixWrap) return;
+
+    matrixWrap.style.display = showFullMatrixTable ? "" : "none";
+
+    let host = document.getElementById("player-profile-host");
+    if (!host) {
+        host = document.createElement("div");
+        host.id = "player-profile-host";
+        host.className = "player-profile-host";
+        matrixWrap.parentNode.insertBefore(host, matrixWrap);
+    }
+
+    if (!playersData.length) {
+        host.innerHTML = `<p style="color:#64748b; font-size:0.9rem;">Inga spelare i truppen ännu.</p>`;
+        return;
+    }
+
+    const filtered = playersData.filter(rawP => {
+        const name = (rawP.name || "").toLowerCase();
+        return !profileSearchTerm || name.includes(profileSearchTerm);
+    });
+
+    if (!selectedProfilePlayerId || !playersData.some(pl => String(pl.id) === String(selectedProfilePlayerId))) {
+        selectedProfilePlayerId = String((filtered[0] || playersData[0]).id);
+    } else if (filtered.length && !filtered.some(pl => String(pl.id) === String(selectedProfilePlayerId))) {
+        selectedProfilePlayerId = String(filtered[0].id);
+    }
+
+    const realIndex = playersData.findIndex(pl => String(pl.id) === String(selectedProfilePlayerId));
+    const rawP = playersData[realIndex];
+    const p = normalizePlayerScores(rawP);
+    const avgNum = parseFloat(getPlayerLevel(p));
+    const weightedNum = getPlayerWeightedIndex(p);
+    const roundedAvg = getRoundedLevelInt(avgNum);
+    const roundedWeighted = getRoundedLevelInt(weightedNum);
+    const ratingOptions = [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+    const posOptions = ["", "MV", "Back", "Mittfält", "Forward"];
+
+    const selectOptions = (filtered.length ? filtered : playersData).map(pl => {
+        const norm = normalizePlayerScores(pl);
+        const sel = String(pl.id) === String(selectedProfilePlayerId) ? "selected" : "";
+        return `<option value="${pl.id}" ${sel}>${norm.name} (${getPlayerLevel(norm)})</option>`;
+    }).join("");
+
+    const renderRatingSelect = (field, label) => {
+        const currentVal = normalizeRating(p[field], 2.5);
+        const tier = getRatingTier(currentVal);
+        const opts = ratingOptions.map(val => {
+            const formatted = val.toFixed(1);
+            const selected = Math.abs(currentVal - val) < 0.01 ? "selected" : "";
+            return `<option value="${formatted}" ${selected}>${formatted}</option>`;
+        }).join("");
+        return `
+            <div class="prof-rating-item">
+                <span class="prof-rating-label">${label}</span>
+                <select class="level-${tier}" onchange="updateScore(${realIndex}, '${field}', this.value)">${opts}</select>
+            </div>
+        `;
+    };
+
+    const notesHtml = (p.devNotes || []).length
+        ? p.devNotes.map(n => `
+            <div class="prof-note-item">
+                <div class="prof-note-head">
+                    <strong>📅 ${n.date || ""}</strong>
+                    <button type="button" class="prof-mini-del" onclick="deletePlayerDevNote(${realIndex}, '${n.id}')">Ta bort</button>
+                </div>
+                ${n.strengths ? `<div><strong>Styrkor:</strong> ${n.strengths}</div>` : ""}
+                ${n.focus ? `<div><strong>Fokus / mål:</strong> ${n.focus}</div>` : ""}
+                ${n.note ? `<div style="margin-top:0.2rem; color:#334155;">${n.note}</div>` : ""}
+            </div>
+        `).join("")
+        : `<p style="font-size:0.82rem; color:#64748b; margin:0.25rem 0 0;">Inga utvecklingssamtal noterade ännu.</p>`;
+
+    const filesHtml = (p.attachments || []).length
+        ? p.attachments.map(f => `
+            <div class="prof-file-item">
+                <button type="button" class="prof-file-link" onclick="openPlayerAttachment('${f.key}', '${(f.name || "bilaga").replace(/'/g, "")}')">📎 ${f.name} (${f.uploadedAt || ""})</button>
+                <button type="button" class="prof-mini-del" onclick="deletePlayerAttachment(${realIndex}, '${f.key}')">Ta bort</button>
+            </div>
+        `).join("")
+        : `<p style="font-size:0.82rem; color:#64748b; margin:0.25rem 0 0;">Inga bifogade filer ännu.</p>`;
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+
+    host.innerHTML = `
+        <div class="prof-toolbar">
+            <input type="search" id="prof-search-input" value="${profileSearchTerm.replace(/"/g, "&quot;")}" oninput="setProfileSearchTerm(this.value)" placeholder="🔍 Sök spelare på namn..." aria-label="Sök spelare på namn" />
+            <div class="prof-select-row">
+                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(-1)" title="Föregående spelare">‹</button>
+                <select id="prof-player-select" onchange="selectProfilePlayer(this.value)" aria-label="Välj spelare">${selectOptions}</select>
+                <button type="button" class="prof-nav-btn" onclick="stepProfilePlayer(1)" title="Nästa spelare">›</button>
+            </div>
+        </div>
+
+        <div class="player-profile-card">
+            <div class="prof-header">
+                <div>
+                    <h3 style="margin:0; font-size:1.15rem;">${p.name}</h3>
+                    <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap; margin-top:0.35rem;">
+                        <label style="font-size:0.8rem; color:#475569; font-weight:600;">Position 2-3-1:
+                            <select onchange="updatePlayerPrimaryPos(${realIndex}, this.value)" style="margin-left:0.25rem; padding:0.2rem 0.4rem; border-radius:4px; border:1px solid #cbd5e1; font-size:0.82rem;">
+                                ${posOptions.map(pos => `<option value="${pos}" ${p.primaryPos === pos ? "selected" : ""}>${pos || "Ej vald"}</option>`).join("")}
+                            </select>
+                        </label>
+                    </div>
+                </div>
+                <div class="prof-badges">
+                    <span class="badge-level-${roundedAvg}">Snitt: <strong>${avgNum.toFixed(1)}</strong></span>
+                    <span class="badge-level-${roundedWeighted}">Viktat: <strong>${weightedNum.toFixed(2)}</strong></span>
+                </div>
+            </div>
+
+            <div class="prof-ratings-grid">
+                ${renderRatingSelect("tact", "Taktik")}
+                ${renderRatingSelect("tech", "Teknik")}
+                ${renderRatingSelect("ment", "Mentalitet")}
+                ${renderRatingSelect("phys", "Fysik")}
+            </div>
+
+            <div class="prof-section">
+                <h4 style="margin:0 0 0.4rem; font-size:0.95rem;">🗣️ Utvecklingssamtal & anteckningar</h4>
+                <div class="prof-note-form">
+                    <div class="prof-note-form-row">
+                        <input type="date" id="prof-note-date" value="${todayStr}" />
+                        <input type="text" id="prof-note-strengths" placeholder="Styrkor (t.ex. speluppfattning, första touch)" />
+                        <input type="text" id="prof-note-focus" placeholder="Fokusområde / eget mål" />
+                    </div>
+                    <textarea id="prof-note-text" rows="2" placeholder="Fri anteckning från samtalet..."></textarea>
+                    <button type="button" class="prof-primary-btn" onclick="addPlayerDevNote(${realIndex})">+ Spara samtalsanteckning</button>
+                </div>
+                <div class="prof-notes-list">${notesHtml}</div>
+            </div>
+
+            <div class="prof-section">
+                <h4 style="margin:0 0 0.4rem; font-size:0.95rem;">📎 Bifogade filer (Cloudflare)</h4>
+                <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+                    <input type="file" id="prof-file-input" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.txt" onchange="uploadPlayerAttachment(${realIndex}, this)" />
+                    <span id="prof-upload-status" style="font-size:0.8rem; color:#475569;"></span>
+                </div>
+                <div class="prof-files-list">${filesHtml}</div>
+            </div>
+        </div>
+
+        <div style="margin-top:0.6rem; text-align:right;">
+            <button type="button" id="toggle-matrix-table-btn" class="prof-secondary-btn" onclick="toggleFullMatrixTable()">${showFullMatrixTable ? "Dölj hela trupptabellen" : "Visa hela trupptabellen"}</button>
+        </div>
+    `;
+}
+
 function renderMatrixTable() {
     const tbody = document.getElementById('matrix-tbody');
     if (!tbody) return;
@@ -1604,7 +1908,7 @@ function renderMatrixTable() {
         };
 
         return `
-            <tr>
+            <tr data-player-id="${rawP.id}">
                 <td style="text-align:left; font-weight:600;">${p.name}</td>
                 <td>${renderRatingSelect('tact')}</td>
                 <td>${renderRatingSelect('tech')}</td>
@@ -1615,6 +1919,8 @@ function renderMatrixTable() {
             </tr>
         `;
     }).join('');
+
+    renderPlayerProfileCard();
 }
 
 window.updateScore = function(index, field, val) {
@@ -1627,6 +1933,8 @@ window.updateScore = function(index, field, val) {
     renderPlayerRows();
     renderTacticsUI();
     renderMatchUI();
+
+    applyMobileMatrixFilter();
 };
 
 function sortPlayersList() {

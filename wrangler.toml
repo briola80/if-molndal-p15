@@ -1,0 +1,3 @@
+name = "if-molndal-p15"
+main = "worker.js"
+compatibility_date = "2026-12-01"
